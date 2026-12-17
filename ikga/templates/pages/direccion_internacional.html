@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Dirección Internacional — I.K.G.A. México | Hombu Dojo Tokio, Japón{% endblock title %}
+
+{% block content %}
+<!-- HEADER CINEMATOGRÁFICO -->
+<div class="page-header">
+  <div class="hero-crest-wrapper mb-3">
+    <img class="hdr-logo" src="{% static 'images/logo_gojukai_gto.png' %}" alt="Goju Kai GTO México" width="92" height="92">
+  </div>
+  <span class="section-tag-pill mb-2">LIDERAZGO MUNDIAL · TOKIO, JAPÓN</span>
+  <h1 class="mt-2">Dirección Internacional</h1>
+  <p class="subtitle">International Karate-Do Gojukai Association &middot; Yamaguchi Ha</p>
+  <div class="divider"></div>
+  <p class="intro">
+    La I.K.G.A. goza de un legado inquebrantable a lo largo de más de siete décadas. Nuestro Presidente Mundial, <strong class="color-gold-light">Saiko Shihan Goshi Yamaguchi Hanshi</strong>, junto al Consejo de Vicepresidentes continentales, guía la enseñanza del Goju-Ryu en más de 60 países, preservando la doctrina viva transmitida desde Chojun Miyagi Sensei y Gogen Yamaguchi Kaiso.
+  </p>
+</div>
+
+<!-- ==========================================================================
+     SECCIÓN PRESIDENTE MUNDIAL: SAIKO SHIHAN GOSHI YAMAGUCHI
+     ========================================================================== -->
+<section class="section-block dark py-5" id="presidente">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag-pill">PRESIDENTE DE LA I.K.G.A. &amp; J.K.G.A.</span>
+      <h2 class="section-heading mt-2">Saiko Shihan Goshi Yamaguchi</h2>
+      <p class="section-sub">Gran Maestro &middot; 8° Dan Hanshi &middot; Sucesor del Linaje Yamaguchi</p>
+    </div>
+
+    <!-- Executive Leadership Card with Tabs -->
+    <div class="president-card-modern">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4 text-center">
+          <div class="pres-photo-frame">
+            <img src="{% static 'images/goshi_yamaguchi.jpg' %}" alt="Goshi Yamaguchi Saiko Shihan" class="img-fluid" loading="lazy">
+            <div class="pres-photo-badge">
+              <span>8° DAN · HANSHI-SHIHAN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <!-- Interactive Tabs -->
+          <ul class="nav nav-pills ikga-tabs mb-4" id="presTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="bio-tab" data-bs-toggle="tab" data-bs-target="#tabBio" type="button" role="tab" aria-selected="true">
+                <i class="bi bi-person-lines-fill me-1"></i> Biografía
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="career-tab" data-bs-toggle="tab" data-bs-target="#tabCareer" type="button" role="tab" aria-selected="false">
+                <i class="bi bi-award me-1"></i> Trayectoria
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="philosophy-tab" data-bs-toggle="tab" data-bs-target="#tabPhilosophy" type="button" role="tab" aria-selected="false">
+                <i class="bi bi-yin-yang me-1"></i> Filosofía
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content font-garamond" id="presTabContent" style="line-height:1.85; font-size:1.1rem;">
+            <!-- Tab 1: Biografía -->
+            <div class="tab-pane fade show active" id="tabBio" role="tabpanel">
+              <p>
+                Nacido el <strong>28 de septiembre de 1942</strong> en Shinjing, Manchuria, como tercer hijo del Kaiso Gogen Yamaguchi. En 1951, a los ocho años de edad, comenzó su práctica formal de Karate-Do en el célebre Senzoku Dojo en Asakusa, Tokio.
+              </p>
+              <p>
+                Recibió el <strong>1er Dan en 1957</strong> y el 2do Dan en 1959. En 1962 alcanzó el 3er Dan y comenzó su vocación como instructor. Ingresó a la <strong>Universidad de Nihon en 1963</strong>; al graduarse en 1969, asumió de tiempo completo la investidura de Shihan en el Hombu Dojo Central para difundir el Goju-Ryu Yamaguchi Ha a nivel internacional.
+              </p>
+            </div>
+
+            <!-- Tab 2: Trayectoria -->
+            <div class="tab-pane fade" id="tabCareer" role="tabpanel">
+              <p>
+                Ha visitado e impartido seminarios de alta capacitación técnica en <strong>más de 40 países</strong> como instructor autorizado de la All Japan Karate-do Federation (JKF), la World Karate Federation (WKF) y la I.K.G.A.
+              </p>
+              <p>
+                En <strong>1990</strong>, fue investido solemnemente como <strong>Presidente de la All Japan Karate-do Goju-kai Association</strong>, Presidente de la <strong>International Karate-do Gojukai Association</strong> y <strong>Saiko Shihan (Gran Maestro Supremo)</strong> de ambas instituciones, resguardando la herencia técnica de katas, respiración Ibuki y combate tradicional.
+              </p>
+            </div>
+
+            <!-- Tab 3: Filosofía -->
+            <div class="tab-pane fade" id="tabPhilosophy" role="tabpanel">
+              <p>
+                Saiko Shihan enfatiza la integración inseparable entre la fuerza y la cortesía, la meditación y el entrenamiento extenuante:
+              </p>
+              <div class="quote-box my-3">
+                «Ho Go Ju Don To — Todas las cosas de este mundo están compuestas de lo positivo y lo negativo, la dureza y la suavidad. Quien domina ambos principios encuentra la serenidad del espíritu.»
+                <div class="mt-2 text-end small font-cinzel text-secondary">— Bubishi · Principio doctrinal del Goju-Ryu</div>
+              </div>
+              <p>
+                Bajo su rectoría, el linaje Yamaguchi Ha continúa siendo un faro ético que trasciende fronteras geográficas, uniendo a miles de practicantes en América, Europa, Asia, África y Oceanía.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CONSEJO DE VICEPRESIDENTES CONTINENTALES
+     ========================================================================== -->
+<section class="section-block alt py-5" id="vicepresidentes">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag-pill">ESTRUCTURA CONTINENTAL</span>
+      <h2 class="section-heading mt-2">Vicepresidentes de la I.K.G.A.</h2>
+      <p class="section-sub">Representantes oficiales que coordinan el desarrollo regional en el planeta</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- SURAMERICANO / PANAMERICANO -->
+      <div class="col-md-6 col-lg-4">
+        <div class="vp-card-modern h-100">
+          <div class="vp-region-badge">🌎 Bloque Suramericano &amp; Panamericano</div>
+          <div class="vp-avatar">🥋</div>
+          <h3 class="vp-name">Gonzalo Ramírez Ortiz</h3>
+          <p class="vp-grade">8° Dan &middot; Kyoshi-Shihan</p>
+          <p class="vp-desc">
+            Director del Bloque Suramericano de la I.K.G.A. Referente del Goju-Ryu Yamaguchi Ha en el continente. Coordina el Gasshuku continental y los certámenes internacionales del bloque.
+          </p>
+        </div>
+      </div>
+
+      <!-- ASIÁTICO -->
+      <div class="col-md-6 col-lg-4">
+        <div class="vp-card-modern h-100">
+          <div class="vp-region-badge">🌏 Bloque Asiático</div>
+          <div class="vp-avatar">🥋</div>
+          <h3 class="vp-name">Hiromasa Kikuchi</h3>
+          <p class="vp-grade">8° Dan &middot; Hanshi-Shihan</p>
+          <p class="vp-desc">
+            Vicepresidente de la I.K.G.A. para el Bloque Asiático. Representante del Goju-Ryu en Japón y referente técnico de la organización en todo el continente asiático.
+          </p>
+        </div>
+      </div>
+
+      <!-- OCEANÍA -->
+      <div class="col-md-6 col-lg-4">
+        <div class="vp-card-modern h-100">
+          <div class="vp-region-badge">🌏 Bloque Oceanía</div>
+          <div class="vp-avatar">🥋</div>
+          <h3 class="vp-name">Paul Starling</h3>
+          <p class="vp-grade">8° Dan &middot; Hanshi-Shihan</p>
+          <p class="vp-desc">
+            Vicepresidente de la I.K.G.A. para el Bloque Oceanía. Lidera el desarrollo del Goju-Ryu Yamaguchi Ha en Australia, Nueva Zelanda y las naciones del Pacífico sur.
+          </p>
+        </div>
+      </div>
+
+      <!-- EUROPEO -->
+      <div class="col-md-6 col-lg-4">
+        <div class="vp-card-modern h-100">
+          <div class="vp-region-badge">🌍 Bloque Europeo</div>
+          <div class="vp-avatar">🥋</div>
+          <h3 class="vp-name">Ingo de Jong</h3>
+          <p class="vp-grade">8° Dan &middot; Hanshi-Shihan</p>
+          <p class="vp-desc">
+            Vicepresidente para el Bloque Europeo. Con base en Escandinavia, coordina el prestigioso Gasshuku europeo anual y la formación técnica en más de 25 naciones.
+          </p>
+        </div>
+      </div>
+
+      <!-- AFRICANO -->
+      <div class="col-md-6 col-lg-4">
+        <div class="vp-card-modern h-100">
+          <div class="vp-region-badge">🌍 Bloque Africano</div>
+          <div class="vp-avatar">🥋</div>
+          <h3 class="vp-name">Peter Brandon</h3>
+          <p class="vp-grade">8° Dan &middot; Hanshi-Shihan</p>
+          <p class="vp-desc">
+            Vicepresidente para el Bloque Africano. Máxima autoridad del Goju-Ryu en el continente africano, con dojos y programas de alto impacto formativo en Sudáfrica y la región.
+          </p>
+        </div>
+      </div>
+
+      <!-- SECRETARÍA GENERAL -->
+      <div class="col-md-6 col-lg-4">
+        <div class="vp-card-modern h-100 highlight-secretariat">
+          <div class="vp-region-badge">📋 Hombu Dojo Central · Tokio</div>
+          <div class="vp-avatar">🏛️</div>
+          <h3 class="vp-name">Shin Tsuki</h3>
+          <p class="vp-grade">Secretario General I.K.G.A.</p>
+          <p class="vp-desc">
+            Secretario General de la International Karate-Do Gojukai Association. Coordina los registros internacionales de grados Dan, homologaciones y la administración del Hombu Dojo en Tokio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ORIGEN Y FUNDADORES: GOGEN YAMAGUCHI & CHOJUN MIYAGI
+     ========================================================================== -->
+<section class="section-block dark py-5" id="fundadores">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag-pill">RAÍCES HISTÓRICAS</span>
+      <h2 class="section-heading mt-2">Los Fundadores Inmortales</h2>
+      <p class="section-sub">Los dos grandes maestros que dieron origen a nuestra escuela</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <!-- KAISO GOGEN YAMAGUCHI -->
+      <div class="col-lg-6">
+        <div class="founder-card-modern h-100">
+          <div class="founder-photo-box">
+            <img src="{% static 'images/gogen_yamaguchi.jpg' %}" alt="Gogen Yamaguchi Kaiso" loading="lazy">
+            <div class="founder-badge">FUNDADOR DE LA I.K.G.A. · 1909–1989</div>
+          </div>
+          <div class="founder-content">
+            <h3 class="founder-title">Gogen «El Gato» Yamaguchi</h3>
+            <p class="founder-dates"><i class="bi bi-geo-alt me-1"></i>Kagoshima, Japón · 21 Ene 1909 — 20 May 1989</p>
+            <p class="font-garamond">
+              Leyenda indiscutible del Karate mundial. Conocido por sus reflejos felinos y postura Neko Ashi Dachi. Fundó el club de karate de la Universidad Ritsumeikan en 1929 y conoció a Chojun Miyagi en 1931, recibiendo en 1937 su licencia de enseñanza y el apelativo <em>«Gogen»</em>.
+            </p>
+            <p class="font-garamond">
+              Fundó la <strong>All Japan Karate Gojukai (1950)</strong> y la <strong>I.K.G.A. (1965)</strong>, además del célebre <em>Karate College (1971)</em>. Introdujo el combate libre (Jiyu Kumite) y la respiración Ibuki en Japón.
+            </p>
+            <div class="quote-box mt-3">
+              «El pensamiento es veloz; el cuerpo es ligero; el ojo es claro; la técnica es intensa.»
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHOJUN MIYAGI SENSEI -->
+      <div class="col-lg-6">
+        <div class="founder-card-modern h-100">
+          <div class="founder-photo-box">
+            <img src="{% static 'images/chojun_miyagi.jpg' %}" alt="Chojun Miyagi Sensei" loading="lazy">
+            <div class="founder-badge">FUNDADOR DEL GOJU-RYU · 1888–1953</div>
+          </div>
+          <div class="founder-content">
+            <h3 class="founder-title">Chojun Miyagi Sensei</h3>
+            <p class="founder-dates"><i class="bi bi-geo-alt me-1"></i>Naha, Okinawa · 25 Abr 1888 — 8 Oct 1953</p>
+            <p class="font-garamond">
+              Discípulo dilecto de Kanryo Higaonna. Viajó a Fuzhou, China, para desentrañar las raíces del boxeo tradicional de la Grulla Blanca. Sistematizó los katas Sanchin y Tensho como pilares de dureza y suavidad respiratoria.
+            </p>
+            <p class="font-garamond">
+              En 1930 registró formalmente el primer estilo oficial con nombre propio en el Karate japonés: <strong>Goju-Ryu</strong>, fundamentado en los ocho preceptos clásicos del <em>Bubishi</em>.
+            </p>
+            <div class="quote-box mt-3">
+              «No seas golpeado por otros, no golpees a otros; la meta es evitar los conflictos.»
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CARACTERÍSTICAS DEL GOJU-KAI (PILAR DOCTRINAL)
+     ========================================================================== -->
+<section class="section-block alt py-5" id="caracteristicas">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag-pill">MÉTODO PEDAGÓGICO</span>
+      <h2 class="section-heading mt-2">Características del Goju-Kai</h2>
+      <p class="section-sub">Los 6 ejes técnicos que rigen la disciplina marcial en la I.K.G.A.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="char-card-modern h-100">
+          <div class="char-icon-circle">🤛</div>
+          <h3 class="char-heading">Kihon — Lo Fundamental</h3>
+          <p class="char-text">
+            Formación estricta del puño, bloqueos, golpes y patadas mediante las siete posturas y trayectorias básicas: <em>Tachikata, Kamaekata, Ukekata, Tsukikata, Uchikata, Atekata y Kerikata</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="char-card-modern h-100">
+          <div class="char-icon-circle">🧘</div>
+          <h3 class="char-heading">Kata — Las Formas</h3>
+          <p class="char-text">
+            Cuatro dimensiones: <em>Kihon-kata</em> (Sanchin y Tensho), <em>Fukyu-kata</em> (variaciones de Taikyoku y Gekisai), <em>Kaishu-kata</em> (Saifa, Seienchin, Seipai, Kururunfa...) y <em>Tokutei-kata</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="char-card-modern h-100">
+          <div class="char-icon-circle">🥊</div>
+          <h3 class="char-heading">Kumite — El Combate</h3>
+          <p class="char-text">
+            Tres niveles de interacción marcial: <em>Kihon-kumite</em> (combate básico), <em>Yakusoku-kumite</em> (preestablecido) y <em>Jiyu-kumite</em> (combate libre con distancia, timing y control absoluto).
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="char-card-modern h-100">
+          <div class="char-icon-circle">💨</div>
+          <h3 class="char-heading">Ibuki — La Respiración</h3>
+          <p class="char-text">
+            Respiración abdominal consciente en cuatro formas: <em>Ju-ho, Go-ho, Goju-ho y Seido-ho</em>. Fortalece el diafragma y concentra la energía vital (Ki) en el centro de gravedad (Tanden).
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="char-card-modern h-100">
+          <div class="char-icon-circle">⚖️</div>
+          <h3 class="char-heading">Go y Ju — Dualidad</h3>
+          <p class="char-text">
+            El universo marcial opera entre <em>Go</em> (fuerza, ataque directo) y <em>Ju</em> (suavidad, esquiva y control circular). Su integración conduce a la armonía técnica y mental.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="char-card-modern h-100">
+          <div class="char-icon-circle">🌀</div>
+          <h3 class="char-heading">Muchimi y Ki — Fluidez</h3>
+          <p class="char-text">
+            Práctica de <em>Muchimi, Kotekitae, Kakie y Kake</em> para adherirse a los miembros del adversario, controlar palancas, disipar el impacto y fluir sin resistencia innecesaria.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

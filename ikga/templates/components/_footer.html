@@ -1,0 +1,49 @@
+{% load static i18n %}
+<!-- Global Footer -->
+<footer class="ikga-footer">
+  <div class="martial-bar"></div>
+  
+  <div class="container py-4">
+    <div class="row gy-4 align-items-center text-center text-md-start">
+      <div class="col-md-4 text-center">
+        <a href="{% url 'home' %}" aria-label="I.K.G.A. México" class="d-inline-block mb-3 text-decoration-none">
+          <img class="footer-logo" src="{% static 'images/logo_gojukai_gto.png' %}" alt="Goju Kai GTO México" width="84" height="84">
+        </a>
+        <p class="footer-name mb-1">INTERNATIONAL KARATE-DO GOJUKAI ASSOCIATION</p>
+        <p class="footer-subname">YAMAGUCHI HA · MÉXICO</p>
+      </div>
+
+      <div class="col-md-4 text-center">
+        <p class="font-cinzel text-uppercase color-gold small fw-bold mb-3" style="letter-spacing:0.2em;">Navegación Institucional</p>
+        <ul class="list-unstyled font-cinzel small footer-nav-links" style="line-height:2.2; font-size:0.75rem; letter-spacing:0.12em;">
+          <li><a href="{% url 'home' %}" class="text-secondary text-decoration-none hover-gold">Inicio</a></li>
+          <li><a href="{% url 'historia' %}" class="text-secondary text-decoration-none hover-gold">Historia del Karate-Do</a></li>
+          <li><a href="{% url 'direccion_internacional' %}" class="text-secondary text-decoration-none hover-gold">Dirección Internacional</a></li>
+          <li><a href="{% url 'integrantes' %}" class="text-secondary text-decoration-none hover-gold">Integrantes &amp; Danes</a></li>
+          <li><a href="{% url 'didactico' %}" class="text-secondary text-decoration-none hover-gold">Didáctico</a></li>
+          <li><a href="{% url 'resultados' %}" class="text-secondary text-decoration-none hover-gold">Resultados del Torneo</a></li>
+          <li><a href="{% url 'contacto' %}" class="text-secondary text-decoration-none hover-gold">Sedes &amp; Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 text-center text-md-end">
+        <p class="font-cinzel text-uppercase color-gold small fw-bold mb-2" style="letter-spacing:0.15em;">Sede Hombu Mundial</p>
+        <p class="font-garamond text-muted mb-2" style="font-size:0.95rem;">
+          Suginami Goju-kan Hombu Dojo<br>
+          Tokio, Japón
+        </p>
+        <p class="font-garamond text-secondary small mb-3">
+          Sede Central Internacional bajo la dirección de<br>
+          <strong class="color-gold">Saiko Shihan Goshi Yamaguchi Hanshi</strong>
+        </p>
+        <a href="{% url 'direccion_internacional' %}" class="btn btn-outline-secondary btn-sm font-cinzel text-uppercase py-1 px-3" style="font-size:0.7rem; letter-spacing:0.1em; border-color:var(--gold); color:var(--gold);">
+          <i class="bi bi-compass me-1"></i> Dirección Internacional
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-4 pt-3 border-top border-dark-subtle text-center">
+      <p class="footer-copy mb-0">&copy; 2026 I.K.G.A. México · Asociación de Karate-Do Gojukai de México. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,714 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Resultados del Torneo Interamericano de Karate Do IKGA 2026 — Cartagena, Colombia{% endblock title %}
+
+{% block extra_css %}
+<style>
+
+:root{
+  --naranja:#f36f00; --naranja-osc:#c45400; --ambar:#ffb500; --sol:#f7a200;
+  --burdeos:#89071d; --burdeos-osc:#5e0413; --crema:#fff9ee; --papel:#ffffff; --marron:#612f23;
+  --tinta:#2b1a16; --suave:#6d554d; --linea:rgba(137,7,29,.22); --linea-fuerte:rgba(137,7,29,.5);
+  --m-oro:#e0b94a; --m-plata:#cfd5e0; --m-bronce:#c97b3a;
+  --t-oro:#8a5f00; --t-plata:#4f5868; --t-bronce:#97470e;
+  --d:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --s:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+  --radio:10px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;color:var(--tinta);font-family:var(--s);font-size:17px;line-height:1.55;background:var(--crema)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--burdeos)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--burdeos);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--burdeos);color:#fff;padding:10px 16px;z-index:100;font-weight:700}
+.skip:focus{top:10px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* ───── Cabecera ───── */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,249,238,.96);backdrop-filter:blur(8px);border-bottom:3px solid var(--naranja)}
+.top-in{display:flex;align-items:center;gap:16px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--burdeos);margin-right:auto}
+.brand .fist{width:40px;height:auto}
+.brand strong{font-family:var(--d);font-size:1.08rem;font-weight:600;display:block;line-height:1.15}
+.brand small{color:var(--suave);font-size:.9rem}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{font-family:var(--d);font-weight:500;font-size:1rem;color:var(--burdeos);text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--naranja)}
+.btn{font-family:var(--d);font-weight:600;font-size:1rem;border:2px solid var(--burdeos);background:transparent;color:var(--burdeos);padding:8px 18px;border-radius:99px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s,color .15s}
+.btn:hover{background:var(--burdeos);color:#fff}
+.btn.solid{background:var(--burdeos);border-color:var(--burdeos);color:#fff}
+.btn.solid:hover{background:var(--burdeos-osc);border-color:var(--burdeos-osc)}
+.btn.claro{border-color:#fff;color:#fff}
+.btn.claro:hover{background:#fff;color:var(--burdeos)}
+@media (max-width:900px){
+  .nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}
+  .nav a{white-space:nowrap}
+}
+
+@media (max-width:520px){.top-in{gap:6px 10px}.top .btn{padding:5px 12px;font-size:.9rem}.brand small{display:none}.brand strong{font-size:1rem}}
+/* ───── Hero ───── */
+.hero{position:relative;color:#fff;background:linear-gradient(172deg,#e07000 0%,#d45c00 42%,#b04200 78%,#8f2a00 100%);padding:44px 0 92px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-8%;top:-30%;width:62vw;height:62vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,60,.5),rgba(255,181,0,0) 68%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,400px);gap:34px;align-items:center}
+.hero .kanji{height:min(430px,62vh);width:auto;filter:drop-shadow(0 2px 3px rgba(60,10,0,.35))}
+.hero .seal{display:inline-block;background:var(--crema);border-radius:14px;padding:12px 16px;margin-bottom:22px;box-shadow:0 8px 24px rgba(60,10,0,.3)}
+.hero .seal img{width:200px;height:auto}
+.hero h1{font-family:var(--d);font-weight:700;font-size:clamp(2.1rem,4.7vw,3.7rem);line-height:1.06;margin:0 0 12px;text-shadow:0 2px 0 rgba(94,4,19,.25)}
+.hero .sub{font-family:var(--d);font-weight:500;font-size:clamp(1.2rem,2.4vw,1.6rem);color:#ffe9b3;margin:0 0 20px}
+.datos{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:6px;font-size:1.12rem;font-weight:600;text-shadow:0 1px 2px rgba(60,10,0,.4)}
+.datos li{padding-left:16px;border-left:4px solid var(--ambar)}
+.datos small{display:block;font-weight:500;font-size:.95rem;color:#ffe9b3}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.afiche{margin:0;transform:rotate(1.6deg);border:6px solid var(--crema);border-radius:6px;box-shadow:0 22px 50px rgba(60,10,0,.5);background:var(--crema)}
+.afiche img{width:100%;height:auto;border-radius:2px}
+@media (prefers-reduced-motion:no-preference){
+  .afiche{animation:entra .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes entra{from{transform:translateY(30px) rotate(4deg);opacity:0}to{transform:rotate(1.6deg);opacity:1}}
+}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;display:block}
+@media (max-width:960px){
+  .hero{padding:32px 0 76px}
+  .hero-in{grid-template-columns:auto minmax(0,1fr);gap:22px}
+  .hero .kanji{height:min(300px,46vh)}
+  .afiche{grid-column:1/-1;max-width:380px;margin:12px auto 0}
+}
+@media (max-width:520px){
+  .hero-in{grid-template-columns:44px minmax(0,1fr);gap:14px}
+  .hero .kanji{height:210px}
+  .hero .seal img{width:150px}
+}
+
+/* ───── Indicadores ───── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:-20px 0 0;padding:0;border:2px solid var(--burdeos);background:var(--papel);border-radius:var(--radio);overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(137,7,29,.12)}
+.kpis>div{padding:16px 20px;border-right:1px solid var(--linea)}
+.kpis>div:last-child{border-right:0}
+.kpis dt{color:var(--suave);font-size:1rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.kpis dd{margin:0;font-family:var(--d);font-size:2.4rem;font-weight:700;line-height:1.1;color:var(--burdeos)}
+@media (max-width:640px){.kpis>div{border-bottom:1px solid var(--linea)}}
+.verif{margin:14px 0 0;padding:12px 16px;border-left:5px solid #2f9e62;background:#e9f6ee;border-radius:0 8px 8px 0;font-size:1rem;color:#14452a}
+.verif.bad{border-left-color:#c0182a;background:#fde9eb;color:#5a0a14}
+
+/* ───── Secciones ───── */
+section.blk{padding:54px 0 6px}
+.sec-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:12px;border-bottom:2px solid var(--linea);position:relative}
+.sec-h::after{content:"";position:absolute;left:0;bottom:-3px;width:96px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--naranja),var(--ambar))}
+.sec-h h2{font-family:var(--d);font-weight:700;font-size:clamp(1.6rem,3.2vw,2.3rem);margin:0;color:var(--burdeos)}
+.sec-h p{margin:0;color:var(--suave);flex:1 1 300px}
+
+/* Medallas y banderas */
+.med{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
+.med i{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.12)}
+.med.oro i{background:radial-gradient(circle at 35% 30%,#fff3b8,var(--m-oro) 55%,#9c7a1d)}
+.med.plata i{background:radial-gradient(circle at 35% 30%,#fff,var(--m-plata) 55%,#8b93a3)}
+.med.bronce i{background:radial-gradient(circle at 35% 30%,#ffd2a6,var(--m-bronce) 55%,#80441a)}
+.flag{width:28px;height:21px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.22);object-fit:fill;display:inline-block}
+.flag.big{width:60px;height:45px;border-radius:4px}
+
+/* Tabla medallero */
+.tablewrap{overflow-x:auto;border:2px solid var(--burdeos);background:var(--papel);border-radius:var(--radio)}
+table.medallero{width:100%;border-collapse:collapse;min-width:520px}
+.medallero th{font-family:var(--d);font-weight:600;font-size:1rem;text-align:right;padding:13px 16px;background:var(--burdeos);color:#fff;white-space:nowrap}
+.medallero th .med{color:#fff}
+.medallero th:nth-child(2),.medallero th:nth-child(1),.medallero th:last-child{text-align:left}
+.medallero td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.medallero td:nth-child(1){text-align:left;font-family:var(--d);font-size:1.6rem;font-weight:700;width:64px;color:var(--naranja-osc)}
+.medallero td:nth-child(2){text-align:left}
+.medallero td:last-child{text-align:left;min-width:180px}
+.medallero tbody tr:first-child{background:linear-gradient(90deg,rgba(255,181,0,.18),transparent 70%)}
+.pais-btn{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:12px;font-family:var(--d);font-size:1.25rem;font-weight:600;text-align:left;color:var(--tinta)}
+.pais-btn:hover{color:var(--burdeos);text-decoration:underline;text-underline-offset:4px}
+.num-oro{color:var(--t-oro);font-weight:800}.num-plata{color:var(--t-plata);font-weight:800}.num-bronce{color:var(--t-bronce);font-weight:800}
+.medallero td.tot{font-weight:800;font-size:1.15rem;color:var(--burdeos)}
+.medallero tfoot td{border-top:2px solid var(--burdeos);border-bottom:0;background:#fdeed3;font-weight:700}
+.medallero tfoot td:nth-child(1){font-size:1rem;font-family:var(--s);color:var(--tinta)}
+.stack{display:flex;height:12px;background:#f1e4d0;border-radius:3px;overflow:hidden}
+.stack b{display:block;height:100%}
+.stack .a{background:var(--m-oro)}.stack .b{background:var(--m-plata)}.stack .c{background:var(--m-bronce)}
+@media (max-width:700px){.medallero th:last-child,.medallero td:last-child{display:none}.medallero td,.medallero th{padding:11px 9px}.pais-btn{font-size:1.05rem;gap:8px}.medallero td:nth-child(1){width:40px;font-size:1.25rem}table.medallero{min-width:0}}
+
+/* Países */
+.paises{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.pcard{border:2px solid var(--linea-fuerte);background:var(--papel);border-radius:var(--radio);position:relative;padding:20px 22px 18px;overflow:hidden}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--naranja),var(--ambar))}
+.pcard h3{font-family:var(--d);font-size:1.6rem;margin:6px 0 2px;color:var(--burdeos);display:flex;align-items:center;gap:14px}
+.pcard .sub{color:var(--suave);margin:0 0 14px}
+.mcount{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mcount div{border:1px solid var(--linea);border-radius:8px;padding:8px 10px;background:var(--crema)}
+.mcount strong{font-family:var(--d);font-size:1.8rem;display:block;line-height:1.1}
+.mcount span{font-size:.95rem;color:var(--suave)}
+.pcard .split{margin:0 0 12px;font-size:1rem}
+.pcard details{border-top:1px solid var(--linea);padding-top:10px}
+.pcard summary{cursor:pointer;font-weight:700;padding:4px 0;color:var(--burdeos)}
+.pcard ul{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto;font-size:1rem}
+.pcard li{padding:6px 0;border-bottom:1px dashed var(--linea)}
+.pcard li small{display:block;color:var(--suave)}
+.pcard .btn{margin-top:14px;width:100%;text-align:center}
+
+/* Campeones */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:2px solid var(--linea-fuerte);background:var(--papel);padding:6px 16px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--burdeos)}
+.chip:hover{border-color:var(--burdeos)}
+.chip[aria-pressed="true"]{background:var(--burdeos);border-color:var(--burdeos);color:#fff}
+.champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.champ{border:1px solid var(--linea);border-top:5px solid var(--ambar);border-radius:var(--radio);background:linear-gradient(180deg,#fff2cf,var(--papel) 45%);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.champ .cn{font-size:.92rem;color:var(--suave);font-weight:600}
+.champ .ct{font-family:var(--d);font-weight:600;font-size:1.1rem;line-height:1.25;color:var(--burdeos)}
+.champ .who{font-size:1.2rem;font-weight:800;margin-top:4px;line-height:1.25}
+.champ .pp{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:10px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.86rem;font-weight:600;border:1px solid var(--linea-fuerte);padding:1px 9px;border-radius:99px;color:var(--marron);background:var(--crema)}
+.tag.eq{border-color:var(--burdeos);color:#fff;background:var(--burdeos)}
+.tag.nd{font-style:italic;color:var(--suave)}
+
+/* Filtros */
+.filters{border:2px solid var(--burdeos);background:var(--papel);border-radius:var(--radio);padding:18px;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.fgrid .f-q{grid-column:span 6}.fgrid .f-seg{grid-column:span 4}.fgrid>div:not(.f-q){grid-column:span 2}
+.fgrid label,.fgrid legend{display:block;font-size:.95rem;font-weight:700;color:var(--burdeos);margin-bottom:4px;padding:0}
+.fgrid input[type=search],.fgrid select{width:100%;background:var(--crema);border:2px solid var(--linea-fuerte);border-radius:8px;padding:9px 12px;min-height:46px}
+fieldset.f-seg{border:0;margin:0;padding:0;min-width:0}
+.seg{display:flex;border:2px solid var(--linea-fuerte);border-radius:8px;overflow:hidden;min-height:46px;background:var(--crema)}
+.seg label{flex:1;margin:0;color:var(--tinta);font-weight:600;cursor:pointer;position:relative;display:grid;place-items:center;text-align:center;padding:6px 8px}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--burdeos);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--naranja);outline-offset:-3px}
+.seg label+label{border-left:1px solid var(--linea-fuerte)}
+.ftools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.status{margin:0 0 18px;font-size:1.02rem}
+.status b{color:var(--burdeos)}
+@media (max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid .f-q,.fgrid .f-seg{grid-column:1/-1}.fgrid>div:not(.f-q){grid-column:auto}}
+@media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+
+/* Categorías */
+.cat{border:2px solid var(--linea-fuerte);border-radius:var(--radio);background:var(--papel);margin-bottom:12px;overflow:hidden}
+.cat>details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 16px;background:linear-gradient(90deg,var(--burdeos),#a31030);color:#fff}
+.cat>details>summary::-webkit-details-marker{display:none}
+.cat summary .cnum{font-family:var(--d);font-weight:700;color:var(--ambar);font-size:1.1rem;white-space:nowrap}
+.cat summary .ctitle{font-family:var(--d);font-weight:600;font-size:1.12rem;line-height:1.25}
+.cat summary .ctags{grid-column:2/3}
+.cat summary .tag{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);color:#fff}
+.cat summary .tag.eq{background:var(--ambar);border-color:var(--ambar);color:#3a1300}
+.cat summary .ccount{grid-column:3;grid-row:1;color:#ffe9cf;font-size:.92rem;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.cat summary .ccount::after{content:"";width:9px;height:9px;border-right:3px solid var(--ambar);border-bottom:3px solid var(--ambar);transform:rotate(45deg);transition:transform .15s;margin-top:-3px}
+.cat details[open] summary .ccount::after{transform:rotate(-135deg);margin-top:3px}
+.rowhead,.row{display:grid;grid-template-columns:56px 118px minmax(0,1fr) 190px;gap:12px;align-items:center;padding:11px 16px}
+.rowhead{font-size:.9rem;font-weight:700;color:var(--suave);background:var(--crema);border-bottom:1px solid var(--linea);padding-top:7px;padding-bottom:7px}
+ol.rows{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--linea)}
+.row:last-child{border-bottom:0}
+.row .pos{font-family:var(--d);font-weight:700;font-size:1.35rem;text-align:center;color:var(--burdeos)}
+.row .who{font-size:1.1rem;font-weight:600;line-height:1.3}
+.row .who .tags{margin-top:5px}
+.row .pp{display:flex;align-items:center;gap:10px;font-weight:600}
+.row.oro{background:linear-gradient(90deg,rgba(255,181,0,.22),transparent 65%)}
+.row.oro .who{font-weight:800}
+.med.oro{color:var(--t-oro)}.med.plata{color:var(--t-plata)}.med.bronce{color:var(--t-bronce)}
+mark{background:var(--ambar);color:#000;padding:0 2px;border-radius:2px}
+.empty{border:2px dashed var(--linea-fuerte);border-radius:var(--radio);padding:34px 20px;text-align:center;background:var(--papel)}
+@media (max-width:720px){
+  .rowhead{display:none}
+  .row{grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:12px 14px}
+  .row .pos{grid-row:1/3;align-self:start;font-size:1.2rem}
+  .row .med{grid-column:2;grid-row:1}
+  .row .who{grid-column:2;grid-row:2}
+  .row .pp{grid-column:2;grid-row:3}
+  .cat>details>summary{grid-template-columns:1fr auto}
+  .cat summary .cnum{grid-column:1}
+  .cat summary .ctitle{grid-column:1/-1}
+  .cat summary .ctags{grid-column:1/-1}
+  .cat summary .ccount{grid-column:2;grid-row:1}
+}
+
+/* Notas */
+.notas{border:2px solid var(--linea-fuerte);border-radius:var(--radio);background:var(--papel);padding:22px 24px}
+.notas h3{font-family:var(--d);font-size:1.2rem;margin:20px 0 6px;color:var(--burdeos)}
+.notas h3:first-child{margin-top:0}
+.notas ul{margin:6px 0 0;padding-left:20px}
+.notas li{margin:4px 0}
+.notas details{margin-top:8px}
+.notas summary{cursor:pointer;font-weight:700;color:var(--burdeos)}
+.notas code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#fdeed3;padding:1px 5px;border-radius:3px}
+
+/* Pie */
+footer{margin-top:64px;background:var(--burdeos-osc);color:#ffeed6;padding:34px 0 40px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--sol),var(--naranja),#c45400,var(--marron))}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.foot .seal{background:var(--crema);border-radius:12px;padding:10px 14px}
+.foot .seal img{width:150px;height:auto}
+.foot p{margin:0;font-size:.98rem}
+.foot strong{display:block;font-family:var(--d);font-size:1.2rem;color:#fff;margin-bottom:4px}
+.foot a{color:var(--ambar)}
+.foot .contacto{font-size:1rem;line-height:1.7}
+.foot .contacto b{font-family:var(--d);color:#fff;font-size:1.1rem}
+@media (max-width:820px){.foot{grid-template-columns:1fr}}
+.printhead{display:none}
+
+/* ───── Impresión ───── */
+@media print{
+  @page{margin:12mm}
+  html{scroll-padding-top:0}
+  body{background:#fff!important;color:#111;font-size:10.5pt;line-height:1.35}
+  a{color:#5e0413}
+  .top,.cta,.chips,.ftools,.skip,.no-print,.afiche,.hero .kanji,.edge,.fgrid,.pcard .btn,.hero::before{display:none!important}
+  .hero{background:none!important;color:#111;padding:0 0 10px;overflow:visible}
+  .hero-in{grid-template-columns:auto 1fr;gap:16px}
+  .hero .seal{box-shadow:none;padding:0;margin:0}.hero .seal img{width:110px}
+  .hero h1{font-size:19pt;color:#89071d;text-shadow:none}.hero .sub{color:#333;font-size:12pt;margin-bottom:6px}
+  .datos{color:#111;text-shadow:none;font-size:10pt;margin-bottom:0}.datos small{color:#333}.datos li{border-color:#89071d}
+  .kpis{margin:6px 0 0;box-shadow:none;border-color:#777}.kpis>div{border-color:#999;padding:8px 10px}
+  .kpis dt{color:#333}.kpis dd{font-size:16pt;color:#000}
+  .verif{background:none;border-color:#2f9e62;color:#111}
+  section.blk{padding:18px 0 0}
+  .sec-h{border-color:#777;margin-bottom:10px}.sec-h::after{display:none}
+  .sec-h h2{color:#89071d;font-size:15pt}.sec-h p{color:#333}
+  .tablewrap,.pcard,.champ,.cat,.notas,.filters{background:none!important;border-color:#777!important;box-shadow:none}
+  .medallero th{background:#89071d!important;color:#fff}
+  .medallero td,.medallero tfoot td{color:#000;background:none!important;border-color:#bbb}
+  .medallero td:nth-child(1){color:#000!important}
+  .pais-btn{color:#000;font-size:11pt}
+  .num-oro,.num-plata,.num-bronce{color:#000}
+  .paises{grid-template-columns:repeat(3,1fr);gap:8px}
+  .pcard{padding:10px;break-inside:avoid}.pcard h3{font-size:12pt;color:#000}.flag.big{width:36px;height:27px}
+  .pcard .sub,.mcount span,.pcard li small{color:#444}
+  .mcount strong{font-size:13pt}.mcount div{background:none}
+  .pcard ul{max-height:none;overflow:visible}
+  .champs{grid-template-columns:repeat(3,1fr);gap:8px}
+  .champ{break-inside:avoid;padding:8px;color:#000;background:none!important}.champ .cn{color:#333}.champ .who{font-size:10.5pt}.champ .ct{color:#000}
+  .tag{color:#222;border-color:#888;background:none}.tag.eq{background:#89071d;color:#fff;border-color:#89071d}
+  .cat{break-inside:avoid;margin-bottom:8px}
+  .cat>details>summary{background:#89071d!important;padding:6px 10px}
+  .cat summary .ccount::after{display:none}
+  .row,.rowhead{padding:5px 10px;grid-template-columns:40px 90px minmax(0,1fr) 150px}
+  .row{color:#000}.row.oro{background:#fff1c7!important}
+  .row .pos{font-size:11pt;color:#000}.row .who{font-size:10.5pt}
+  .rowhead{color:#333;background:none}
+  .med,.flag,.stack b,.row.oro,.cat>details>summary,.medallero th,.tag.eq{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .printhead{display:block;margin:6px 0 10px;padding:6px 10px;border:1px solid #999;font-size:10pt}
+  .notas{padding:10px 14px;font-size:10pt;color:#000}.notas code{background:#eee}
+  footer{background:none!important;color:#000;margin-top:20px;padding:12px 0}footer::before{display:none}
+  .foot{grid-template-columns:auto 1fr auto}.foot strong,.foot .contacto b{color:#000}.foot a{color:#5e0413}.foot .seal{padding:0}.foot .seal img{width:80px}
+}
+
+/* Mobile & table responsive adjustments */
+@media (max-width: 900px) {
+  .top { top: 58px; }
+}
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<main id="inicio">
+<section class="hero">
+  <div class="wrap hero-in">
+    <img class="kanji" src="{% static 'images/kanji.webp' %}" alt="Kanji 国際空手道剛柔会: Asociación Internacional de Karate-Do Gojukai" width="171" height="1200">
+    <div>
+      <span class="seal"><img src="{% static 'images/logo_ikga_international.webp' %}" alt="Logo de la International Karate-Do Gojukai Association (I.K.G.A.)" width="760" height="415"></span>
+      <h1>Torneo Interamericano de Karate Do IKGA 2026</h1>
+      <p class="sub">Resultados oficiales</p>
+      <ul class="datos">
+        <li>14 al 18 de septiembre de 2026<small>Cartagena, Colombia</small></li>
+        <li>Coliseo Bernardo Caraballo<small>Con la asistencia especial de Saiko Shihan Goshi Yamaguchi</small></li>
+      </ul>
+      <p class="sr" id="lead"></p>
+      <div class="cta">
+        <a class="btn claro" href="#medallero">Ver el medallero</a>
+        <a class="btn claro" href="#resultados" id="ctaBuscar">Buscar un competidor</a>
+      </div>
+    </div>
+    <figure class="afiche">
+      <img src="{% static 'images/afiche_interamericano_2026.webp' %}" alt="Afiche oficial: Seminario y Torneo Interamericano IKGA 2026, del 14 al 18 de septiembre en Cartagena, Colombia, Coliseo Bernardo Caraballo, con la asistencia especial de Saiko Shihan Goshi Yamaguchi" width="780" height="1113">
+    </figure>
+  </div>
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 42 L170 26 L340 40 L540 20 L740 38 L950 22 L1200 40 V60 H0Z" fill="#fff9ee"/></svg>
+</section>
+
+<div class="wrap">
+  <dl class="kpis" id="kpis"></dl>
+  <p class="verif" id="verif" role="status"></p>
+  <p class="printhead" id="printFiltros"></p>
+</div>
+
+<section class="blk" id="medallero">
+  <div class="wrap">
+    <div class="sec-h"><h2>Medallero general</h2><p>Orden por oro, luego plata y luego bronce. El total se muestra como dato complementario.</p></div>
+    <div class="tablewrap">
+      <table class="medallero">
+        <caption class="sr">Medallero general por país</caption>
+        <thead><tr>
+          <th scope="col">Pos.</th><th scope="col">País</th>
+          <th scope="col"><span class="med oro"><i aria-hidden="true"></i>Oro</span></th>
+          <th scope="col"><span class="med plata"><i aria-hidden="true"></i>Plata</span></th>
+          <th scope="col"><span class="med bronce"><i aria-hidden="true"></i>Bronce</span></th>
+          <th scope="col">Total</th><th scope="col">Proporción</th>
+        </tr></thead>
+        <tbody id="medBody"></tbody>
+        <tfoot id="medFoot"></tfoot>
+      </table>
+    </div>
+    <p class="status no-print" style="margin-top:10px">Pulse el nombre de un país para ver todos sus resultados.</p>
+  </div>
+</section>
+
+<section class="blk" id="paises">
+  <div class="wrap">
+    <div class="sec-h"><h2>Medallero de cada país</h2><p>Medallas, reparto entre individual y equipos, y la lista de campeones de cada delegación.</p></div>
+    <div class="paises" id="paisesGrid"></div>
+  </div>
+</section>
+
+<section class="blk" id="campeones">
+  <div class="wrap">
+    <div class="sec-h"><h2>Campeones</h2><p id="campSub"></p></div>
+    <div class="chips no-print" id="campChips" role="group" aria-label="Filtrar campeones"></div>
+    <div class="champs" id="campGrid"></div>
+  </div>
+</section>
+
+<section class="blk" id="resultados">
+  <div class="wrap">
+    <div class="sec-h"><h2>Resultados por categoría</h2><p>Busque por nombre o equipo y combine los filtros. Cada categoría muestra puesto, medalla, participante y país.</p></div>
+    <form class="filters" id="filtros" role="search" aria-label="Filtros de resultados" autocomplete="off">
+      <div class="fgrid">
+        <div class="f-q"><label for="fQ">Buscar participante o equipo</label><input id="fQ" type="search" placeholder="Escriba un nombre, apellido o equipo"></div>
+        <fieldset class="f-seg"><legend>Tipo de categoría</legend>
+          <div class="seg">
+            <label><input type="radio" name="tipo" value="" checked>Todas</label>
+            <label><input type="radio" name="tipo" value="Individual">Individuales</label>
+            <label><input type="radio" name="tipo" value="Equipo">Equipos</label>
+          </div>
+        </fieldset>
+        <div><label for="fPais">País</label><select id="fPais"></select></div>
+        <div><label for="fCat">Categoría</label><select id="fCat"></select></div>
+        <div><label for="fGen">Género</label><select id="fGen"></select></div>
+        <div><label for="fRango">Rango</label><select id="fRango"></select></div>
+        <div><label for="fMed">Medalla</label><select id="fMed"></select></div>
+      </div>
+      <div class="ftools">
+        <button type="button" class="btn" id="btnLimpiar">Limpiar filtros</button>
+        <button type="button" class="btn" id="btnAbrir">Expandir todo</button>
+        <button type="button" class="btn" id="btnCerrar">Contraer todo</button>
+      </div>
+    </form>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div id="resGrid"></div>
+  </div>
+</section>
+
+<section class="blk" id="notas">
+  <div class="wrap">
+    <div class="sec-h"><h2>Notas sobre los datos</h2><p>Observaciones del archivo de origen. Ningún dato fue corregido ni eliminado.</p></div>
+    <div class="notas" id="notasBox"></div>
+  </div>
+</section>
+</main>
+
+
+{% endblock content %}
+
+{% block extra_javascript %}
+<script id="datos" type="application/json">{"evento":"Torneo Interamericano de Karate Do IKGA 2026","resumen":{"categorias":90,"registros_medalla":298,"paises_con_medallas":5,"medallas":{"oro":90,"plata":90,"bronce":118,"total":298}},"criterio_clasificacion":"Oro descendente, luego plata descendente y luego bronce descendente","tabla_general":[{"Posición":1,"País":"Brasil","Oro":43,"Plata":44,"Bronce":31,"Total":118},{"Posición":2,"País":"Chile","Oro":18,"Plata":18,"Bronce":35,"Total":71},{"Posición":3,"País":"Colombia","Oro":15,"Plata":10,"Bronce":30,"Total":55},{"Posición":4,"País":"Argentina","Oro":8,"Plata":8,"Bronce":8,"Total":24},{"Posición":5,"País":"Uruguay","Oro":6,"Plata":10,"Bronce":14,"Total":30}],"resultados":[{"N.º categoría":"1","Categoría":"U8 (6–7)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Jeronimo Muños","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"1","Categoría":"U8 (6–7)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Agustina Ignacia Garcia Delgado","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"1","Categoría":"U8 (6–7)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Gabriel Zola","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"1","Categoría":"U8 (6–7)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Sebastian Bocanegra","País":"Colombia","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"2","Categoría":"U10 (8–9)","Rango":"Kyu A","Género":"Mixto","Peso":"","Participante / Equipo":"Bernardo Guedes Ferreira Tachi","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"2","Categoría":"U10 (8–9)","Rango":"Kyu A","Género":"Mixto","Peso":"","Participante / Equipo":"Jorell Valencia Garcia","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"2","Categoría":"U10 (8–9)","Rango":"Kyu A","Género":"Mixto","Peso":"","Participante / Equipo":"Edi Santiago Velasco Mejía","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"2","Categoría":"U10 (8–9)","Rango":"Kyu A","Género":"Mixto","Peso":"","Participante / Equipo":"Johan Sebastian Ramirez Vega","País":"Colombia","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"3","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Daniel Alejandro Quintero Umaña","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"3","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Davy Lucas B. de Souza","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"3","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Juan Francisco Román Díaz","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"3","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Renato Henríquez Toledo","País":"Chile","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"4","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Lara Beatriz Martins de Asevedo","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"4","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Liz Correa Nassif Nunes","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"4","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Alía Belen Román Díaz","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"4","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Yasmin Paloma Bukalonski dos Santos","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"5","Categoría":"U12 (10-11)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Miguel Martins Alves","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"5","Categoría":"U12 (10-11)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Iñigo Francisco Baez Gallardo","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"5","Categoría":"U12 (10-11)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Luis Felipe Iturrieta Plaza","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"5","Categoría":"U12 (10-11)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Benjamín Medina Ramírez","País":"Chile","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"6","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Francisco Piedrabuena","País":"Uruguay","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"6","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Lucio Tabarez","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"6","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Maximiliano Andrés Espinosa Segura","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"7","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Lara Orsolin de Souza","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"7","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Yani Paola Bukalonki dos Santos","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"7","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Sabrina Abella","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"7","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Luciana Sierra Andrade","País":"Colombia","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"8","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Maximus Otávio M. Santana","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"8","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Juan Lemos","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"8","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Mateo Agustín Araya Machuca","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"9","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Helena Alves Amorim Reis","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"9","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Giovanna Garcia Alves","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"9","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Emilia Catalina Iturrieta Plaza","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"9","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Mirella Amorim Pádua","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"10","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Laís Allana de Melo Bragança","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"10","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Maria Fernanda Duarte Ferreira","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"10","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Yasmin Ávila Barreto","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"10","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Yanni Gabrielly Parente Ferreira da Silva","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"11","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Lincon Shoji Sato Saito","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"11","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Gianluca Rivera Tramontin","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"11","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Talles Augusto Amorim Rodrigues","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"11","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Diego Andrés Neira Araneda","País":"Chile","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"12","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Marcela Correa Nasif Nunes","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"12","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Maria Helena D. Souza","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"12","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Javiera Ignacia Reyes Miranda","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"12","Categoría":"CADETES (14 - 15 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Anna Valentinna Endres Alves","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"13","Categoría":"CADETES (14 - 15 años)","Rango":"Dan","Género":"Femenino","Peso":"","Participante / Equipo":"Carla Gabriela Morales Díaz","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"13","Categoría":"CADETES (14 - 15 años)","Rango":"Dan","Género":"Femenino","Peso":"","Participante / Equipo":"Danna Sophia Cabal Ramirez","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"13","Categoría":"CADETES (14 - 15 años)","Rango":"Dan","Género":"Femenino","Peso":"","Participante / Equipo":"Isabella Souto da Silva","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"14","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Felipe Alonso González Mayen","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"14","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Leonardo Jacob Antoszezem","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"14","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Diego Soto","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"14","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Heitor Moura Pires","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"15","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Ana Maria Weinheimer Teikowsiki. Rodrigues","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"15","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Maria Paz Antonia Yáñez Gamboa","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"15","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Maria Eduarda Aguiar Pinheiro","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"15","Categoría":"JUNIOR (16 - 17 años)","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Sofia Correa","País":"Uruguay","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"16","Categoría":"JUNIOR (16 - 17 años)","Rango":"Dan","Género":"Masculino","Peso":"","Participante / Equipo":"Arthur Felipe Souto Silva","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"16","Categoría":"JUNIOR (16 - 17 años)","Rango":"Dan","Género":"Masculino","Peso":"","Participante / Equipo":"Hilko Jiabão Huang","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"16","Categoría":"JUNIOR (16 - 17 años)","Rango":"Dan","Género":"Masculino","Peso":"","Participante / Equipo":"Vitor Gabriel Branco de Oliveira","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"16","Categoría":"JUNIOR (16 - 17 años)","Rango":"Dan","Género":"Masculino","Peso":"","Participante / Equipo":"Leonardo Potrich Gottardo","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"17","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Francisco Lujambio","País":"Uruguay","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"17","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Rennan Almeida","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"17","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Raone Silva Soares","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"17","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"","Participante / Equipo":"Rômulo Feijó alves","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"18","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Estephania Catalina Méndez Aravena","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"18","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Kelly Johanna Jaramillo López","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"18","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"Ana sofia Baeza","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"18","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"","Participante / Equipo":"PEDRAZA ROMINA LORENA","País":"Argentina","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"19","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Facundo Garay","País":"Uruguay","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"19","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Felipe Gomes da Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"19","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"Lapadula Alejandro","País":"Argentina","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"19","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"","Participante / Equipo":"JON ALFREDO MOLINA","País":"Argentina","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"20","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"BRAVO BRENDA LISETH","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"20","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Sofía Motta","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"20","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"PUENTES PASAMONTI CATERINA","País":"Argentina","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"20","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"","Participante / Equipo":"Rafaela Antonia Nilo Escalante","País":"Chile","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"21","Categoría":"SENIOR","Rango":"","Género":"","Peso":"","Participante / Equipo":"GUEVARA LEONARDO MANUEL","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"21","Categoría":"SENIOR","Rango":"","Género":"","Peso":"","Participante / Equipo":"MENA SANDOVAL CARLOS JESUS","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"21","Categoría":"SENIOR","Rango":"","Género":"","Peso":"","Participante / Equipo":"Moises Braga Vitorino","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"21","Categoría":"SENIOR","Rango":"","Género":"","Peso":"","Participante / Equipo":"Juan Carlo Patricio Morales Díaz","País":"Chile","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"22","Categoría":"SENIOR","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Laís Yumi Sato Saito","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"22","Categoría":"SENIOR","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Carla Ignacia Morales Díaz","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"22","Categoría":"SENIOR","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Beatriz Marques Alves Amorim","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"22","Categoría":"SENIOR","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Mariana Lorena dos Santos Silva","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"23","Categoría":"SENIOR","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Yamil Abraham","País":"Uruguay","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"23","Categoría":"SENIOR","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Patrick Bernardo de Oliveira","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"23","Categoría":"MASTER A","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Edison Zuluaga","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"23","Categoría":"MASTER A","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Ernesto Pin","País":"Uruguay","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"24","Categoría":"MASTER A","Rango":"Dan A","Género":"Masculio","Peso":"","Participante / Equipo":"Robson Luiz de Souza","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"24","Categoría":"MASTER A","Rango":"Dan A","Género":"Masculio","Peso":"","Participante / Equipo":"Diego Pazos","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"24","Categoría":"MASTER A","Rango":"Dan A","Género":"Masculio","Peso":"","Participante / Equipo":"Marcos Roberto Pedroso","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"24","Categoría":"MASTER A","Rango":"Dan A","Género":"Masculio","Peso":"","Participante / Equipo":"Andres Vasco","País":"Colombia","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"25","Categoría":"MASTER B","Rango":"Dan A","Género":"Masculino","Peso":"","Participante / Equipo":"Claudio Barboza","País":"Uruguay","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"25","Categoría":"MASTER B","Rango":"Dan A","Género":"Masculino","Peso":"","Participante / Equipo":"Claudio A. López López","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"25","Categoría":"MASTER B","Rango":"Dan A","Género":"Masculino","Peso":"","Participante / Equipo":"Alvaro Cappuccio","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"25","Categoría":"MASTER B","Rango":"Dan A","Género":"Masculino","Peso":"","Participante / Equipo":"Paulo Roberto de Oliveira Pires","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"26","Categoría":"MASTER B","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Luciana Barbeito","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"26","Categoría":"MASTER B","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Cecilia Modernell","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"26","Categoría":"MASTER A","Rango":"Dan A","Género":"Femenino","Peso":"","Participante / Equipo":"Carla Andrea Díaz Alarcón","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"27","Categoría":"MASTER B","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Julio Mário","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"27","Categoría":"MASTER B","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Marco Aurélio de Oliveira Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"27","Categoría":"MASTER B","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Juan Carlos Morales Catalán","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"27","Categoría":"MASTER B","Rango":"Dan B","Género":"Masculino","Peso":"","Participante / Equipo":"Oscar Lair Budini","País":"Argentina","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"28","Categoría":"MASTER B","Rango":"Dan B","Género":"Femenino","Peso":"","Participante / Equipo":"Luciana de Fátima Ribeiro","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"28","Categoría":"MASTER B","Rango":"Dan B","Género":"Femenino","Peso":"","Participante / Equipo":"Isabella Souto da Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"28","Categoría":"MASTER B","Rango":"Dan B","Género":"Femenino","Peso":"","Participante / Equipo":"Andressa de Oliveira Barbosa","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"28","Categoría":"MASTER B","Rango":"Dan B","Género":"Femenino","Peso":"","Participante / Equipo":"Rose Kiyomi Sato Saito","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"29","Categoría":"MASTER B","Rango":"Dan C","Género":"Masculino","Peso":"","Participante / Equipo":"Valmir de Souza Penteado","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"29","Categoría":"MASTER B","Rango":"Dan C","Género":"Masculino","Peso":"","Participante / Equipo":"Javier Mutter","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"30","Categoría":"Shihan","Rango":"Dan C","Género":"Masculino","Peso":"","Participante / Equipo":"Odair Akira Saito","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"30","Categoría":"Shihan","Rango":"Dan C","Género":"Masculino","Peso":"","Participante / Equipo":"Adriano de Oliveira","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"30","Categoría":"Shihan","Rango":"Dan C","Género":"Masculino","Peso":"","Participante / Equipo":"Tello Hugo","País":"Argentina","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"30","Categoría":"Shihan","Rango":"Dan C","Género":"Masculino","Peso":"","Participante / Equipo":"Antonio Felipe da Silva","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"31","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"KYU","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"31","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"KYU","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"32","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"KYU","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"32","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"KYU","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"32","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"KYU","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"33","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"33","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"33","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"33","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Uruguay","País":"Uruguay","Puesto":4,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"34","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"34","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"34","Categoría":"KATA EQUIPO (1 X PAIS)","Rango":"","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"35","Categoría":"BUNKAI (2 X PAIS)","Rango":"KYU","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"35","Categoría":"BUNKAI (2 X PAIS)","Rango":"KYU","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"36","Categoría":"BUNKAI (2 X PAIS)","Rango":"KYU","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"36","Categoría":"BUNKAI (2 X PAIS)","Rango":"KYU","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"36","Categoría":"BUNKAI (2 X PAIS)","Rango":"KYU","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"37","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"37","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"37","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Masculino","Peso":"","Participante / Equipo":"Equipo de Uruguay","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"38","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"38","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Argentina","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"38","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"38","Categoría":"BUNKAI (2 X PAIS)","Rango":"DAN","Género":"Femenino","Peso":"","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":4,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"39","Categoría":"U8 (6 - 7)","Rango":"Kyu A","Género":"Masculino","Peso":"-30 kg","Participante / Equipo":"Agustina Ignacia Garcia Delgado","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"39","Categoría":"U8 (6 - 7)","Rango":"Kyu A","Género":"Masculino","Peso":"-30 kg","Participante / Equipo":"Mathew Edrick Sanhueza","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"39","Categoría":"U8 (6 - 7)","Rango":"Kyu A","Género":"Masculino","Peso":"-30 kg","Participante / Equipo":"Gabriel Zola","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"39","Categoría":"U8 (6 - 7)","Rango":"Kyu A","Género":"Masculino","Peso":"-30 kg","Participante / Equipo":"Jeronimo Muñoz","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"40","Categoría":"U10 (8–9)","Rango":"Kyu B","Género":"Mixto","Peso":"´+32","Participante / Equipo":"José Tomás Iturrieta Plaza","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"40","Categoría":"U10 (8–9)","Rango":"Kyu B","Género":"Mixto","Peso":"´+32","Participante / Equipo":"Bernardo Guedes Ferreira Tachi","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"40","Categoría":"U10 (8–9)","Rango":"Kyu B","Género":"Mixto","Peso":"-32","Participante / Equipo":"Jorell Valencia Garcia","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"41","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Davy Lucas B. de Souza","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"41","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Juan Francisco Román Díaz","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"41","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Ricardo Paolo Duarte Salas","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"41","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Edi Santiago Velasco Mejía","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"42","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"-32 kg","Participante / Equipo":"Yasmin Paloma Bukalonski dos Santos","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"42","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"-32 kg","Participante / Equipo":"Liz Correa Nassif Nunes","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"42","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"-40 kg","Participante / Equipo":"Emilia Ignacia Neira Araneda","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"42","Categoría":"U12 (10-11)","Rango":"Kyu A","Género":"Femenino","Peso":"-40 kg","Participante / Equipo":"Nicolle Mejia","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"43","Categoría":"U12 (10 - 11)","Rango":"Kyu B","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Iñigo Francisco Baez Gallardo","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"43","Categoría":"U12 (10 - 11)","Rango":"Kyu B","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Miguel Martins Alves","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"43","Categoría":"U12 (10 - 11)","Rango":"Kyu B","Género":"Masculino","Peso":"-34 kg","Participante / Equipo":"Daniel Alejandro Quintero Umaña","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"44","Categoría":"U12 (10 - 11)","Rango":"Kyu B","Género":"Masculino","Peso":"-40 kg","Participante / Equipo":"Luis Felipe Iturrieta Plaza","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"44","Categoría":"U12 (10 - 11)","Rango":"Kyu B","Género":"Masculino","Peso":"-40 kg","Participante / Equipo":"Maximus Otávio M. Santana","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"44","Categoría":"U12 (10 - 11)","Rango":"Kyu B","Género":"Masculino","Peso":"+47 kg","Participante / Equipo":"Oscar Amaro Alejandro Barros Olivares","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"44","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Masculino","Peso":"-40 kg","Participante / Equipo":"Benjamín Medina Ramírez","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"45","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"-42 kg","Participante / Equipo":"Yani Paola Bukalonki dos Santos","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"45","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"-42 kg","Participante / Equipo":"Lara Beatriz Martins de Asevedo","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"45","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"-42 kg","Participante / Equipo":"Sabrina Abella","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"45","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Femenino","Peso":"-42 kg","Participante / Equipo":"Alía Belen Román Díaz","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"46","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"-47 kg","Participante / Equipo":"Emilia Catalina Iturrieta Plaza","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"46","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"+40 kg","Participante / Equipo":"Helena Alves Amorim Reis","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"46","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"+40 kg","Participante / Equipo":"Giovanna Garcia Alves","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"47","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"+52 kg","Participante / Equipo":"Mirella Amorim Padua","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"47","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"+52 kg","Participante / Equipo":"Beatrice Julia Balbina de Oliveira","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"47","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"+52 kg","Participante / Equipo":"Agustina Delgado Jeria","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"47","Categoría":"U14 (12 - 13)","Rango":"Kyu B","Género":"Femenino","Peso":"+47 kg","Participante / Equipo":"Lara Orsolin de Souza","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"48","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Yanni Gabrielly Parente Ferreira da Silva","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"48","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Catalina Antonia Garcia Delgado","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"48","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Florencia Perdomo","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"49","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Yasmin Ávila Barreto","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"49","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Maria Fernanda Duarte Ferreira","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"49","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Femenino","Peso":"-47 kg","Participante / Equipo":"Laís Allana de Melo Bragança","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"50","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Masculino","Peso":"-60 kg","Participante / Equipo":"Maximiliano Andrés Espinosa Segura","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"50","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Masculino","Peso":"-70 kg","Participante / Equipo":"Francisco Lujambio","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"50","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Masculino","Peso":"+70 kg","Participante / Equipo":"Gabriel Fernández","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"51","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Masculino","Peso":"-50 kg","Participante / Equipo":"Miguel Angel Mosquera Cortez","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"51","Categoría":"U14 (12 - 13)","Rango":"Kyu A","Género":"Masculino","Peso":"+55 kg","Participante / Equipo":"Francisco Piedrabuena","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"51","Categoría":"CADETES (14 - 15)","Rango":"Kyu A","Género":"Masculino","Peso":"-57 kg","Participante / Equipo":"Lucio Tabarez","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"52","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Masculino","Peso":"-52 kg","Participante / Equipo":"Talles Augusto Amorim Rodrigues","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"52","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Masculino","Peso":"-52 kg","Participante / Equipo":"Mateo Agustín Araya Machuca","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"53","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"-54 kg","Participante / Equipo":"Florencia Isidora Fuentes Contreras","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"53","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"-54 kg","Participante / Equipo":"Maria Helena D. Souza","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"53","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"-54 kg","Participante / Equipo":"Javiera Ignacia Reyes Miranda","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"53","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"-54 kg","Participante / Equipo":"Yasmin Cristina da Silva Saldanha","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"54","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"-47 kg","Participante / Equipo":"Anna Valentinna Endres Alves","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"54","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Nicolly Santos da Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"54","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Gillian Echazu Palacios","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"55","Categoría":"CADETES (14 - 15)","Rango":"Dan","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Danna Sophia Cabal Ramirez","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"55","Categoría":"CADETES (14 - 15)","Rango":"Dan","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Carla Gabriela Morales Díaz","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"56","Categoría":"CADETES (14 - 15)","Rango":"Dan","Género":"Masculino","Peso":"-52 kg","Participante / Equipo":"Leonardo Potrich Gottardo","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"56","Categoría":"CADETES (14 - 15)","Rango":"Dan","Género":"Masculino","Peso":"-57 kg","Participante / Equipo":"Arthur Felipe Souto Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"57","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Masculino","Peso":"-63 kg","Participante / Equipo":"Luiz Otávio Machado Albino","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"57","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Masculino","Peso":"-63 kg","Participante / Equipo":"Gianluca Rivera Tramontin","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"57","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Masculino","Peso":"-63 kg","Participante / Equipo":"Diego Andrés Neira Araneda","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"57","Categoría":"CADETES (14 - 15)","Rango":"Kyu B","Género":"Masculino","Peso":"-63 kg","Participante / Equipo":"Joaquín Bruna Manzano","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"58","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"-76 kg","Participante / Equipo":"Adelar Manoel dos Reis Junior","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"58","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"-76 kg","Participante / Equipo":"Leonardo Jacob Antoszezem","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"58","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"-76 kg","Participante / Equipo":"Kauan Ferreira da Silva","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"58","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"-76 kg","Participante / Equipo":"Diego Soto","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"59","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"+76 kg","Participante / Equipo":"Otavio dos Santos Rezende","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"59","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"+76 kg","Participante / Equipo":"Heitor Moura Pires","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"59","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"+76 kg","Participante / Equipo":"Marcos Leon Guete","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"59","Categoría":"JUNIOR (16 - 17)","Rango":"Kyu B","Género":"Masculino","Peso":"+76 kg","Participante / Equipo":"Pedro Henrique Carlos da Silva","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"60","Categoría":"JUNIOR (16 - 17)","Rango":"Dan","Género":"Masculino","Peso":"-68 kg","Participante / Equipo":"Hilko Jiabão Huang","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"60","Categoría":"JUNIOR (16 - 17)","Rango":"Dan","Género":"Masculino","Peso":"-61 kg","Participante / Equipo":"Vitor Gabriel Branco de Oliveira","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"61","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Rennan Almeida","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"61","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Rômulo Feijó alves","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"61","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Diego Alejandro Polo Perez","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"62","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Alejandro Leal Ortiz","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"62","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Raone Silva Soares","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"63","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Estephania Catalina Méndez Aravena","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"63","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Marly Yurani Caliz","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"63","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Gabriela Sofia Forero Medrano","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"64","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Narlehia Liseth Enríquez Medina","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"64","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Letícia DI Paula Almeida Santos","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"64","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Ana sofia Baeza","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"65","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"Nerio Andres Zambrano Palma","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"65","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"-60 kg","Participante / Equipo":"JON ALFREDO MOLINA","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"65","Categoría":"SENIOR","Rango":"Kyu A","Género":"Masculino","Peso":"-60 kg","Participante / Equipo":"Deivis Villadiego Arellano","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"66","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Facundo Garay","País":"Uruguay","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"66","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Tadeo Adiego","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"66","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Diego Alejandro Betancourt Corredor","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"67","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"-84 kg","Participante / Equipo":"Andres Lemoine Allin","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"67","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"-84 kg","Participante / Equipo":"Lapadula Alejandro","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"68","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Felipe Gomes da Silva","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"68","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Juliano Alves Camargo","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"68","Categoría":"SENIOR","Rango":"Kyu B","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Nikolaz Armijo Vega","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"69","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"-53 kg","Participante / Equipo":"Ruthmary Payares Galeano","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"69","Categoría":"SENIOR","Rango":"Kyu A","Género":"Femenino","Peso":"-53 kg","Participante / Equipo":"Yasmim Martins da Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"70","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"-55 kg","Participante / Equipo":"Emily Rodríguez Sanzo","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"70","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"-55 kg","Participante / Equipo":"BRAVO BRENDA LISETH","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"70","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Sofía Motta","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"71","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"-66 kg","Participante / Equipo":"Maria Eduarda Aguiar Pinheiro","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"71","Categoría":"JUNIOR","Rango":"Kyu B","Género":"Femenino","Peso":"+66 kg","Participante / Equipo":"Ana Maria Weinheimer Teikowsiki. Rodrigues","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"71","Categoría":"JUNIOR","Rango":"Kyu B","Género":"Femenino","Peso":"+66 kg","Participante / Equipo":"Maria Paz Antonia Yáñez Gamboa","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"72","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"'-68 kg","Participante / Equipo":"Kelly Johanna Jaramillo López","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"72","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"'-68 kg","Participante / Equipo":"Alejandra Jaramillo Diaz","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"72","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"'-68 kg","Participante / Equipo":"Maria de los Angeles Guevara","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"72","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"'-68 kg","Participante / Equipo":"Julia Rodríguez","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"73","Categoría":"SENIOR","Rango":"Kyu B","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"PEDRAZA ROMINA LORENA","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"73","Categoría":"MASTER A","Rango":"Kyu B","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Patrícia da Silva Andrade Rodrigues","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"73","Categoría":"MASTER A","Rango":"Kyu B","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"CEBALLES JENIFER NATALI","País":"Argentina","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"74","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"Moises Braga Vitorino","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"74","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"Luis Adoniz Fernández Rojas","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"74","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"José Nicleiton Rodrigues","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"74","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"Sebastián Elías Escobar Barbosa","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"75","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-60 kg","Participante / Equipo":"Juan Carlo Patricio Morales Díaz","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"75","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-60 kg","Participante / Equipo":"Pedro Luis Pallares De la Hoz","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"76","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Antonio Carlos Ludovico da Silva Filho","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"76","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Waldo Felipe Carvallo Moya","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"77","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-84 kg","Participante / Equipo":"Alfredo Eduardo Lozano Rodriguez","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"77","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-84 kg","Participante / Equipo":"Kevin Guerrero","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"77","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-84 kg","Participante / Equipo":"Yamil Abraham","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"77","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"-84 kg","Participante / Equipo":"Jose David Escobr Barbosa","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"78","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Deyvid Luan Macagnan","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"78","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Saymon Cordeiro","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"78","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"William Stevens Perea","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"78","Categoría":"SENIOR","Rango":"Dan","Género":"Masculino","Peso":"+84 kg","Participante / Equipo":"Juan Carlos Morales Díaz","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"79","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"-68 kg","Participante / Equipo":"Squadrito Noelia","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"79","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"-68 kg","Participante / Equipo":"Djeryka fiamoncini Penteado","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"79","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"-68 kg","Participante / Equipo":"Carla Ignacia Morales Díaz","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"80","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Mariana Lorena dos Santos Silva","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"80","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Camila Souza Reis","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"80","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Valeria Barbeito","País":"Argentina","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"80","Categoría":"SENIOR","Rango":"Dan","Género":"Femenino","Peso":"+68 kg","Participante / Equipo":"Pâmela Mendes Leite da Silva dos Santos","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"81","Categoría":"MASTER A","Rango":"Dan","Género":"Masculino","Peso":"+75 kg","Participante / Equipo":"Edison Zuluaga","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"81","Categoría":"MASTER A","Rango":"Dan","Género":"Masculino","Peso":"+75 kg","Participante / Equipo":"Javier Mutter","País":"Uruguay","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"82","Categoría":"MASTER B","Rango":"Dan","Género":"Masculino","Peso":"+75 kg","Participante / Equipo":"Valmir de Souza Penteado","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"82","Categoría":"MASTER B","Rango":"Dan","Género":"Masculino","Peso":"+75 kg","Participante / Equipo":"Jonas Coelho da Silva","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"82","Categoría":"MASTER B","Rango":"Dan","Género":"Masculino","Peso":"+75 kg","Participante / Equipo":"Juan Carlos Morales Catalán","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"82","Categoría":"MASTER B","Rango":"Dan","Género":"Masculino","Peso":"+75 kg","Participante / Equipo":"Claudio Barboza","País":"Uruguay","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"83","Categoría":"Master A","Rango":"Dan","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Luciana Barbeito","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"83","Categoría":"Master B","Rango":"Dan","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Carla Andrea Díaz Alarcón","País":"Chile","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"83","Categoría":"Master B","Rango":"Dan","Género":"Femenino","Peso":"+61 kg","Participante / Equipo":"Lorena Díaz Panguinao","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"84","Categoría":"Master C","Rango":"Dan","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Andressa de Oliveira Barbosa","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"84","Categoría":"Master C","Rango":"Dan","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Dominyque Novais","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"84","Categoría":"Master C","Rango":"Dan","Género":"Femenino","Peso":"-61 kg","Participante / Equipo":"Virginia Christensen","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"85","Categoría":"MASTER C","Rango":"Dan","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Claudio A. López López","País":"Chile","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"85","Categoría":"MASTER C","Rango":"Dan","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Dicosta Antonio","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"85","Categoría":"MASTER C","Rango":"Dan","Género":"Masculino","Peso":"-75 kg","Participante / Equipo":"Antonio Felipe da Silva","País":"Brasil","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"},{"N.º categoría":"86","Categoría":"Master B","Rango":"Dan","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"Marco Aurélio de Oliveira Silva","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"86","Categoría":"Master B","Rango":"Dan","Género":"Masculino","Peso":"-67 kg","Participante / Equipo":"Tello Hugo","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"87","Categoría":"KUMITE EQUIPO","Rango":"KYUS DANES","Género":"Masculino","Peso":"Open","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"87","Categoría":"KUMITE EQUIPO","Rango":"KYUS DANES","Género":"Masculino","Peso":"Open","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"87","Categoría":"KUMITE EQUIPO","Rango":"KYUS DANES","Género":"Masculino","Peso":"Open","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"88","Categoría":"KUMITE EQUIPO 1 EQUIPO X PAIS 3 COMPETIDORES","Rango":"KYUS DANES","Género":"Femenino","Peso":"Open","Participante / Equipo":"Equipo de Colombia","País":"Colombia","Puesto":1,"Medalla":"Oro","Tipo":"Equipo"},{"N.º categoría":"88","Categoría":"KUMITE EQUIPO 1 EQUIPO X PAIS 3 COMPETIDORES","Rango":"KYUS DANES","Género":"Femenino","Peso":"Open","Participante / Equipo":"Equipo de Brasil","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Equipo"},{"N.º categoría":"88","Categoría":"KUMITE EQUIPO 1 EQUIPO X PAIS 3 COMPETIDORES","Rango":"KYUS DANES","Género":"Femenino","Peso":"Open","Participante / Equipo":"Equipo de Chile","País":"Chile","Puesto":3,"Medalla":"Bronce","Tipo":"Equipo"},{"N.º categoría":"89","Categoría":"JYU KUMITE (2 X PAIS) MAYORES 18 AÑOS","Rango":"Dan","Género":"Masculino","Peso":"-80 kg","Participante / Equipo":"Tello Hugo","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"89","Categoría":"JYU KUMITE (2 X PAIS) MAYORES 18 AÑOS","Rango":"Dan","Género":"Masculino","Peso":"-80 kg","Participante / Equipo":"Rômulo Feijó Alves","País":"Brasil","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"90","Categoría":"JYU KUMITE (2 X PAIS) MAYORES 18 AÑOS","Rango":"Dan","Género":"Masculino","Peso":"+80 kg","Participante / Equipo":"Saenz damian","País":"Argentina","Puesto":1,"Medalla":"Oro","Tipo":"Individual"},{"N.º categoría":"90","Categoría":"JYU KUMITE (2 X PAIS) MAYORES 18 AÑOS","Rango":"Dan","Género":"Masculino","Peso":"+80 kg","Participante / Equipo":"Oscar Lair Budini","País":"Argentina","Puesto":2,"Medalla":"Plata","Tipo":"Individual"},{"N.º categoría":"90","Categoría":"JYU KUMITE (2 X PAIS) MAYORES 18 AÑOS","Rango":"Dan","Género":"Masculino","Peso":"+80 kg","Participante / Equipo":"William Perea","País":"Colombia","Puesto":3,"Medalla":"Bronce","Tipo":"Individual"}]}</script>
+<script>
+(function(){
+'use strict';
+const DATA = JSON.parse(document.getElementById('datos').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const SD = 'Sin dato';
+const MEDS = ['Oro','Plata','Bronce'];
+const MCLS = {Oro:'oro',Plata:'plata',Bronce:'bronce'};
+const nf = new Intl.NumberFormat('es-CO');
+
+/* Banderas oficiales (SVG de flag-icons, basadas en los vectores de Wikimedia Commons) */
+const FLAG_URI = {"Brasil": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWJyIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGcgc3Ryb2tlLXdpZHRoPSIxcHQiPgogICAgPHBhdGggZmlsbD0iIzIyOWU0NSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAwaDY0MHY0ODBIMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNmOGU1MDkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0ibTMyMS40IDQzNiAzMDEuNS0xOTUuN0wzMTkuNiA0NCAxNy4xIDI0MC43eiIvPgogICAgPHBhdGggZmlsbD0iIzJiNDlhMyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDUyLjggMjQwYzAgNzAuMy01Ny4xIDEyNy4zLTEyNy42IDEyNy4zQTEyNy40IDEyNy40IDAgMSAxIDQ1Mi44IDI0MCIvPgogICAgPHBhdGggZmlsbD0iI2ZmZmZlZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJtMjgzLjMgMzE2LjMtNC0yLjMtNCAyIC45LTQuNS0zLjItMy40IDQuNS0uNSAyLjItNCAxLjkgNC4yIDQuNC44LTMuMyAzbTg2IDI2LjMtMy45LTIuMy00IDIgLjgtNC41LTMuMS0zLjMgNC41LS41IDIuMS00LjEgMiA0LjIgNC40LjgtMy40IDMuMW0tMzYuMi0zMC0zLjQtMi0zLjUgMS44LjgtMy45LTIuOC0yLjkgNC0uNCAxLjgtMy42IDEuNiAzLjcgMy45LjctMyAyLjdtODctOC41LTMuNC0yLTMuNSAxLjguOC0zLjktMi43LTIuOCAzLjktLjQgMS44LTMuNSAxLjYgMy42IDMuOC43LTIuOSAyLjZtLTg3LjMtMjItNC0yLjItNCAyIC44LTQuNi0zLjEtMy4zIDQuNS0uNSAyLjEtNC4xIDIgNC4yIDQuNC44LTMuNCAzLjJtLTEwNC42LTM1LTQtMi4yLTQgMiAxLTQuNi0zLjMtMy4zIDQuNi0uNSAyLTQuMSAyIDQuMiA0LjQuOC0zLjMgMy4xbTEzLjMgNTcuMi00LTIuMy00IDIgLjktNC41LTMuMi0zLjMgNC41LS42IDIuMS00IDIgNC4yIDQuNC44LTMuMyAzLjFtMTMyLTY3LjMtMy42LTItMy42IDEuOC44LTQtMi44LTMgNC0uNSAxLjktMy42IDEuNyAzLjggNCAuNy0zIDIuN20tNi43IDM4LjMtMi43LTEuNi0yLjkgMS40LjYtMy4yLTIuMi0yLjMgMy4yLS40IDEuNS0yLjggMS4zIDMgMyAuNS0yLjIgMi4ybS0xNDIuMiA1MC40LTIuNy0xLjUtMi43IDEuMy42LTMtMi4xLTIuMiAzLS40IDEuNC0yLjcgMS4zIDIuOCAzIC42LTIuMyAyTTQxOSAyOTkuOGwtMi4yLTEuMS0yLjIgMSAuNS0yLjMtMS43LTEuNiAyLjQtLjMgMS4yLTIgMSAyIDIuNS41LTEuOSAxLjUiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZWYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0ibTIxOS4zIDI4Ny42LTIuNy0xLjUtMi43IDEuMy42LTMtMi4xLTIuMiAzLS40IDEuNC0yLjcgMS4zIDIuOCAzIC42LTIuMyAyIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmVmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Im0yMTkuMyAyODcuNi0yLjctMS41LTIuNyAxLjMuNi0zLTIuMS0yLjIgMy0uNCAxLjQtMi43IDEuMyAyLjggMyAuNi0yLjMgMm00Mi4zIDMtMi42LTEuNC0yLjcgMS4zLjYtMy0yLjEtMi4yIDMtLjQgMS40LTIuNyAxLjMgMi44IDMgLjUtMi4zIDIuMW0tNC44IDE3LTIuNi0xLjUtMi43IDEuNC42LTMtMi4xLTIuMyAzLS40IDEuNC0yLjcgMS4zIDIuOCAzIC42LTIuMyAybTg3LjQtMjIuMi0yLjYtMS42LTIuOCAxLjQuNi0zLTItMi4zIDMtLjMgMS40LTIuNyAxLjIgMi44IDMgLjUtMi4yIDIuMW0tMjUuMSAzLTIuNy0xLjUtMi43IDEuNC42LTMtMi0yLjMgMy0uMyAxLjQtMi44IDEuMiAyLjkgMyAuNS0yLjIgMi4xbS02OC44LTUuOC0xLjctMS0xLjcuOC40LTEuOS0xLjMtMS40IDEuOS0uMi44LTEuNy44IDEuOCAxLjkuMy0xLjQgMS4zbTE2Ny44IDQ1LjQtMi42LTEuNS0yLjcgMS40LjYtMy0yLjEtMi4zIDMtLjQgMS40LTIuNyAxLjMgMi44IDMgLjYtMi4zIDJtLTIwLjggNi0yLjItMS40LTIuMyAxLjIuNS0yLjYtMS43LTEuOCAyLjUtLjMgMS4yLTIuMyAxIDIuNCAyLjUuNC0xLjkgMS44bTEwLjQgMi4zLTItMS4yLTIuMSAxIC40LTIuMy0xLjYtMS43IDIuMy0uMyAxLjEtMiAxIDIgMi4zLjUtMS43IDEuNm0yOS4xLTIyLjgtMi0xLTIgMSAuNS0yLjMtMS42LTEuNyAyLjMtLjMgMS0yIDEgMi4xIDIuMS40LTEuNiAxLjZtLTM4LjggNDEuOC0yLjUtMS40LTIuNyAxLjIuNi0yLjgtMi0yIDMtLjMgMS4zLTIuNSAxLjIgMi42IDMgLjUtMi4zIDEuOW0uNiAxNC4yLTIuNC0xLjQtMi40IDEuMy42LTIuOC0xLjktMiAyLjctLjQgMS4yLTIuNSAxLjEgMi42IDIuNy41LTIgMm0tMTktMjMuMS0xLjktMS4yLTIgMSAuNC0yLjItMS41LTEuNyAyLjItLjIgMS0yIDEgMiAyLjIuNC0xLjYgMS42bS0xNy44IDIuMy0yLTEuMi0yIDEgLjUtMi4yLTEuNi0xLjcgMi4zLS4yIDEtMiAxIDIgMi4xLjQtMS42IDEuNm0tMzAuNC0yNC42LTItMS4xLTIgMSAuNS0yLjMtMS42LTEuNiAyLjItLjMgMS0yIDEgMiAyLjIuNS0xLjYgMS41bTMuNyA1Ny0xLjYtLjktMS44LjkuNC0yLTEuMy0xLjQgMS45LS4yLjktMS43LjggMS44IDEuOS4zLTEuNCAxLjNtLTQ2LjItODYuNi00LTIuMy00IDIgLjktNC41LTMuMi0zLjMgNC41LS42IDIuMi00IDEuOSA0LjIgNC40LjgtMy4zIDMuMSIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDQ0LjQgMjg1LjhhMTI1IDEyNSAwIDAgMCA1LjgtMTkuOGMtNjcuOC01OS41LTE0My4zLTkwLTIzOC43LTgzLjdhMTI1IDEyNSAwIDAgMC04LjUgMjAuOWMxMTMtMTAuOCAxOTYgMzkuMiAyNDEuNCA4Mi42Ii8+CiAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJtNDE0IDI1Mi40IDIuMyAxLjNhMyAzIDAgMCAwLS4zIDIuMiAzIDMgMCAwIDAgMS40IDEuN3ExIC44IDIgLjcuOSAwIDEuMy0uN2wuMi0uOS0uNS0xLTEuNS0xLjhhOCA4IDAgMCAxLTEuOC0zIDQgNCAwIDAgMSAyLTQuNCA0IDQgMCAwIDEgMi4zLS4yIDcgNyAwIDAgMSAyLjYgMS4ycTIuMSAxLjUgMi42IDMuMmE0IDQgMCAwIDEtLjYgMy4zbC0yLjQtMS41cS41LTEgLjItMS43LS4yLS44LTEuMi0xLjRhMyAzIDAgMCAwLTEuOC0uNyAxIDEgMCAwIDAtLjkuNXEtLjMuNC0uMSAxIC4yLjggMS42IDIuMnQyIDIuNWE0IDQgMCAwIDEtLjMgNC4yIDQgNCAwIDAgMS0xLjkgMS41IDQgNCAwIDAgMS0yLjQuM3EtMS4zLS4zLTIuOC0xLjMtMi4yLTEuNS0yLjctMy4zYTUgNSAwIDAgMSAuNi00em0tMTEuNi03LjYgMi41IDEuM2EzIDMgMCAwIDAtLjIgMi4yIDMgMyAwIDAgMCAxLjQgMS42cTEuMS44IDIgLjYuOSAwIDEuMy0uOGwuMi0uOHEwLS41LS41LTFsLTEuNi0xLjhxLTEuNy0xLjYtMi0yLjhhNCA0IDAgMCAxIC40LTMuMSA0IDQgMCAwIDEgMS42LTEuNCA0IDQgMCAwIDEgMi4yLS4zIDcgNyAwIDAgMSAyLjYgMXEyLjMgMS41IDIuNyAzLjFhNCA0IDAgMCAxLS40IDMuNGwtMi41LTEuNHEuNS0xIC4yLTEuNy0uNC0xLTEuMy0xLjRhMyAzIDAgMCAwLTEuOS0uNiAxIDEgMCAwIDAtLjguNXEtLjMuNC0uMSAxIC4zLjggMS43IDIuMiAxLjUgMS41IDIgMi40YTQgNCAwIDAgMSAwIDQuMiA0IDQgMCAwIDEtMS44IDEuNiA0IDQgMCAwIDEtMi40LjMgOCA4IDAgMCAxLTIuOS0xLjEgNiA2IDAgMCAxLTIuOC0zLjIgNSA1IDAgMCAxIC40LTRtLTE0LjItMy44IDcuMy0xMiA4LjggNS41LTEuMiAyLTYuNC00LTEuNiAyLjcgNiAzLjctMS4zIDItNi0zLjctMiAzLjMgNi43IDQtMS4yIDJ6bS0yMC43LTE3IDEuMS0yIDUuNCAyLjctMi41IDVxLTEuMi4zLTMgLjJhOSA5IDAgMCAxLTMuMy0xIDggOCAwIDAgMS0zLTIuNiA2IDYgMCAwIDEtMS0zLjUgOSA5IDAgMCAxIDEtMy43IDggOCAwIDAgMSAyLjYtMyA2IDYgMCAwIDEgMy42LTEuMXExLjQgMCAzLjIgMSAyLjQgMS4xIDMuMSAyLjhhNSA1IDAgMCAxIC4zIDMuNWwtMi43LS44YTMgMyAwIDAgMC0uMi0ycS0uNC0uOS0xLjYtMS40YTQgNCAwIDAgMC0zLjEtLjNxLTEuNS41LTIuNiAyLjZ0LS43IDMuOGE0IDQgMCAwIDAgMiAyLjRxLjguNSAxLjcuNWgxLjhsLjgtMS42em0tOTAuMi0yMi4zIDItMTQgNC4yLjcgMS4xIDkuOCAzLjktOSA0LjIuNi0yIDEzLjgtMi43LS40IDEuNy0xMC45LTQuNCAxMC41LTIuNy0uNC0xLjEtMTEuMy0xLjYgMTF6bS0xNC4xLTEuNyAxLjMtMTQgMTAuMyAxLS4yIDIuNC03LjUtLjctLjMgMyA3IC43LS4zIDIuNC03LS43LS4zIDMuOCA3LjguNy0uMiAyLjR6Ii8+CiAgICA8ZyBzdHJva2Utb3BhY2l0eT0iLjUiPgogICAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJNMjE2LjUgMTkxLjNxMC0yLjIuNy0zLjZhNyA3IDAgMCAxIDEuNC0xLjkgNSA1IDAgMCAxIDEuOC0xLjJxMS41LS41IDMtLjUgMy4xLjEgNSAyYTcgNyAwIDAgMSAxLjYgNS41cTAgMy4zLTIgNS4zYTcgNyAwIDAgMS01IDEuNyA3IDcgMCAwIDEtNC44LTIgNyA3IDAgMCAxLTEuNy01LjMiLz4KICAgICAgPHBhdGggZmlsbD0iI2Y3ZmZmZiIgZD0iTTIxOS40IDE5MS4zcTAgMi4zIDEgMy42dDIuOCAxLjNhNCA0IDAgMCAwIDIuOC0xLjFxMS0xLjIgMS4xLTMuNy4xLTIuNC0xLTMuNmE0IDQgMCAwIDAtMi43LTEuMyA0IDQgMCAwIDAtMi44IDEuMnEtMS4xIDEuMi0xLjIgMy42Ii8+CiAgICA8L2c+CiAgICA8ZyBzdHJva2Utb3BhY2l0eT0iLjUiPgogICAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJtMjMzIDE5OC41LjItMTRoNnEyLjIgMCAzLjIuNSAxIC4zIDEuNiAxLjNjLjYgMSAuNiAxLjQuNiAyLjNhNCA0IDAgMCAxLTEgMi42IDUgNSAwIDAgMS0yLjcgMS4ybDEuNSAxLjJxLjYuNiAxLjUgMi4zbDEuNyAyLjhoLTMuNGwtMi0zLjItMS40LTItLjktLjYtMS40LS4yaC0uNnY1Ljh6Ii8+CiAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMzYgMTkwLjVoMnEyLjEgMCAyLjYtLjIuNS0uMS44LS41LjQtLjYuMy0xIDAtLjktLjQtMS4yLS4zLS40LTEtLjZoLTJsLTIuMy0uMXoiLz4KICAgIDwvZz4KICAgIDxnIHN0cm9rZS1vcGFjaXR5PSIuNSI+CiAgICAgIDxwYXRoIGZpbGw9IiMzMDllM2EiIGQ9Im0yNDkgMTg1LjIgNS4yLjNxMS43IDAgMi42LjNhNSA1IDAgMCAxIDIgMS40IDYgNiAwIDAgMSAxLjIgMi40cS40IDEuNC4zIDMuM2E5IDkgMCAwIDEtLjUgM3EtLjYgMS41LTEuNyAyLjRhNSA1IDAgMCAxLTIgMXEtMSAuMy0yLjUuMmwtNS4zLS4zeiIvPgogICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJtMjUxLjcgMTg3LjctLjUgOS4zaDMuOHEuOCAwIDEuMi0uNS41LS40LjgtMS4zdC40LTIuNmwtLjEtMi41YTMgMyAwIDAgMC0uOC0xLjRsLTEuMi0uNy0yLjMtLjN6Ii8+CiAgICA8L2c+CiAgICA8ZyBzdHJva2Utb3BhY2l0eT0iLjUiPgogICAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJtMzE3LjYgMjEwLjIgMy4zLTEzLjYgNC40IDEgMy4yIDFxMS4xLjYgMS42IDEuOXQuMiAyLjhxLS4zIDEuMi0xIDJhNCA0IDAgMCAxLTMgMS40cS0xIDAtMy0uNWwtMS43LS41LTEuMiA1LjJ6Ii8+CiAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0zMjMgMTk5LjYtLjggMy44IDEuNS40cTEuNi40IDIuMi4zYTIgMiAwIDAgMCAxLjYtMS41cTAtLjctLjItMS4zYTIgMiAwIDAgMC0xLS45bC0xLjktLjUtMS4zLS4zeiIvPgogICAgPC9nPgogICAgPGcgc3Ryb2tlLW9wYWNpdHk9Ii41Ij4KICAgICAgPHBhdGggZmlsbD0iIzMwOWUzYSIgZD0ibTMzMC42IDIxNC4xIDQuNy0xMy4yIDUuNSAycTIuMi44IDMgMS40LjguNyAxIDEuOGMuMiAxLjEuMiAxLjUgMCAyLjNxLS42IDEuNS0xLjggMi4yLTEuMi42LTMgLjMuNi43IDEgMS42bC44IDIuNy42IDMuMS0zLjEtMS4xLTEtMy42LS43LTIuNC0uNi0uOHEtLjMtLjQtMS4zLS43bC0uNS0uMi0yIDUuNnoiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0ibTMzNiAyMDcuNCAxLjkuN3EyIC43IDIuNS43dC45LS4zcS41LS4zLjYtLjkuMy0uNiAwLTEuMmwtLjgtLjktMi0uNy0yLS43LTEuMiAzLjN6Ii8+CiAgICA8L2c+CiAgICA8ZyBzdHJva2Utb3BhY2l0eT0iLjUiPgogICAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJNMzQ3IDIxMy42YTkgOSAwIDAgMSAxLjctMy4ybDEuOC0xLjUgMi0uN3ExLjUtLjEgMy4xLjRhNyA3IDAgMCAxIDQuMiAzLjNxMS4yIDIuNC4yIDUuN2E3IDcgMCAwIDEtMy40IDQuNXEtMi4zIDEuMy01LjIuNGE3IDcgMCAwIDEtNC4yLTMuMyA3IDcgMCAwIDEtLjItNS42Ii8+CiAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0zNDkuOCAyMTQuNHEtLjcgMi4zIDAgMy44Yy43IDEuNSAxLjIgMS42IDIuMyAycTEuNS41IDMtLjQgMS40LS44IDIuMS0zLjIuOC0yLjIgMC0zLjdhNCA0IDAgMCAwLTIuMi0yIDQgNCAwIDAgMC0zIC4zcS0xLjUuOC0yLjIgMy4yIi8+CiAgICA8L2c+CiAgICA8ZyBzdHJva2Utb3BhY2l0eT0iLjUiPgogICAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJtMzc0LjMgMjMzLjEgNi40LTEyLjQgNS4zIDIuN2ExMCAxMCAwIDAgMSAyLjcgMS45cS44LjcuOCAxLjljMCAxLjIgMCAxLjUtLjQgMi4yYTQgNCAwIDAgMS0yIDJxLTEuNS40LTMuMS0uMi42IDEgLjggMS43LjMuOS40IDIuOGwuMiAzLjItMy0xLjUtLjQtMy43LS4zLTIuNS0uNS0xLTEuMi0uNy0uNS0uMy0yLjcgNS4yeiIvPgogICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJtMzgwLjUgMjI3LjIgMS45IDFxMS44IDEgMi4zIDF0MS0uMnEuNC0uMi43LS44dC4yLTEuMmwtLjctMS0xLjgtMS0yLTF6Ii8+CiAgICA8L2c+CiAgICA8ZyBzdHJva2Utb3BhY2l0eT0iLjUiPgogICAgICA8cGF0aCBmaWxsPSIjMzA5ZTNhIiBkPSJNNDI2LjEgMjU4LjdhOSA5IDAgMCAxIDIuNS0yLjYgNyA3IDAgMCAxIDIuMi0uOSA2IDYgMCAwIDEgMi4yIDBxMS41LjMgMi44IDEuMmE3IDcgMCAwIDEgMyA0LjRxLjQgMi42LTEuNCA1LjVhNyA3IDAgMCAxLTQuNSAzLjMgNyA3IDAgMCAxLTUuMi0xLjEgNyA3IDAgMCAxLTMtNC40cS0uNC0yLjcgMS40LTUuNCIvPgogICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDI4LjYgMjYwLjNxLTEuNCAyLTEuMSAzLjZhNCA0IDAgMCAwIDEuNiAyLjVxMS41IDEgMyAuNnQyLjktMi40cTEuNC0yLjEgMS4xLTMuNnQtMS42LTIuNmMtMS40LTEuMS0yLS44LTMtLjVxLTEuNS4zLTMgMi40eiIvPgogICAgPC9nPgogICAgPHBhdGggZmlsbD0iIzMwOWUzYSIgZD0ibTMwMS44IDIwNC41IDIuMy05LjggNy4yIDEuNy0uMyAxLjYtNS4zLTEuMi0uNSAyLjIgNC45IDEuMS0uNCAxLjctNC45LTEuMi0uNiAyLjcgNS41IDEuMy0uNCAxLjZ6Ii8+CiAgPC9nPgo8L3N2Zz4K", "Chile": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWNsIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImNsLWEiPgogICAgICA8cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNMCAwaDY4Mi43djUxMkgweiIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXBhdGg9InVybCgjY2wtYSkiIHRyYW5zZm9ybT0ic2NhbGUoLjkzNzUpIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yNTYgMGg1MTJ2MjU2SDI1NnoiLz4KICAgIDxwYXRoIGZpbGw9IiMwMDM5YTYiIGQ9Ik0wIDBoMjU2djI1NkgweiIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE2Ny44IDE5MS43IDEyOC4yIDE2MmwtMzkuNSAzMCAxNC43LTQ4LjhMNjQgMTEzLjFsNDguNy0uNUwxMjcuOCA2NGwxNS41IDQ4LjUgNDguNy4xLTM5LjIgMzAuNHoiLz4KICAgIDxwYXRoIGZpbGw9IiNkNTJiMWUiIGQ9Ik0wIDI1Nmg3Njh2MjU2SDB6Ii8+CiAgPC9nPgo8L3N2Zz4K", "Colombia": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWNvIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2Utd2lkdGg9IjFwdCI+CiAgICA8cGF0aCBmaWxsPSIjZmZlODAwIiBkPSJNMCAwaDY0MHY0ODBIMHoiLz4KICAgIDxwYXRoIGZpbGw9IiMwMDE0OGUiIGQ9Ik0wIDI0MGg2NDB2MjQwSDB6Ii8+CiAgICA8cGF0aCBmaWxsPSIjZGEwMDEwIiBkPSJNMCAzNjBoNjQwdjEyMEgweiIvPgogIDwvZz4KPC9zdmc+Cg==", "Argentina": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1hciIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxwYXRoIGZpbGw9IiM3NGFjZGYiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDE2MGg2NDB2MTYwSDB6Ii8+CiAgPGcgaWQ9ImFyLWMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NClzY2FsZSguOTYpIj4KICAgIDxwYXRoIGlkPSJhci1hIiBmaWxsPSIjZjZiNDBlIiBzdHJva2U9IiM4NTM0MGEiIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJtMzk2LjggMjUxLjMgMjguNSA2MnMuNSAxLjIgMS4zLjljLjgtLjQuMy0xLjYuMy0xLjZsLTIzLjctNjRtLS43IDI0LjJjLS40IDkuNCA1LjQgMTQuNiA0LjcgMjNzMy44IDEzLjIgNSAxNi41YzEgMy4zLTEuMiA1LjItLjMgNS43IDEgLjUgMy0yLjEgMi40LTYuOHMtNC4yLTYtMy40LTE2LjMtNC4yLTEyLjctMy0yMiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjYXItYSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoMjIuNSA0MDAgMjUwKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjYXItYSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgNDAwIDI1MCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2FyLWEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDY3LjUgNDAwIDI1MCkiLz4KICAgIDxwYXRoIGlkPSJhci1iIiBmaWxsPSIjODUzNDBhIiBkPSJNNDA0LjMgMjc0LjRjLjUgOSA1LjYgMTMgNC42IDIxLjMgMi4yLTYuNS0zLjEtMTEuNi0yLjgtMjEuMm0tNy43LTIzLjggMTkuNSA0Mi42LTE2LjMtNDMuOSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjYXItYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoMjIuNSA0MDAgMjUwKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjYXItYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgNDAwIDI1MCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2FyLWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDY3LjUgNDAwIDI1MCkiLz4KICA8L2c+CiAgPHVzZSB4bGluazpocmVmPSIjYXItYyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMzIwIDI0MCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNhci1jIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMzIwIDI0MCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNhci1jIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMzIwIDI0MCkiLz4KICA8Y2lyY2xlIGN4PSIzMjAiIGN5PSIyNDAiIHI9IjI2LjciIGZpbGw9IiNmNmI0MGUiIHN0cm9rZT0iIzg1MzQwYSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8cGF0aCBpZD0iYXItaCIgZmlsbD0iIzg0MzUxMSIgc3Ryb2tlLXdpZHRoPSIxIiBkPSJNMzI5IDIzNC4zYy0xLjcgMC0zLjUuOC00LjUgMi40IDIgMS45IDYuNiAyIDkuNy0uMmE3IDcgMCAwIDAtNS4xLTIuMnptMCAuNGMxLjggMCAzLjUuOCAzLjcgMS42LTIgMi4zLTUuMyAyLTcuNC40cTEuNi0yIDMuOC0yeiIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2FyLWQiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDY0MC4yIDApIi8+CiAgPHVzZSB4bGluazpocmVmPSIjYXItZSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJtYXRyaXgoLTEgMCAwIDEgNjQwLjIgMCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNhci1mIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOC4xKSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2FyLWciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDY0MC4yIDApIi8+CiAgPHBhdGggZmlsbD0iIzg1MzQwYSIgZD0iTTMxNiAyNDMuN2ExLjggMS44IDAgMSAwIDEuOCAyLjkgNCA0IDAgMCAwIDIuMi42aC4ycTEgMCAyLjMtLjYuNS43IDEuNS43YTEuOCAxLjggMCAwIDAgLjMtMy42cS44LjMuOCAxLjJhMS4yIDEuMiAwIDAgMS0yLjQgMCAzIDMgMCAwIDEtMi42IDEuNyAzIDMgMCAwIDEtMi41LTEuN3EtLjEgMS4xLTEuMyAxLjItMS0uMS0xLjItMS4yYy0uMi0xLjEuMy0xIC44LTEuMnptMiA1LjRjLTIuMSAwLTMgMi00LjggMy4xIDEtLjQgMS44LTEuMiAzLjMtMnMyLjYuMiAzLjUuMiAyLTEgMy41LS4ybDMuMyAyYy0xLjktMS4yLTIuNy0zLTQuOC0zcS0uNyAwLTIgLjZ6Ii8+CiAgPHBhdGggZmlsbD0iIzg1MzQwYSIgZD0iTTMxNy4yIDI1MS42cS0xLjEgMC0zLjQuNmMzLjctLjggNC41LjUgNi4yLjUgMS42IDAgMi41LTEuMyA2LjEtLjUtNC0xLjItNC45LS40LTYuMS0uNC0uOCAwLTEuNC0uMy0yLjgtLjIiLz4KICA8cGF0aCBmaWxsPSIjODUzNDBhIiBkPSJNMzE0IDI1Mi4yaC0uOGM0LjMuNSAyLjMgMyA2LjggM3MyLjUtMi41IDYuOC0zYy00LjUtLjQtMy4xIDIuMy02LjggMi4zLTMuNSAwLTIuNC0yLjMtNi0yLjMiLz4KICA8cGF0aCBmaWxsPSIjODUzNDBhIiBkPSJNMzIzLjcgMjU4LjlhMy43IDMuNyAwIDAgMC03LjQgMCAzLjggMy44IDAgMCAxIDcuNCAwIi8+CiAgPHBhdGggaWQ9ImFyLWUiIGZpbGw9IiM4NTM0MGEiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTMwMy40IDIzNC4zYzQuNy00LjEgMTAuNy00LjggMTQtMS43YTggOCAwIDAgMSAxLjUgMy40cS42IDMuNi0yLjEgNy41bC44LjRxMi40LTQuNyAxLjYtOS40bC0uNi0yLjNjLTQuNS0zLjctMTAuNy00LTE1LjIgMnoiLz4KICA8cGF0aCBpZD0iYXItZCIgZmlsbD0iIzg1MzQwYSIgc3Ryb2tlLXdpZHRoPSIxIiBkPSJNMzEwLjggMjMzYzIuNyAwIDMuMy42IDQuNSAxLjcgMS4yIDEgMS45LjggMiAxIC4zLjIgMCAuOC0uMy42cS0uNy0uMi0yLjUtMS42Yy0xLjgtMS40LTIuNS0xLTMuNy0xLTMuNyAwLTUuNyAzLTYuMSAyLjgtLjUtLjIgMi0zLjUgNi4xLTMuNSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2FyLWgiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xOC40KSIvPgogIDxjaXJjbGUgaWQ9ImFyLWYiIGN4PSIzMTAuOSIgY3k9IjIzNi4zIiByPSIxLjgiIGZpbGw9IiM4NTM0MGEiIHN0cm9rZS13aWR0aD0iMSIvPgogIDxwYXRoIGlkPSJhci1nIiBmaWxsPSIjODUzNDBhIiBzdHJva2Utd2lkdGg9IjEiIGQ9Ik0zMDUuOSAyMzcuNWMzLjUgMi43IDcgMi41IDkgMS4zIDItMS4zIDItMS43IDEuNi0xLjdzLS44LjQtMi40IDEuM2MtMS43LjgtNC4xLjgtOC4yLS45Ii8+Cjwvc3ZnPgo=", "Uruguay": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy11eSIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogIDxwYXRoIGZpbGw9IiMwMDM4YTgiIGQ9Ik0yNjYgNTMuM2gzNzR2NTMuNEgyNjZ6bTAgMTA2LjdoMzc0djUzLjNIMjY2ek0wIDI2Ni43aDY0MFYzMjBIMHptMCAxMDYuNmg2NDB2NTMuNEgweiIvPgogIDxnIGZpbGw9IiNmY2QxMTYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW1pdGVybGltaXQ9IjIwIiBzdHJva2Utd2lkdGg9Ii42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzMuMyAxMzMuMylzY2FsZSgyLjkzMzMzKSI+CiAgICA8ZyBpZD0idXktYyI+CiAgICAgIDxnIGlkPSJ1eS1iIj4KICAgICAgICA8ZyBpZD0idXktYSI+CiAgICAgICAgICA8cGF0aCBzdHJva2UtbGluZWNhcD0ic3F1YXJlIiBkPSJtLTIgOC45IDMgNC41Yy0xMi40IDktNC45IDE0LjItMTMuNiAxNyA1LjQtNS4yLS45LTUuNyAzLjctMTYuOCIvPgogICAgICAgICAgPHBhdGggZmlsbD0ibm9uZSIgZD0iTS00LjIgMTAuMmMtNi44IDExLjItMi40IDE3LjQtOC40IDIwLjMiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0wIDBoNkwwIDMzLTYgMGg2djMzIi8+CiAgICAgICAgPC9nPgogICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3V5LWEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIvPgogICAgICA8L2c+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3V5LWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDkwKSIvPgogICAgPC9nPgogICAgPHVzZSB4bGluazpocmVmPSIjdXktYyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJzY2FsZSgtMSkiLz4KICAgIDxjaXJjbGUgcj0iMTEiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMzLjMgMTMzLjMpc2NhbGUoLjI5MzMzKSI+CiAgICA8ZyBpZD0idXktZCI+CiAgICAgIDxwYXRoIGQ9Ik04MS00NGMtNyA4LTExLTYtMzYtNlMxNi0zNSAxMi0zOHMyMS0yMSAyOS0yMiAzMSA3IDQwIDE2bS0yOSA5YzcgNiAxIDE5LTYgMTlTMjYtMjggMzItMzYiLz4KICAgICAgPHBhdGggZD0iTTE5LTI2YzEtMTIgMTEtMTQgMjctMTRzMjMgMTIgMjkgMTVjLTcgMC0xMy0xMC0yOS0xMHMtMTYgMC0yNyAxMG0zIDJjNC02IDkgNiAyMCA2czE3LTMgMjQtOC0xMCAxMi0yMSAxMi0yNi02LTIzLTEwIi8+CiAgICAgIDxwYXRoIGQ9Ik01Ni0xN2MxMy03IDUtMTcgMC0xOSAyIDIgMTAgMTIgMCAxOU0wIDQzYzYgMCA4LTIgMTYtMnMyNyAxMSAzOCA3Yy0yMyA5LTE0IDMtNTQgM2gtNW02MyA2Yy00LTctMy01LTExLTE2IDggNiAxMCA5IDExIDE2TTAgNjdjMjUgMCAyMS01IDU0LTE5LTI0IDMtMjkgMTEtNTQgMTFoLTVtNS0yOWM3IDAgOS01IDE3LTVzMTkgMyAyNCA3YzEgMS0zLTgtMTEtOVMyNSA5IDE2IDdjMCA0IDMgMyA0IDkgMCA1LTkgNS0xMSAwIDIgOC00IDgtOSA4Ii8+CiAgICA8L2c+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN1eS1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIi8+CiAgICA8cGF0aCBkPSJNMCA3NmMtNSAwLTE4IDMgMCAzczUtMyAwLTMiLz4KICA8L2c+Cjwvc3ZnPgo="};
+const flagImg = (p,cls='') => FLAG_URI[p] ? `<img class="flag ${cls}" src="${FLAG_URI[p]}" alt="Bandera de ${esc(p)}" width="28" height="21">` : '';
+const flagChip = p => flagImg(p);
+
+/* Normalización SOLO para filtros; en pantalla se muestra el dato original */
+const normG = g => { g=(g||'').trim(); if(!g) return SD; if(/^masculio$/i.test(g)) return 'Masculino'; return g.charAt(0).toUpperCase()+g.slice(1).toLowerCase(); };
+const normR = r => { r=(r||'').trim(); if(!r) return SD; if(r.toUpperCase()==='DAN') return 'Dan'; return r; };
+
+const rows = DATA.resultados.map((x,i)=>({
+  i, n:+x['N.º categoría'], cat:x['Categoría'], rango:x['Rango'], gen:x['Género'], peso:x['Peso'],
+  who:x['Participante / Equipo'], pais:x['País'], puesto:x['Puesto'], med:x['Medalla'], tipo:x['Tipo'],
+  g:normG(x['Género']), r:normR(x['Rango']),
+  hay: fold(x['Participante / Equipo']+' '+x['País'])
+}));
+
+/* Categorías */
+const groups = new Map();
+rows.forEach(r=>{ if(!groups.has(r.n)) groups.set(r.n,{n:r.n,rows:[]}); groups.get(r.n).rows.push(r); });
+const ATTRS = ['cat','rango','gen','peso'];
+const ATTR_LABEL = {cat:'División', rango:'Rango', gen:'Género', peso:'Peso'};
+groups.forEach(g=>{
+  g.uni = {};
+  ATTRS.forEach(a=>{ const vals=[...new Set(g.rows.map(r=>r[a]))]; g.uni[a] = vals.length===1; g['vals_'+a]=vals; });
+  g.tipo = g.rows[0].tipo;
+  g.title = g.uni.cat ? g.rows[0].cat : g.vals_cat.join(' / ');
+});
+
+/* Totales calculados desde los registros */
+const tally = {};
+rows.forEach(r=>{ const t = tally[r.pais] || (tally[r.pais]={pais:r.pais,Oro:0,Plata:0,Bronce:0,Total:0,ind:0,eq:0}); t[r.med]++; t.Total++; (r.tipo==='Equipo'?t.eq++:t.ind++); });
+const sorted = Object.values(tally).sort((a,b)=> b.Oro-a.Oro || b.Plata-a.Plata || b.Bronce-a.Bronce);
+const tot = {Oro:0,Plata:0,Bronce:0,Total:0};
+sorted.forEach(t=>{ MEDS.forEach(m=>tot[m]+=t[m]); tot.Total+=t.Total; });
+const nCats = groups.size, nPaises = sorted.length, nInd=rows.filter(r=>r.tipo!=='Equipo').length, nEq=rows.length-nInd;
+
+/* Verificación contra tabla oficial y resumen */
+(function verificar(){
+  const problems=[];
+  const off = DATA.tabla_general;
+  if(off.length!==sorted.length) problems.push('El número de países difiere de la tabla oficial.');
+  sorted.forEach((t,idx)=>{
+    const o = off.find(x=>x['País']===t.pais);
+    if(!o){ problems.push(t.pais+': no figura en la tabla oficial.'); return; }
+    MEDS.forEach(m=>{ if(o[m]!==t[m]) problems.push(`${t.pais}: ${m} calculado ${t[m]}, oficial ${o[m]}.`); });
+    if(o.Total!==t.Total) problems.push(`${t.pais}: total calculado ${t.Total}, oficial ${o.Total}.`);
+    if(o['Posición']!==idx+1) problems.push(`${t.pais}: posición calculada ${idx+1}, oficial ${o['Posición']}.`);
+  });
+  const rs = DATA.resumen;
+  if(rs.categorias!==nCats) problems.push(`Categorías: ${nCats} calculadas, ${rs.categorias} en el resumen.`);
+  if(rs.registros_medalla!==rows.length) problems.push(`Registros: ${rows.length} calculados, ${rs.registros_medalla} en el resumen.`);
+  if(rs.paises_con_medallas!==nPaises) problems.push('El número de países difiere del resumen.');
+  if(rs.medallas.oro!==tot.Oro||rs.medallas.plata!==tot.Plata||rs.medallas.bronce!==tot.Bronce||rs.medallas.total!==tot.Total) problems.push('Los totales de medallas difieren del resumen.');
+  const el=$('#verif');
+  if(!problems.length){
+    el.textContent = `Totales verificados: los ${nf.format(rows.length)} registros suman ${tot.Oro} oro, ${tot.Plata} plata y ${tot.Bronce} bronce, y coinciden con la tabla general y el resumen oficial.`;
+  } else { el.classList.add('bad'); el.textContent = 'Atención, hay diferencias entre los registros y la tabla oficial: '+problems.join(' '); }
+})();
+
+/* Hero */
+$('#lead').textContent = `Resultados de ${nCats} categorías individuales y de equipos, con ${nPaises} países en el medallero: ${sorted.map(t=>t.pais).join(', ')}.`;
+(function kpis(){
+  const items = [
+    ['Categorías', nCats, ''], ['Países con medallas', nPaises, ''], ['Medallas', nf.format(tot.Total), ''],
+    ['Oro', tot.Oro, 'oro'], ['Plata', tot.Plata, 'plata'], ['Bronce', tot.Bronce, 'bronce']
+  ];
+  $('#kpis').innerHTML = items.map(([k,v,c])=>`<div><dt>${c?`<span class="med ${c}"><i aria-hidden="true"></i></span>`:''}${k}</dt><dd>${v}</dd></div>`).join('');
+})();
+
+/* Medallero */
+(function medallero(){
+  const max = Math.max(...sorted.map(t=>t.Total));
+  $('#medBody').innerHTML = sorted.map((t,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><button type="button" class="pais-btn" data-pais="${esc(t.pais)}" aria-label="Ver resultados de ${esc(t.pais)}">${flagChip(t.pais)}${esc(t.pais)}</button></td>
+      <td class="num-oro">${t.Oro}</td><td class="num-plata">${t.Plata}</td><td class="num-bronce">${t.Bronce}</td>
+      <td class="tot">${t.Total}</td>
+      <td aria-hidden="true"><div class="stack" style="width:${(t.Total/max*100).toFixed(1)}%"><b class="a" style="width:${t.Oro/t.Total*100}%"></b><b class="b" style="width:${t.Plata/t.Total*100}%"></b><b class="c" style="width:${t.Bronce/t.Total*100}%"></b></div></td>
+    </tr>`).join('');
+  $('#medFoot').innerHTML = `<tr><td></td><td>Total del torneo</td><td class="num-oro">${tot.Oro}</td><td class="num-plata">${tot.Plata}</td><td class="num-bronce">${tot.Bronce}</td><td class="tot">${tot.Total}</td><td></td></tr>`;
+})();
+
+/* Etiquetas */
+const tagHTML = (txt, cls='') => `<span class="tag ${cls}">${esc(txt)}</span>`;
+const medHTML = m => `<span class="med ${MCLS[m]}"><i aria-hidden="true"></i>${esc(m)}</span>`;
+const ppHTML = p => `<span class="pp">${flagChip(p)}<span>${esc(p)}</span></span>`;
+function uniformTags(g){
+  const t=[];
+  if(g.tipo==='Equipo') t.push(tagHTML('Equipos','eq'));
+  if(g.uni.rango && g.rows[0].rango) t.push(tagHTML('Rango '+g.rows[0].rango));
+  if(g.uni.gen && g.rows[0].gen) t.push(tagHTML(g.rows[0].gen));
+  if(g.uni.peso && g.rows[0].peso) t.push(tagHTML('Peso '+g.rows[0].peso));
+  return t.join('');
+}
+function rowTags(g,r){
+  const t=[];
+  ATTRS.forEach(a=>{ if(!g.uni[a]){ const v=r[a]; if(a==='cat') t.push(tagHTML(v||SD, v?'':'nd')); else t.push(tagHTML(`${ATTR_LABEL[a]} ${v||'sin dato'}`, v?'':'nd')); } });
+  return t.join('');
+}
+
+/* Países */
+(function paises(){
+  $('#paisesGrid').innerHTML = sorted.map((t,i)=>{
+    const champs = rows.filter(r=>r.pais===t.pais && r.med==='Oro');
+    return `<article class="pcard">
+      <h3>${flagImg(t.pais,'big')}${esc(t.pais)}</h3>
+      <p class="sub">Puesto ${i+1} del medallero, ${t.Total} medallas</p>
+      <div class="mcount">
+        <div><strong class="num-oro">${t.Oro}</strong><span class="med oro"><i aria-hidden="true"></i>Oro</span></div>
+        <div><strong class="num-plata">${t.Plata}</strong><span class="med plata"><i aria-hidden="true"></i>Plata</span></div>
+        <div><strong class="num-bronce">${t.Bronce}</strong><span class="med bronce"><i aria-hidden="true"></i>Bronce</span></div>
+      </div>
+      <p class="split">${t.ind} medallas en categorías individuales y ${t.eq} en equipos.</p>
+      <details><summary>Campeones de ${esc(t.pais)} (${champs.length})</summary>
+        <ul>${champs.map(c=>`<li>${esc(c.who)}<small>Categoría ${c.n}: ${esc(groups.get(c.n).title)}${c.peso?' ('+esc(c.peso)+')':''}</small></li>`).join('')}</ul>
+      </details>
+      <button type="button" class="btn pais-btn2" data-pais="${esc(t.pais)}">Ver todos sus resultados</button>
+    </article>`; }).join('');
+})();
+
+/* Campeones */
+const camp = {pais:'', tipo:''};
+function renderCamp(){
+  const list = rows.filter(r=>r.med==='Oro' && (!camp.pais||r.pais===camp.pais) && (!camp.tipo||r.tipo===camp.tipo));
+  $('#campSub').textContent = `${list.length} ${list.length===1?'campeón':'campeones'} de ${rows.filter(r=>r.med==='Oro').length} categorías con medalla de oro.`;
+  $('#campGrid').innerHTML = list.length ? list.map(r=>{
+    const g=groups.get(r.n);
+    const t=[]; if(r.tipo==='Equipo') t.push(tagHTML('Equipos','eq'));
+    if(r.rango) t.push(tagHTML('Rango '+r.rango)); if(r.gen) t.push(tagHTML(r.gen)); if(r.peso) t.push(tagHTML('Peso '+r.peso));
+    return `<article class="champ">
+      <span class="cn">Categoría ${r.n}</span>
+      <span class="ct">${esc(r.cat)}</span>
+      <div class="tags">${t.join('')}</div>
+      <span class="who">${esc(r.who)}</span>
+      <span class="pp">${medHTML('Oro')} ${ppHTML(r.pais)}</span>
+    </article>`; }).join('') : '<p class="empty">No hay campeones con esa combinación.</p>';
+}
+(function campChips(){
+  const defs = [['pais','', 'Todos los países'], ...sorted.map(t=>['pais',t.pais,t.pais]), ['tipo','Individual','Individuales'], ['tipo','Equipo','Equipos']];
+  const box = $('#campChips');
+  box.innerHTML = defs.map(([k,v,l])=>`<button type="button" class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('');
+  const sync=()=>box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed', String(camp[b.dataset.k]===b.dataset.v)));
+  box.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return;
+    const k=b.dataset.k,v=b.dataset.v; camp[k] = (k==='tipo' && camp.tipo===v) ? '' : v; sync(); renderCamp(); });
+  sync();
+})();
+
+/* Filtros */
+const state = {q:'',pais:'',cat:'',gen:'',rango:'',med:'',tipo:''};
+(function poblar(){
+  const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+  const count=(fn)=>{const m=new Map(); rows.forEach(r=>{const k=fn(r); m.set(k,(m.get(k)||0)+1)}); return m;};
+  $('#fPais').innerHTML = opt('','Todos los países') + sorted.map(t=>opt(t.pais,`${t.pais} (${t.Total})`)).join('');
+  $('#fCat').innerHTML = opt('','Todas las categorías') + [...groups.values()].map(g=>opt(g.n,`${g.n}. ${g.title}${g.uni.rango&&g.rows[0].rango?' - '+g.rows[0].rango:''}${g.uni.gen&&g.rows[0].gen?' - '+g.rows[0].gen:''}${g.uni.peso&&g.rows[0].peso?' - '+g.rows[0].peso:''}`)).join('');
+  const gm=count(r=>r.g), gord=['Masculino','Femenino','Mixto',SD];
+  $('#fGen').innerHTML = opt('','Todos los géneros') + [...gm.keys()].sort((a,b)=>(gord.indexOf(a)<0?9:gord.indexOf(a))-(gord.indexOf(b)<0?9:gord.indexOf(b))).map(k=>opt(k,`${k} (${gm.get(k)})`)).join('');
+  const rm=count(r=>r.r), rord=['Kyu A','Kyu B','KYU','Dan','Dan A','Dan B','Dan C','KYUS DANES',SD];
+  $('#fRango').innerHTML = opt('','Todos los rangos') + [...rm.keys()].sort((a,b)=>(rord.indexOf(a)<0?99:rord.indexOf(a))-(rord.indexOf(b)<0?99:rord.indexOf(b))).map(k=>opt(k,`${k} (${rm.get(k)})`)).join('');
+  $('#fMed').innerHTML = opt('','Todas las medallas') + MEDS.map(m=>opt(m,`${m} (${tot[m]})`)).join('');
+})();
+
+function match(r){
+  if(state.q && !r.hay.includes(fold(state.q.trim()))) return false;
+  if(state.pais && r.pais!==state.pais) return false;
+  if(state.cat && String(r.n)!==state.cat) return false;
+  if(state.gen && r.g!==state.gen) return false;
+  if(state.rango && r.r!==state.rango) return false;
+  if(state.med && r.med!==state.med) return false;
+  if(state.tipo && r.tipo!==state.tipo) return false;
+  return true;
+}
+function highlight(text){
+  const q=fold(state.q.trim()); if(!q) return esc(text);
+  const chars=[...text]; let f='', map=[];
+  chars.forEach((c,ci)=>{ const fc=fold(c); for(let k=0;k<fc.length;k++){ f+=fc[k]; map.push(ci);} });
+  let out='', last=0, from=0, idx;
+  const marks=[];
+  while((idx=f.indexOf(q,from))>-1){ marks.push([map[idx], map[idx+q.length-1]+1]); from=idx+q.length; }
+  if(!marks.length) return esc(text);
+  marks.forEach(([a,b])=>{ out+=esc(chars.slice(last,a).join(''))+'<mark>'+esc(chars.slice(a,b).join(''))+'</mark>'; last=b; });
+  return out+esc(chars.slice(last).join(''));
+}
+let abierto = true;
+function renderResults(){
+  const m = rows.filter(match);
+  const by = new Map(); m.forEach(r=>{ if(!by.has(r.n)) by.set(r.n,[]); by.get(r.n).push(r); });
+  const active = Object.values(state).some(Boolean);
+  const cnt = {Oro:0,Plata:0,Bronce:0}; m.forEach(r=>cnt[r.med]++);
+  $('#status').innerHTML = m.length
+    ? `Se muestran <b>${nf.format(m.length)}</b> de ${nf.format(rows.length)} resultados en <b>${by.size}</b> de ${nCats} categorías: ${cnt.Oro} oro, ${cnt.Plata} plata y ${cnt.Bronce} bronce.`
+    : 'No hay resultados con esos filtros. Quite alguno o pulse «Limpiar filtros».';
+  $('#resGrid').innerHTML = m.length ? [...by.entries()].map(([n,rs])=>{
+    const g=groups.get(n);
+    return `<article class="cat" id="cat-${n}"><details${abierto?' open':''}>
+      <summary><span class="cnum">Categoría ${n}</span><span class="ctitle">${esc(g.title)}</span><span class="ccount">${rs.length===g.rows.length?rs.length+' resultados':rs.length+' de '+g.rows.length}</span><span class="ctags tags">${uniformTags(g)}</span></summary>
+      <div class="rowhead" aria-hidden="true"><span>Puesto</span><span>Medalla</span><span>Participante o equipo</span><span>País</span></div>
+      <ol class="rows">${rs.map(r=>`<li class="row ${MCLS[r.med]}"><span class="pos"><span class="sr">Puesto </span>${esc(r.puesto)}</span>${medHTML(r.med)}<span class="who">${highlight(r.who)}${rowTags(g,r)?`<span class="tags">${rowTags(g,r)}</span>`:''}</span>${ppHTML(r.pais)}</li>`).join('')}</ol>
+    </details></article>`; }).join('') : '<p class="empty">Sin resultados para mostrar.</p>';
+  /* resumen para impresión */
+  const lab = [];
+  if(state.q) lab.push(`búsqueda «${state.q}»`);
+  if(state.pais) lab.push(`país: ${state.pais}`);
+  if(state.cat) lab.push(`categoría ${state.cat}`);
+  if(state.gen) lab.push(`género: ${state.gen}`);
+  if(state.rango) lab.push(`rango: ${state.rango}`);
+  if(state.med) lab.push(`medalla: ${state.med}`);
+  if(state.tipo) lab.push(state.tipo==='Equipo'?'solo equipos':'solo individuales');
+  const ph=$('#printFiltros'); ph.textContent = lab.length ? 'Resultados impresos con los filtros activos: '+lab.join('; ')+'.' : 'Se imprimen todos los resultados.';
+}
+function leer(){
+  state.q=$('#fQ').value; state.pais=$('#fPais').value; state.cat=$('#fCat').value; state.gen=$('#fGen').value;
+  state.rango=$('#fRango').value; state.med=$('#fMed').value; state.tipo=(document.querySelector('input[name=tipo]:checked')||{}).value||'';
+}
+function escribir(){
+  $('#fQ').value=state.q; $('#fPais').value=state.pais; $('#fCat').value=state.cat; $('#fGen').value=state.gen;
+  $('#fRango').value=state.rango; $('#fMed').value=state.med;
+  document.querySelectorAll('input[name=tipo]').forEach(i=>i.checked=(i.value===state.tipo));
+}
+$('#filtros').addEventListener('input',()=>{ leer(); abierto=true; renderResults(); });
+$('#filtros').addEventListener('change',()=>{ leer(); abierto=true; renderResults(); });
+$('#filtros').addEventListener('submit',e=>e.preventDefault());
+$('#btnLimpiar').addEventListener('click',()=>{ Object.keys(state).forEach(k=>state[k]=''); escribir(); abierto=true; renderResults(); });
+$('#btnAbrir').addEventListener('click',()=>{ abierto=true; document.querySelectorAll('#resGrid details').forEach(d=>d.open=true); });
+$('#btnCerrar').addEventListener('click',()=>{ abierto=false; document.querySelectorAll('#resGrid details').forEach(d=>d.open=false); });
+$('#ctaBuscar').addEventListener('click',()=>{ setTimeout(()=>$('#fQ').focus({preventScroll:true}),400); });
+
+/* Ir a los resultados de un país */
+function verPais(p){
+  Object.keys(state).forEach(k=>state[k]=''); state.pais=p; escribir(); abierto=true; renderResults();
+  $('#resultados').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-pais]'); if(b && (b.classList.contains('pais-btn')||b.classList.contains('pais-btn2'))) verPais(b.dataset.pais); });
+
+/* Impresión */
+let estadoAntes=[];
+function antesImprimir(){ const ds=[...document.querySelectorAll('#resGrid details,#paisesGrid details')]; estadoAntes=ds.map(d=>d.open); ds.forEach(d=>d.open=true); }
+function despuesImprimir(){ const ds=[...document.querySelectorAll('#resGrid details,#paisesGrid details')]; ds.forEach((d,i)=>{ if(estadoAntes[i]!==undefined) d.open=estadoAntes[i]; }); }
+window.addEventListener('beforeprint',antesImprimir); window.addEventListener('afterprint',despuesImprimir);
+$('#btnPrint').addEventListener('click',()=>window.print());
+
+/* Notas automáticas sobre el archivo de origen */
+(function notas(){
+  const li = a => '<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  const countBy = (arr,fn)=>{const m=new Map(); arr.forEach(x=>{const k=fn(x); m.set(k,(m.get(k)||0)+1)}); return m;};
+  let h = '<h3>Fidelidad</h3>'+li([
+    'Los nombres, categorías, países, puestos y medallas se muestran tal como figuran en los archivos suministrados. No se corrigió ningún nombre ni se fusionó ningún registro.',
+    'En el archivo de origen se completó la información de categoría en las filas donde la hoja original dejaba celdas vacías para indicar continuidad.',
+    `Cada registro de medalla se cuenta por separado: ${nf.format(rows.length)} registros, ${nInd} en categorías individuales y ${nEq} en equipos.`
+  ]);
+  /* bronces */
+  const bz = countBy([...groups.values()], g=>g.rows.filter(r=>r.med==='Bronce').length);
+  const bl = [...bz.entries()].sort((a,b)=>b[0]-a[0]).map(([k,v])=>`${v} ${k===0?(v===1?'categoría no tiene':'categorías no tienen'):(v===1?'categoría tiene':'categorías tienen')} ${k===0?'medalla de bronce':k===1?'una medalla de bronce':k+' medallas de bronce'}`);
+  const sinBronce=[...groups.values()].filter(g=>!g.rows.some(r=>r.med==='Bronce')).map(g=>g.n);
+  h += '<h3>Medallas de bronce</h3>'+li([bl.join('; ')+'.', sinBronce.length?`Categorías sin bronce: ${sinBronce.join(', ')}.`:'']).replace('<li></li>','');
+  /* valores con variantes */
+  const gOK=['Masculino','Femenino','Mixto'];
+  const gRaro=countBy(rows.filter(r=>!gOK.includes(r.gen)), r=>r.gen||'(vacío)');
+  const rOK=['Kyu A','Kyu B','Dan','Dan A','Dan B','Dan C'];
+  const rRaro=countBy(rows.filter(r=>r.rango && !rOK.includes(r.rango)), r=>r.rango);
+  const rVac=rows.filter(r=>!r.rango).length;
+  const pRaro=countBy(rows.filter(r=>r.peso && !/^[+-]\d+ kg$/.test(r.peso) && r.peso!=='Open'), r=>r.peso);
+  const fmt = m=>[...m.entries()].map(([k,v])=>`<code>${esc(k)}</code> (${v})`).join(', ');
+  const v=[];
+  if(gRaro.size) v.push(`Género con escritura distinta o vacío: ${fmt(gRaro)}.`);
+  if(rRaro.size) v.push(`Rangos escritos de otra forma: ${fmt(rRaro)}.`);
+  if(rVac) v.push(`Registros sin rango: ${rVac}.`);
+  if(pRaro.size) v.push(`Pesos con formato distinto al resto (<code>-00 kg</code> o <code>+00 kg</code>): ${fmt(pRaro)}.`);
+  v.push('Para que los filtros agrupen bien, «Masculio» se cuenta como Masculino y «DAN» como Dan. En pantalla siempre aparece el dato original. Los registros sin género o sin rango se agrupan bajo «Sin dato».');
+  h += '<h3>Escritura de los datos</h3>'+li(v);
+  /* categorías con valores distintos */
+  const vg=[...groups.values()].filter(g=>ATTRS.some(a=>!g.uni[a]));
+  if(vg.length){
+    h += `<h3>Categorías con valores distintos dentro del mismo número</h3><p>En ${vg.length} categorías, los registros de un mismo número traen división, rango, género o peso distintos. Se conservaron tal cual y cada resultado muestra su propio valor.</p><details><summary>Ver las ${vg.length} categorías</summary>`+
+      li(vg.map(g=>`<strong>Categoría ${g.n}</strong>: `+ATTRS.filter(a=>!g.uni[a]).map(a=>`${ATTR_LABEL[a].toLowerCase()} (${g['vals_'+a].map(x=>esc(x||'sin dato')).join(' / ')})`).join('; ')))+'</details>';
+  }
+  $('#notasBox').innerHTML = h;
+})();
+
+renderCamp();
+renderResults();
+})();
+</script>
+{% endblock extra_javascript %}

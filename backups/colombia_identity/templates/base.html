@@ -1,0 +1,123 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>{% block title %}I.K.G.A. — International Karate-Do Gojukai Association{% endblock title %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{% block description %}Sitio oficial de la International Karate-Do Gojukai Association Colombia — Rama Yamaguchi Ha. Hombu Dojo GojuKan Cali.{% endblock description %}" />
+    <meta name="author" content="I.K.G.A." />
+
+    <link rel="icon" type="image/webp" href="{% static 'images/favicon_ikga.webp' %}" />
+    <link rel="shortcut icon" href="{% static 'images/favicons/favicon.ico' %}" />
+
+    <!-- Google Fonts: Cinzel & EB Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    {% block css %}
+      <!-- Latest Bootstrap 5.3.3 CSS -->
+      <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+            crossorigin="anonymous">
+      <!-- Bootstrap Icons -->
+      <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+      <!-- Project custom CSS -->
+      <link href="{% static 'css/project.css' %}" rel="stylesheet" />
+    {% endblock css %}
+    {% block extra_css %}{% endblock extra_css %}
+
+    {% block javascript %}
+      <!-- Bootstrap 5.3.3 JS Bundle with Popper -->
+      <script defer
+              src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+              integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+              crossorigin="anonymous"></script>
+      <!-- Project specific Javascript -->
+      <script defer src="{% static 'js/project.js' %}"></script>
+    {% endblock javascript %}
+  </head>
+
+  <body class="{% block bodyclass %}{% endblock bodyclass %}">
+    {% block body %}
+      <!-- Top Navigation Bar -->
+      <header id="ikga-topnav">
+        <a class="ikga-brand" href="{% url 'home' %}">
+          <img src="{% static 'images/logo_ikga.png' %}" alt="IKGA Colombia Logo">
+          <span>I.K.G.A.<br>COLOMBIA</span>
+        </a>
+
+        <button id="ikga-hbg" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ikga-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav aria-label="Navegación principal">
+          <ul id="ikga-menu" class="ikga-menu-list">
+            <li><a href="{% url 'home' %}" id="nav-inicio">Inicio</a></li>
+            <li><a href="{% url 'historia' %}" id="nav-historia">Historia</a></li>
+            <li><a href="{% url 'direccion_internacional' %}" id="nav-mgmt">Dirección Internacional</a></li>
+            <li><a href="{% url 'integrantes' %}" id="nav-int">Integrantes</a></li>
+            <li><a href="{% url 'resultados' %}" id="nav-resultados">Resultados</a></li>
+            <li><a href="{% url 'contacto' %}" id="nav-contacto">Contacto</a></li>
+
+            {# Django Auth Links — Ocultados temporalmente, listos para activarse más adelante #}
+            {% comment %}
+            {% if request.user.is_authenticated %}
+              <li><a href="{% url 'users:detail' request.user.pk %}">{% translate "Mi Perfil" %}</a></li>
+              <li><a href="{% url 'account_logout' %}">{% translate "Cerrar Sesión" %}</a></li>
+            {% else %}
+              <li><a href="{% url 'account_login' %}">{% translate "Iniciar Sesión" %}</a></li>
+              {% if ACCOUNT_ALLOW_REGISTRATION %}
+                <li><a href="{% url 'account_signup' %}">{% translate "Registro" %}</a></li>
+              {% endif %}
+            {% endif %}
+            {% endcomment %}
+          </ul>
+        </nav>
+      </header>
+
+      {% if messages %}
+        <div class="container mt-3">
+          {% for message in messages %}
+            <div class="alert alert-dismissible {% if message.tags %}alert-{{ message.tags }}{% endif %} bg-dark text-light border-warning">
+              {{ message }}
+              <button type="button"
+                      class="btn-close btn-close-white"
+                      data-bs-dismiss="alert"
+                      aria-label="Cerrar"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <main>
+        {% block main %}
+          {% block content %}
+          {% endblock content %}
+        {% endblock main %}
+      </main>
+
+      <!-- Global Footer -->
+      <footer class="ikga-footer">
+        <div class="electric-bar"></div>
+        <a href="{% url 'home' %}">
+          <img class="footer-logo" src="{% static 'images/logo_ikga.png' %}" alt="IKGA " width="82" height="82">
+        </a>
+        <p class="footer-name">INTERNATIONAL KARATE-DO GOJUKAI ASSOCIATION</p>
+        <p class="footer-subname">YAMAGUCHI HA · COLOMBIA · HOMBU DOJO GOJUKAN · CALI</p>
+        <p class="footer-copy">&copy; 2026 I.K.G.A. México. Todos los derechos reservados.</p>
+      </footer>
+    {% endblock body %}
+
+    {% block modal %}{% endblock modal %}
+
+    {% block inline_javascript %}{% endblock inline_javascript %}
+    {% block extra_javascript %}{% endblock extra_javascript %}
+  </body>
+</html>

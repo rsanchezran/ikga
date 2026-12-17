@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Contacto — I.K.G.A. Colombia | Hombu Dojo GojuKan Cali{% endblock title %}
+
+{% block content %}
+<!-- HEADER -->
+<div class="page-header">
+  <img class="hdr-logo" src="{% static 'images/logo_ikga.png' %}" alt="IKGA Colombia Logo" width="90" height="90">
+  <p class="subtitle">International Karate-Do Gojukai Association Colombia</p>
+  <h1>Contacto &amp; Ubicación</h1>
+  <div class="divider"></div>
+  <p class="intro">
+    Te damos la bienvenida al <strong>Hombu Dojo GojuKan</strong> en Cali, sede principal de la I.K.G.A. en Colombia.
+    Ponte en contacto con nosotros para información sobre entrenamientos, seminarios, afiliaciones de dojos y certificaciones internacionales.
+  </p>
+</div>
+
+<!-- CONTACT CARDS -->
+<section class="info-section">
+  <div class="container">
+    <div class="cards-grid">
+      <div class="card-ikga">
+        <div class="card-icon">🥋</div>
+        <div class="card-title">Hombu Dojo GojuKan</div>
+        <div class="card-body-text">
+          <strong style="color:var(--gold-light);">Sede Principal</strong><br>
+          Calle 9C Bis #46-103<br>
+          Cali, Valle del Cauca, Colombia
+        </div>
+      </div>
+
+      <div class="card-ikga">
+        <div class="card-icon">📱</div>
+        <div class="card-title">WhatsApp &amp; Celular</div>
+        <div class="card-body-text">
+          <a href="https://wa.me/573004205321" target="_blank" rel="noopener noreferrer" class="btn btn-outline-warning btn-sm mt-2 px-3">
+            <i class="bi bi-whatsapp me-1"></i> +57 300 420 5321
+          </a>
+        </div>
+      </div>
+
+      <div class="card-ikga">
+        <div class="card-icon">✉️</div>
+        <div class="card-title">Correo Electrónico</div>
+        <div class="card-body-text">
+          <a href="mailto:ikgacolombia@gmail.com" class="text-decoration-none">
+            ikgacolombia@gmail.com
+          </a>
+          <br>
+          <small class="text-secondary">Atención a nivel nacional e internacional</small>
+        </div>
+      </div>
+
+      <div class="card-ikga">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Sitio Oficial</div>
+        <div class="card-body-text">
+          <a href="https://ikgacolombia.com" target="_blank" rel="noopener noreferrer">
+            ikgacolombia.com
+          </a>
+          <br>
+          <small class="text-secondary">IKGA Yamaguchi Ha</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM & LOCATION DETAILS -->
+<section class="section-block dark">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+        <div class="p-4 p-md-5 rounded-3 h-100" style="background:var(--dark-card); border:1px solid var(--card-border);">
+          <h2 class="font-cinzel text-uppercase mb-3" style="font-size:1.4rem; color:var(--gold-light);">Envíanos un Mensaje</h2>
+          <p class="text-muted mb-4 font-garamond" style="font-size:1.05rem;">
+            Completa el siguiente formulario y nos pondremos en contacto contigo a la brevedad posible.
+          </p>
+
+          <form action="#" method="post" onsubmit="event.preventDefault(); alert('¡Gracias por comunicarte con la I.K.G.A. Colombia! Tu mensaje ha sido recibido.'); this.reset();">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="contactName" class="form-label font-cinzel text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em; color:var(--gold);">Nombre Completo *</label>
+                <input type="text" class="form-control bg-black text-light border-secondary" id="contactName" placeholder="Tu nombre" required>
+              </div>
+              <div class="col-md-6">
+                <label for="contactEmail" class="form-label font-cinzel text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em; color:var(--gold);">Correo Electrónico *</label>
+                <input type="email" class="form-control bg-black text-light border-secondary" id="contactEmail" placeholder="tucorreo@ejemplo.com" required>
+              </div>
+              <div class="col-md-6">
+                <label for="contactPhone" class="form-label font-cinzel text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em; color:var(--gold);">Teléfono / WhatsApp</label>
+                <input type="tel" class="form-control bg-black text-light border-secondary" id="contactPhone" placeholder="+57 300 000 0000">
+              </div>
+              <div class="col-md-6">
+                <label for="contactSubject" class="form-label font-cinzel text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em; color:var(--gold);">Motivo de Contacto</label>
+                <select class="form-select bg-black text-light border-secondary" id="contactSubject">
+                  <option selected value="informacion">Información sobre clases y horarios</option>
+                  <option value="afiliacion">Afiliación de dojo / membresía</option>
+                  <option value="seminarios">Seminarios y torneos</option>
+                  <option value="otro">Otro asunto</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="contactMessage" class="form-label font-cinzel text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em; color:var(--gold);">Mensaje *</label>
+                <textarea class="form-control bg-black text-light border-secondary" id="contactMessage" rows="5" placeholder="Escribe tu mensaje o consulta..." required></textarea>
+              </div>
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-warning px-4 py-2 font-cinzel fw-bold text-uppercase" style="letter-spacing:0.15em; font-size:0.85rem;">
+                  <i class="bi bi-send me-2"></i>Enviar Consulta
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dojo Schedule & Location -->
+      <div class="col-lg-5">
+        <div class="p-4 p-md-5 rounded-3 h-100 d-flex flex-column justify-content-between" style="background:var(--navy); border:1px solid var(--gold-dim);">
+          <div>
+            <h2 class="font-cinzel text-uppercase mb-3" style="font-size:1.35rem; color:var(--gold);">Horarios de Práctica</h2>
+            <p class="text-light-50 font-garamond mb-4">
+              En el Hombu Dojo GojuKan se imparten clases regulares en niveles infantil, juvenil, adultos y cinturones negros.
+            </p>
+
+            <ul class="list-unstyled font-garamond" style="line-height: 2;">
+              <li class="border-bottom border-secondary pb-2 mb-2">
+                <strong class="color-gold-light">Lunes a Viernes:</strong><br>
+                <span>6:00 PM – 7:30 PM: Niños y Principiantes</span><br>
+                <span>7:30 PM – 9:00 PM: Adultos y Avanzados</span>
+              </li>
+              <li class="border-bottom border-secondary pb-2 mb-2">
+                <strong class="color-gold-light">Sábados:</strong><br>
+                <span>9:00 AM – 11:30 AM: Entrenamiento de Kata, Kumite y Bunkai</span>
+              </li>
+              <li>
+                <strong class="color-gold-light">Domingos y Feriados:</strong><br>
+                <span class="text-secondary">Entrenamientos especiales y clínicas para Danes previa convocatoria.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-4 pt-3 border-top border-secondary text-center">
+            <p class="font-cinzel small color-gold text-uppercase mb-2">Dirección del Hombu Dojo</p>
+            <p class="font-garamond text-light mb-3">Calle 9C Bis #46-103, Cali, Valle del Cauca, Colombia</p>
+            <a href="https://maps.google.com/?q=Calle+9C+Bis+%2346-103+Cali+Colombia" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm font-cinzel text-uppercase">
+              <i class="bi bi-geo-alt-fill me-1 text-danger"></i> Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

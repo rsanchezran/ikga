@@ -1,0 +1,114 @@
+{% load static i18n %}
+<!-- Smart Top Navigation Bar -->
+<header id="ikga-topnav" class="ikga-navbar-smart">
+  <div class="nav-container">
+    <a class="ikga-brand" href="{% url 'home' %}" aria-label="I.K.G.A. México - Inicio">
+      <img src="{% static 'images/logo_gojukai_gto.png' %}" alt="Goju Kai GTO México Logo" width="38" height="38" class="brand-crest">
+      <span class="brand-text">I.K.G.A.<br><span style="font-size:0.58rem; letter-spacing:0.25em; color:var(--parchment); opacity:0.85; font-weight:600;">SEDE MÉXICO</span></span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="d-none d-lg-block" aria-label="Navegación principal">
+      <ul id="ikga-menu" class="ikga-menu-list">
+        <li><a href="{% url 'home' %}" id="nav-inicio"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li><a href="{% url 'historia' %}" id="nav-historia"><i class="bi bi-journal-text me-1"></i>Historia</a></li>
+        <li><a href="{% url 'direccion_internacional' %}" id="nav-mgmt"><i class="bi bi-globe-americas me-1"></i>Dirección Internacional</a></li>
+        <li><a href="{% url 'integrantes' %}" id="nav-int"><i class="bi bi-person-badge me-1"></i>Integrantes</a></li>
+        <li><a href="{% url 'didactico' %}" id="nav-didactico"><i class="bi bi-play-circle me-1"></i>Didáctico</a></li>
+        <li><a href="{% url 'resultados' %}" id="nav-resultados"><i class="bi bi-trophy me-1"></i>Resultados</a></li>
+        <li><a href="{% url 'contacto' %}" id="nav-contacto" class="nav-cta-link"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+
+        {# Django Auth Links — Ocultados temporalmente, listos para activarse más adelante #}
+        {% comment %}
+        {% if request.user.is_authenticated %}
+          <li><a href="{% url 'users:detail' request.user.pk %}">{% translate "Mi Perfil" %}</a></li>
+          <li><a href="{% url 'account_logout' %}">{% translate "Cerrar Sesión" %}</a></li>
+        {% else %}
+          <li><a href="{% url 'account_login' %}">{% translate "Iniciar Sesión" %}</a></li>
+          {% if ACCOUNT_ALLOW_REGISTRATION %}
+            <li><a href="{% url 'account_signup' %}">{% translate "Registro" %}</a></li>
+          {% endif %}
+        {% endif %}
+        {% endcomment %}
+      </ul>
+    </nav>
+
+    <!-- Mobile Drawer Trigger Button -->
+    <button class="d-lg-none ikga-hbg-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#ikgaOffcanvas" aria-controls="ikgaOffcanvas" aria-label="Abrir menú de navegación">
+      <span class="hbg-line"></span>
+      <span class="hbg-line"></span>
+      <span class="hbg-line"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Modern Offcanvas Mobile Drawer -->
+<div class="offcanvas offcanvas-end ikga-mobile-drawer" tabindex="-1" id="ikgaOffcanvas" aria-labelledby="ikgaOffcanvasLabel">
+  <div class="offcanvas-header border-bottom border-dark-subtle">
+    <div class="d-flex align-items-center gap-2">
+      <img src="{% static 'images/logo_gojukai_gto.png' %}" alt="Goju Kai GTO México" width="34" height="34">
+      <div id="ikgaOffcanvasLabel" class="offcanvas-title font-cinzel color-gold fw-bold" style="font-size:0.85rem; letter-spacing:0.15em; line-height:1.2;">
+        I.K.G.A. MÉXICO<br>
+        <span style="font-size:0.6rem; color:rgba(212,175,55,0.7); letter-spacing:0.25em;">YAMAGUCHI HA</span>
+      </div>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+    <nav aria-label="Navegación móvil">
+      <ul class="list-unstyled mobile-nav-links">
+        <li>
+          <a href="{% url 'home' %}" class="mobile-nav-item">
+            <i class="bi bi-house-door color-gold"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'historia' %}" class="mobile-nav-item">
+            <i class="bi bi-journal-bookmark color-gold"></i>
+            <span>Historia del Karate-Do</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'direccion_internacional' %}" class="mobile-nav-item">
+            <i class="bi bi-globe-americas color-gold"></i>
+            <span>Dirección Internacional</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'integrantes' %}" class="mobile-nav-item">
+            <i class="bi bi-person-badge color-gold"></i>
+            <span>Integrantes &amp; Danes</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'didactico' %}" class="mobile-nav-item">
+            <i class="bi bi-play-circle color-gold"></i>
+            <span>Didáctico &amp; Videos</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'resultados' %}" class="mobile-nav-item">
+            <i class="bi bi-trophy color-gold"></i>
+            <span>Torneo Interamericano</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'contacto' %}" class="mobile-nav-item">
+            <i class="bi bi-geo-alt color-gold"></i>
+            <span>Sedes &amp; Contacto</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="mobile-drawer-footer pt-3 border-top border-secondary">
+      <p class="font-cinzel text-uppercase small color-gold-light mb-2" style="font-size:0.7rem; letter-spacing:0.15em;">Hombu Dojo México</p>
+      <p class="font-garamond small text-secondary mb-3">Asociación Internacional de Karate-Do Gojukai · Linaje Yamaguchi Ha</p>
+      <a href="{% url 'contacto' %}" class="btn btn-outline-warning btn-sm w-100 font-cinzel text-uppercase py-2">
+        <i class="bi bi-envelope me-2"></i>Contacto Institucional
+      </a>
+    </div>
+  </div>
+</div>

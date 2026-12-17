@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Inicio — I.K.G.A. Colombia | Goju-Ryu Yamaguchi Ha{% endblock title %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero" id="inicio">
+  <div class="container d-flex flex-column align-items-center">
+    <img class="hero-logo" src="{% static 'images/logo_ikga.png' %}" alt="Logo IKGA Internacional" width="280" height="280">
+    <h1 class="hero-title">
+      International Karate&#8209;Do Gojukai<br>
+      <span class="line2">Association Colombia</span>
+      <span class="line3">Yamaguchi Ha</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">&ldquo;La verdad es la fuerza del corazón &mdash; el camino del puño vacío&rdquo;</p>
+  </div>
+</section>
+
+<!-- MASTERS COLLAGE SECTION -->
+<section class="masters-section" id="maestros">
+  <div class="container">
+    <h2 class="section-heading">Linaje de Maestros</h2>
+    <p class="section-sub">Los pilares de la transmisión del Goju-Ryu</p>
+
+    <div class="collage">
+      <div class="collage-cell">
+        <img src="{% static 'images/chojun_miyagi.jpg' %}" alt="Chojun Miyagi Sensei" style="object-position:top center;">
+        <div class="collage-caption">
+          <strong>Chojun Miyagi Sensei</strong>
+          Fundador del Goju-Ryu · Okinawa, 1888–1953
+        </div>
+      </div>
+      <div class="collage-cell">
+        <img src="{% static 'images/gogen_yamaguchi.jpg' %}" alt="Gogen Yamaguchi Sensei" style="object-position:center center;">
+        <div class="collage-caption">
+          <strong>Gogen Yamaguchi Sensei</strong>
+          El Gato · Fundador I.K.G.A. · Japón, 1909–1989
+        </div>
+      </div>
+      <div class="collage-cell">
+        <img src="{% static 'images/ryuzo_watanabe.jpg' %}" alt="Ryuzo Watanabe Sensei" style="object-position:top center;">
+        <div class="collage-caption">
+          <strong>Ryuzo Watanabe Sensei</strong>
+          Fundador União Karatedô Gojuryu do Brasil
+        </div>
+      </div>
+      <div class="collage-cell">
+        <img src="{% static 'images/goshi_yamaguchi.jpg' %}" alt="Goshi Yamaguchi Saiko Shihan" style="object-position:top center;">
+        <div class="collage-caption">
+          <strong>Goshi Yamaguchi Saiko Shihan</strong>
+          Presidente I.K.G.A. · Sucesor del linaje Yamaguchi
+        </div>
+      </div>
+      <div class="collage-badge">
+        <img src="{% static 'images/logo_ikga.png' %}" alt="IKGA" width="72" height="72">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-strip" id="nosotros">
+  <div class="container">
+    <div class="about-inner">
+      <h2 class="section-heading">Quiénes Somos</h2>
+      <div class="hero-divider"></div>
+      <p>La <strong>International Karate-Do Gojukai Association</strong> — I.K.G.A. — es la organización sucesora directa del linaje del Sensei <strong>Gogen Yamaguchi</strong>, conocido mundialmente como &ldquo;El Gato&rdquo;, que preserva y difunde el <strong>Goju-Ryu Karate-Do</strong> en su forma más auténtica bajo la rama <strong>Yamaguchi Ha</strong>.</p>
+      <p>En Colombia, el <strong>Hombu Dojo GojuKan</strong> en Cali es el centro de referencia nacional, donde se practica la tradición heredada directamente desde Okinawa a través del linaje Miyagi–Yamaguchi, con un enfoque integral que une el cuerpo, la mente y el espíritu bajo los principios del camino del puño vacío.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & LOCATION SECTION -->
+<section class="info-section" id="contacto">
+  <div class="container">
+    <h2 class="section-heading">Contacto & Ubicación</h2>
+    <p class="section-sub">Hombu Dojo GojuKan — Cali, Colombia</p>
+    <div class="cards-grid">
+      <div class="card-ikga">
+        <div class="card-icon">🥋</div>
+        <div class="card-title">Hombu Dojo</div>
+        <div class="card-body-text">
+          <strong style="color:var(--gold-light);">GojuKan</strong><br>
+          Calle 9C Bis #46-103<br>Cali, Colombia
+        </div>
+      </div>
+      <div class="card-ikga">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Cel / WhatsApp</div>
+        <div class="card-body-text">
+          <a href="https://wa.me/573004205321" target="_blank" rel="noopener noreferrer">+57 300 420 5321</a>
+        </div>
+      </div>
+      <div class="card-ikga">
+        <div class="card-icon">✉️</div>
+        <div class="card-title">Email</div>
+        <div class="card-body-text">
+          <a href="mailto:ikgacolombia@gmail.com">ikgacolombia@gmail.com</a>
+        </div>
+      </div>
+      <div class="card-ikga">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Web</div>
+        <div class="card-body-text">
+          <a href="https://ikgacolombia.com" target="_blank" rel="noopener noreferrer">ikgacolombia.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

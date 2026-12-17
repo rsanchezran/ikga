@@ -1,0 +1,1173 @@
+/* ==========================================================================
+   IKGA COLOMBIA - Global Project Styles
+   ========================================================================== */
+
+:root {
+  --navy: #0a0e2e;
+  --navy-dark: #070a20;
+  --navy-light: #12194d;
+  --electric: #0047ff;
+  --electric-glow: #1a5cff;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --gold-dim: rgba(201, 168, 76, 0.35);
+  --gold-subtle: rgba(201, 168, 76, 0.15);
+  --off-white: #f4f0e8;
+  --white: #ffffff;
+  --dark-bg: #060812;
+  --dark-card: #0c0f24;
+  --card-border: rgba(201, 168, 76, 0.22);
+  --font-cinzel: 'Cinzel', serif;
+  --font-cinzel-dec: 'Cinzel Decorative', serif;
+  --font-garamond: 'EB Garamond', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 58px !important;
+  background-color: var(--dark-bg);
+  color: var(--off-white);
+  font-family: var(--font-garamond);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION
+   ========================================================================== */
+#ikga-topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  min-height: 58px;
+  background: rgba(6, 8, 18, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  font-family: var(--font-cinzel);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+}
+
+#ikga-topnav a.ikga-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+#ikga-topnav a.ikga-brand img {
+  height: 36px;
+  max-height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(0, 71, 255, 0.55));
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+#ikga-topnav a.ikga-brand:hover img {
+  transform: scale(1.04);
+}
+
+#ikga-topnav a.ikga-brand span {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  line-height: 1.25;
+  font-weight: 600;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#ikga-topnav ul.ikga-menu-list {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+#ikga-topnav ul.ikga-menu-list a {
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  color: rgba(244, 240, 232, 0.85);
+  text-decoration: none;
+  padding: 0.5rem 0.95rem;
+  display: block;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+#ikga-topnav ul.ikga-menu-list a:hover,
+#ikga-topnav ul.ikga-menu-list a.ikga-current,
+#ikga-topnav ul.ikga-menu-list a.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+#ikga-hbg {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 34px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+#ikga-hbg:hover {
+  border-color: var(--gold);
+}
+
+#ikga-hbg span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile responsive menu */
+@media (max-width: 991.98px) {
+  #ikga-topnav {
+    padding: 0.45rem 1rem;
+    min-height: 56px;
+  }
+  
+  #ikga-topnav a.ikga-brand img {
+    height: 32px;
+    max-height: 32px;
+  }
+
+  #ikga-topnav a.ikga-brand span {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+  }
+  
+  #ikga-topnav ul.ikga-menu-list {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(6, 8, 18, 0.99);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--gold-dim);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    padding: 0.6rem 0;
+    gap: 0;
+  }
+
+  #ikga-topnav ul.ikga-menu-list.open {
+    display: flex;
+    animation: menuFadeIn 0.25s ease forwards;
+  }
+
+  #ikga-topnav ul.ikga-menu-list a {
+    padding: 0.85rem 2rem;
+    font-size: 0.78rem;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    width: 100%;
+  }
+
+  #ikga-topnav ul.ikga-menu-list a:hover,
+  #ikga-topnav ul.ikga-menu-list a.ikga-current,
+  #ikga-topnav ul.ikga-menu-list a.active {
+    border-left-color: var(--gold);
+    border-bottom: none;
+    background: rgba(201, 168, 76, 0.08);
+  }
+
+  #ikga-hbg {
+    display: flex;
+  }
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   GLOBAL UTILITIES & TYPOGRAPHY
+   ========================================================================== */
+.font-cinzel { font-family: var(--font-cinzel); }
+.font-garamond { font-family: var(--font-garamond); }
+.color-gold { color: var(--gold); }
+.color-gold-light { color: var(--gold-light); }
+.color-electric { color: var(--electric-glow); }
+
+.hero-divider, .divider {
+  width: 220px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+
+.electric-bar {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--electric), transparent);
+  margin: 0 auto 2rem;
+  width: 80%;
+  max-width: 900px;
+}
+
+.section-heading {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.section-sub {
+  font-family: var(--font-garamond);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(244, 240, 232, 0.65);
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   PAGE HEADERS (Historia, Integrantes, Dirección Internacional, Contacto)
+   ========================================================================== */
+.page-header {
+  background: radial-gradient(ellipse at top, #0f1848 0%, #060812 70%);
+  padding: 5rem 1.5rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(0, 71, 255, 0.025) 50px, rgba(0, 71, 255, 0.025) 51px),
+    repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0, 71, 255, 0.025) 50px, rgba(0, 71, 255, 0.025) 51px);
+  pointer-events: none;
+}
+
+.page-header .hdr-logo {
+  width: 90px;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(0, 71, 255, 0.45));
+  margin-bottom: 1.25rem;
+}
+
+.page-header h1 {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 30px rgba(0, 71, 255, 0.4);
+}
+
+.page-header p {
+  font-family: var(--font-garamond);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: rgba(244, 240, 232, 0.8);
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.page-header .subtitle {
+  font-family: var(--font-cinzel);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.page-header .intro {
+  font-family: var(--font-garamond);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: rgba(244, 240, 232, 0.85);
+  max-width: 840px;
+  margin: 1.2rem auto 0;
+}
+
+/* ==========================================================================
+   HERO (HOME)
+   ========================================================================== */
+.hero {
+  min-height: calc(100vh - 58px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at top, #0d1540 0%, #060812 65%);
+  padding: 5rem 1.5rem 4rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(0, 71, 255, 0.03) 60px, rgba(0, 71, 255, 0.03) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0, 71, 255, 0.03) 60px, rgba(0, 71, 255, 0.03) 61px);
+  pointer-events: none;
+}
+
+.hero-logo {
+  width: clamp(180px, 24vw, 280px);
+  height: auto;
+  filter: drop-shadow(0 0 35px rgba(0, 71, 255, 0.45));
+  margin-bottom: 2rem;
+  animation: floatLogo 6s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.45;
+  max-width: 880px;
+  text-shadow: 0 0 40px rgba(0, 71, 255, 0.5);
+  margin-bottom: 0.4rem;
+}
+
+.hero-title .line2 {
+  font-size: clamp(0.95rem, 1.9vw, 1.4rem);
+  color: var(--gold-light);
+  letter-spacing: 0.3em;
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.hero-title .line3 {
+  font-size: clamp(0.78rem, 1.3vw, 1rem);
+  color: rgba(201, 168, 76, 0.7);
+  letter-spacing: 0.45em;
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 400;
+}
+
+.hero-sub {
+  font-family: var(--font-garamond);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-style: italic;
+  color: rgba(244, 240, 232, 0.75);
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.8;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   MASTERS COLLAGE (HOME)
+   ========================================================================== */
+.masters-section {
+  background: var(--navy);
+  padding: 6rem 1.5rem 5rem;
+  position: relative;
+}
+
+.masters-section::before {
+  content: 'OKINAWA · JAPÓN · BRASIL · COLOMBIA';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--dark-bg);
+  padding: 0.4rem 2.2rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+.collage {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 340px 340px;
+  gap: 4px;
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.85), 0 0 120px rgba(0, 71, 255, 0.12);
+  position: relative;
+  background: #000;
+}
+
+.collage-cell {
+  position: relative;
+  overflow: hidden;
+  background: #080b18;
+}
+
+.collage-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: sepia(0.2) contrast(1.05) brightness(0.92);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.collage-cell:hover img {
+  transform: scale(1.04);
+  filter: sepia(0) contrast(1.1) brightness(1);
+}
+
+.collage-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+  padding: 2.2rem 1.2rem 0.9rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  z-index: 3;
+}
+
+.collage-caption strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+  color: var(--white);
+}
+
+.collage-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  background: rgba(6, 8, 18, 0.92);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  padding: 0.65rem;
+  pointer-events: none;
+  box-shadow: 0 0 25px rgba(0, 71, 255, 0.5);
+}
+
+.collage-badge img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(0, 71, 255, 0.7));
+}
+
+@media (max-width: 767.98px) {
+  .collage {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 280px);
+  }
+  .collage-badge {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ABOUT & GENERAL TEXT SECTIONS
+   ========================================================================== */
+.about-strip {
+  background: var(--dark-bg);
+  padding: 5rem 1.5rem;
+}
+
+.about-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-inner p {
+  font-family: var(--font-garamond);
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: rgba(244, 240, 232, 0.85);
+  margin-bottom: 1.5rem;
+}
+
+.about-inner p strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   CARDS GRID (HOME / CONTACT)
+   ========================================================================== */
+.info-section {
+  background: var(--navy);
+  padding: 5rem 1.5rem;
+}
+
+.cards-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-ikga {
+  background: rgba(10, 14, 46, 0.7);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.card-ikga:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(201, 168, 76, 0.15);
+}
+
+.card-ikga .card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.card-ikga .card-title {
+  font-family: var(--font-cinzel);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.card-ikga .card-body-text {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(244, 240, 232, 0.8);
+}
+
+.card-ikga .card-body-text a {
+  color: var(--electric-glow);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.card-ikga .card-body-text a:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   HISTORIA STYLES
+   ========================================================================== */
+.toc-block {
+  max-width: 860px;
+  margin: 0 auto 3rem;
+  background: var(--dark-card);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 1.8rem 2rem;
+}
+
+.toc-title {
+  font-family: var(--font-cinzel);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem 1.5rem;
+}
+
+.toc-item a {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(244, 240, 232, 0.75);
+  text-decoration: none;
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.toc-item a:hover {
+  color: var(--gold-light);
+  background: rgba(201, 168, 76, 0.08);
+  padding-left: 0.8rem;
+}
+
+.content-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.chapter-marker {
+  text-align: center;
+  margin: 3.5rem 0 2rem;
+  position: relative;
+}
+
+.chapter-marker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold-dim);
+  z-index: 1;
+}
+
+.chapter-marker span {
+  position: relative;
+  z-index: 2;
+  background: var(--dark-bg);
+  padding: 0.4rem 1.8rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.chapter {
+  background: var(--dark-card);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.chapter-label {
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--electric-glow);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+
+.chapter p {
+  font-family: var(--font-garamond);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: rgba(244, 240, 232, 0.88);
+  margin-bottom: 1.25rem;
+}
+
+.chapter p strong {
+  color: var(--gold-light);
+}
+
+.master-bio-card {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0;
+  background: rgba(6, 8, 18, 0.6);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 1.5rem;
+  align-items: flex-start;
+}
+
+.master-bio-card img {
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--gold-dim);
+  filter: sepia(0.25) contrast(1.05);
+}
+
+.master-bio-info h3 {
+  font-family: var(--font-cinzel);
+  font-size: 1.15rem;
+  color: var(--gold-light);
+  margin-bottom: 0.3rem;
+}
+
+.master-bio-info .years {
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 767.98px) {
+  .chapter {
+    padding: 1.5rem;
+  }
+  .master-bio-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   DIRECCIÓN INTERNACIONAL STYLES
+   ========================================================================== */
+.president-section, .kaiso-section, .southamerica-section {
+  padding: 4.5rem 1.5rem;
+  position: relative;
+}
+
+.president-section { background: var(--dark-bg); }
+.kaiso-section { background: var(--navy); }
+.southamerica-section { background: var(--dark-bg); }
+
+.inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.president-card {
+  display: flex;
+  gap: 3rem;
+  background: var(--dark-card);
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
+  padding: 2.5rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+.pres-photo {
+  position: relative;
+  flex-shrink: 0;
+  width: 280px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 71, 255, 0.3);
+}
+
+.pres-photo img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.pres-photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(6, 8, 18, 0.95), transparent);
+  padding: 1.5rem 1rem 0.6rem;
+  text-align: center;
+}
+
+.pres-photo-overlay .dan {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.pres-info {
+  flex-grow: 1;
+}
+
+.pres-info h2 {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.pres-info .title-line {
+  font-family: var(--font-cinzel);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.pres-info p {
+  font-family: var(--font-garamond);
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: rgba(244, 240, 232, 0.85);
+  margin-bottom: 1rem;
+}
+
+.pres-info p strong {
+  color: var(--gold-light);
+}
+
+.quote-box {
+  background: rgba(0, 71, 255, 0.08);
+  border-left: 3px solid var(--gold);
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--gold-light);
+}
+
+@media (max-width: 899.98px) {
+  .president-card {
+    flex-direction: column;
+    padding: 1.8rem;
+    gap: 2rem;
+    text-align: center;
+  }
+  .pres-photo {
+    width: 220px;
+    margin: 0 auto;
+  }
+  .pres-photo img {
+    height: 280px;
+  }
+}
+
+/* ==========================================================================
+   INTEGRANTES STYLES
+   ========================================================================== */
+.membresia-notice {
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  background: rgba(201, 168, 76, 0.05);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  color: var(--gold-light);
+  line-height: 1.6;
+}
+
+.section-block {
+  padding: 4rem 1.5rem;
+}
+
+.section-block.dark { background: var(--dark-bg); }
+.section-block.alt { background: var(--navy); }
+
+.section-subtitle {
+  font-family: var(--font-cinzel);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: rgba(201, 168, 76, 0.7);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+}
+
+.dan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.8rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dan-card {
+  background: var(--dark-card);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dan-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.dan-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: linear-gradient(135deg, rgba(13, 18, 56, 0.9), rgba(6, 8, 18, 0.95));
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(201, 168, 76, 0.15);
+}
+
+.card-photo {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.dan-card.featured .card-photo {
+  min-height: 320px;
+}
+
+.dan-card.featured .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.dan-card:not(.featured) .card-photo {
+  height: 240px;
+}
+
+.dan-card:not(.featured) .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.dan-card .card-info {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.card-name {
+  font-family: var(--font-cinzel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.card-grade {
+  font-family: var(--font-cinzel);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.grade-badge {
+  display: inline-block;
+  background: rgba(0, 71, 255, 0.2);
+  border: 1px solid var(--electric-glow);
+  color: #8bb2ff;
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+  align-self: flex-start;
+  margin-bottom: 0.8rem;
+}
+
+.card-meta {
+  font-family: var(--font-garamond);
+  font-size: 0.95rem;
+  color: rgba(244, 240, 232, 0.7);
+  margin-bottom: 0.8rem;
+}
+
+.card-bio {
+  font-family: var(--font-garamond);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(244, 240, 232, 0.82);
+}
+
+@media (max-width: 767.98px) {
+  .dan-card.featured {
+    grid-template-columns: 1fr;
+  }
+  .dan-card.featured .card-photo {
+    height: 280px;
+  }
+}
+
+/* ==========================================================================
+   RESULTADOS DEL TORNEO 2026 STYLES
+   ========================================================================== */
+.resultados-hero {
+  background: radial-gradient(ellipse at center, #1b285e 0%, #060812 75%);
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.resultados-poster {
+  max-width: 380px;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 71, 255, 0.4);
+  margin: 1.5rem auto 2rem;
+  display: block;
+}
+
+.medals-table-wrap {
+  background: var(--dark-card);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.table-ikga {
+  width: 100%;
+  color: var(--off-white);
+  border-collapse: collapse;
+}
+
+.table-ikga th {
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  padding: 0.75rem;
+  border-bottom: 2px solid var(--gold-dim);
+  text-transform: uppercase;
+}
+
+.table-ikga td {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+  font-size: 1rem;
+}
+
+.table-ikga tr:hover {
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.medal-gold { color: #ffd700; font-weight: bold; }
+.medal-silver { color: #e0e0e0; font-weight: bold; }
+.medal-bronze { color: #cd7f32; font-weight: bold; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer.ikga-footer {
+  background: #030508;
+  border-top: 1px solid var(--gold-dim);
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.footer-logo {
+  width: 82px;
+  height: auto;
+  margin: 0 auto 1.2rem;
+  filter: drop-shadow(0 0 12px rgba(0, 71, 255, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+  transform: scale(1.08);
+}
+
+.footer-name {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.footer-subname {
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  color: rgba(201, 168, 76, 0.55);
+  margin-bottom: 1.5rem;
+}
+
+.footer-copy {
+  font-family: var(--font-garamond);
+  font-size: 0.9rem;
+  color: rgba(244, 240, 232, 0.4);
+}

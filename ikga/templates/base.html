@@ -1,0 +1,80 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>{% block title %}I.K.G.A. México — International Karate-Do Gojukai Association{% endblock title %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{% block description %}Sitio oficial de la International Karate-Do Gojukai Association México — Linaje Yamaguchi Ha. Karate tradicional Goju-Ryu.{% endblock description %}" />
+    <meta name="author" content="I.K.G.A. México" />
+
+    <link rel="icon" type="image/png" href="{% static 'images/logo_gojukai_gto.png' %}" />
+    <link rel="shortcut icon" href="{% static 'images/favicons/favicon.ico' %}" />
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}" />
+
+    <!-- Google Fonts: Cinzel & EB Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    {% block css %}
+      <!-- Latest Bootstrap 5.3.3 CSS -->
+      <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+            crossorigin="anonymous">
+      <!-- Bootstrap Icons -->
+      <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+      <!-- Project custom CSS -->
+      <link href="{% static 'css/project.css' %}" rel="stylesheet" />
+    {% endblock css %}
+    {% block extra_css %}{% endblock extra_css %}
+
+    {% block javascript %}
+      <!-- Bootstrap 5.3.3 JS Bundle with Popper -->
+      <script defer
+              src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+              integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+              crossorigin="anonymous"></script>
+      <!-- Project specific Javascript -->
+      <script defer src="{% static 'js/project.js' %}"></script>
+    {% endblock javascript %}
+  </head>
+
+  <body class="{% block bodyclass %}{% endblock bodyclass %}">
+    {% block body %}
+      {% include "components/_navbar.html" %}
+
+      {% if messages %}
+        <div class="container mt-3">
+          {% for message in messages %}
+            <div class="alert alert-dismissible {% if message.tags %}alert-{{ message.tags }}{% endif %} bg-dark text-light border-warning">
+              {{ message }}
+              <button type="button"
+                      class="btn-close btn-close-white"
+                      data-bs-dismiss="alert"
+                      aria-label="Cerrar"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <main>
+        {% block main %}
+          {% block content %}
+          {% endblock content %}
+        {% endblock main %}
+      </main>
+
+      {% include "components/_floating_actions.html" %}
+      {% include "components/_footer.html" %}
+    {% endblock body %}
+
+    {% block modal %}{% endblock modal %}
+
+    {% block inline_javascript %}{% endblock inline_javascript %}
+    {% block extra_javascript %}{% endblock extra_javascript %}
+  </body>
+</html>

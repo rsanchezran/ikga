@@ -1,0 +1,622 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Integrantes — I.K.G.A. Colombia{% endblock title %}
+
+{% block extra_css %}
+<style>
+
+:root{
+  --navy:#0a0e2e; --electric:#0047ff; --electric-glow:#1a5cff;
+  --gold:#c9a84c; --gold-light:#e8c96a;
+  --off-white:#f4f0e8; --white:#ffffff; --dark-bg:#060812;
+}
+
+/* NAV */
+
+/* PAGE HEADER */
+.page-header{
+  padding:7rem 2rem 4rem;
+  background:radial-gradient(ellipse at top,#0d1540 0%,#060812 60%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(0,71,255,0.03) 60px,rgba(0,71,255,0.03) 61px),
+  repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(0,71,255,0.03) 60px,rgba(0,71,255,0.03) 61px);
+  pointer-events:none;
+}
+.page-header img.hdr-logo{width:90px;margin-bottom:1.5rem;filter:drop-shadow(0 0 20px rgba(0,71,255,0.5));}
+.page-header h1{font-family:'Cinzel',serif;font-size:clamp(1.2rem,3vw,2rem);
+  font-weight:700;letter-spacing:0.2em;color:var(--white);
+  text-shadow:0 0 30px rgba(0,71,255,0.4);margin-bottom:0.5rem;}
+.page-header p{font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;
+  color:rgba(244,240,232,0.5);letter-spacing:0.05em;}
+.divider{width:200px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:1.2rem auto;}
+
+/* MEMBRESÍA NOTICE */
+.membresia-notice{
+  max-width:860px;margin:0 auto 0;padding:1.2rem 2rem;
+  background:rgba(0,71,255,0.08);border:1px solid rgba(0,71,255,0.25);
+  border-left:3px solid var(--electric);
+  font-family:'EB Garamond',serif;font-size:1rem;
+  color:rgba(244,240,232,0.75);line-height:1.7;text-align:center;
+}
+.membresia-notice strong{color:var(--gold-light);}
+
+/* SECTION WRAPPERS */
+.section-block{padding:4rem 2rem;}
+.section-block.alt{background:var(--navy);}
+.section-block.dark{background:var(--dark-bg);}
+.section-title{
+  font-family:'Cinzel',serif;font-size:clamp(0.85rem,1.8vw,1.2rem);
+  font-weight:700;letter-spacing:0.25em;color:var(--gold);
+  text-transform:uppercase;text-align:center;margin-bottom:0.3rem;
+}
+.section-subtitle{
+  font-family:'EB Garamond',serif;font-size:0.95rem;font-style:italic;
+  color:rgba(244,240,232,0.4);text-align:center;margin-bottom:2.5rem;
+  letter-spacing:0.05em;
+}
+.inner{max-width:1100px;margin:0 auto;}
+
+/* ── DAN CARDS (con foto) ── */
+.dan-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:2rem;
+}
+.dan-card{
+  background:rgba(10,14,46,0.7);
+  border:1px solid rgba(201,168,76,0.2);
+  overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s;
+  display:flex;flex-direction:column;
+}
+.dan-card:hover{border-color:rgba(201,168,76,0.55);transform:translateY(-4px);}
+.dan-card.featured{border-color:rgba(201,168,76,0.5);grid-column:1/-1;flex-direction:row;}
+.dan-card.featured .card-photo{width:240px;min-width:240px;height:280px;flex-shrink:0;}
+.dan-card.featured .card-info{padding:2rem 2rem;justify-content:center;}
+.card-photo{width:100%;height:240px;overflow:hidden;position:relative;flex-shrink:0;}
+.card-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:sepia(0.15) contrast(1.05);transition:transform 0.5s;}
+/* Foto con la persona centrada en el marco */
+.card-photo img.foto-centrada{object-fit:cover;object-position:center 22%;}
+.dan-card:hover .card-photo img{transform:scale(1.04);}
+.card-info{padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:0.4rem;}
+.card-name{font-family:'Cinzel',serif;font-size:0.95rem;font-weight:700;
+  letter-spacing:0.1em;color:var(--white);line-height:1.3;}
+.card-grade{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;
+  color:var(--gold);text-transform:uppercase;margin-top:0.1rem;}
+.card-meta{font-family:'EB Garamond',serif;font-size:0.9rem;
+  color:rgba(244,240,232,0.5);line-height:1.5;margin-top:0.2rem;}
+.card-bio{font-family:'EB Garamond',serif;font-size:0.95rem;
+  line-height:1.7;color:rgba(244,240,232,0.72);margin-top:0.6rem;
+  border-top:1px solid rgba(201,168,76,0.15);padding-top:0.7rem;}
+.grade-badge{
+  display:inline-block;
+  background:rgba(0,71,255,0.12);
+  border:1px solid rgba(0,71,255,0.3);
+  padding:0.15rem 0.6rem;
+  font-family:'Cinzel',serif;font-size:0.6rem;
+  letter-spacing:0.2em;color:var(--electric-glow);
+  margin-top:0.3rem;align-self:flex-start;
+}
+
+/* ── DAN LIST (sin foto) ── */
+.dan-list{display:flex;flex-direction:column;gap:0.8rem;}
+.dan-row{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:1rem;
+  background:rgba(10,14,46,0.5);
+  border:1px solid rgba(201,168,76,0.12);
+  padding:1rem 1.4rem;
+  transition:border-color 0.3s;
+}
+.dan-row:hover{border-color:rgba(201,168,76,0.35);}
+.dan-row-left{display:flex;flex-direction:column;gap:0.2rem;}
+.dan-row-name{font-family:'Cinzel',serif;font-size:0.88rem;
+  font-weight:600;color:var(--white);letter-spacing:0.08em;}
+.dan-row-meta{font-family:'EB Garamond',serif;font-size:0.92rem;
+  color:rgba(244,240,232,0.5);}
+.dan-row-grade{font-family:'Cinzel',serif;font-size:0.65rem;
+  letter-spacing:0.2em;color:var(--gold);text-align:right;white-space:nowrap;}
+
+/* ── CLUBS / KYU ── */
+.club-block{margin-bottom:2.5rem;}
+.club-title{
+  font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.3em;
+  color:var(--electric-glow);text-transform:uppercase;
+  border-bottom:1px solid rgba(0,71,255,0.2);
+  padding-bottom:0.4rem;margin-bottom:1rem;
+}
+.kyu-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.6rem;
+}
+.kyu-pill{
+  background:rgba(10,14,46,0.5);border:1px solid rgba(201,168,76,0.1);
+  padding:0.6rem 1rem;display:flex;justify-content:space-between;align-items:center;
+  transition:border-color 0.3s;
+}
+.kyu-pill:hover{border-color:rgba(201,168,76,0.3);}
+.kyu-name{font-family:'EB Garamond',serif;font-size:0.95rem;color:var(--off-white);}
+.kyu-grade{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.15em;color:var(--gold);}
+
+/* FOOTER */
+
+@media(max-width:700px){
+  .dan-card.featured{flex-direction:column;}
+  .dan-card.featured .card-photo{width:100%;height:260px;}
+}
+
+
+.hdr-logo, .page-header img.hdr-logo { width: 90px; height: auto; display: inline-block !important; position: relative; z-index: 5; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(0,71,255,0.5)); }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="page-header">
+  <img class="hdr-logo" src="{% static 'images/logo_ikga.png' %}" alt="IKGA Colombia">
+  <h1>Integrantes IKGA Colombia</h1>
+  <p>Cinturones Negros y Grados Kyu registrados ante la I.K.G.A. Internacional</p>
+  <div class="divider"></div>
+  <div class="membresia-notice">
+    ✦ Este listado corresponde exclusivamente a los practicantes
+    <strong>al día en su membresía ante la I.K.G.A. Internacional</strong>.
+    La membresía activa garantiza el reconocimiento oficial del grado a nivel mundial
+    dentro del linaje <strong>Yamaguchi Ha — Goju-Ryu</strong>. ✦
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     5° DAN — DIRECTIVOS
+═══════════════════════════════════════════ -->
+<section class="section-block dark" id="dan-5">
+  <div class="inner">
+    <p class="section-title">5° Dan — Dirección Nacional</p>
+    <p class="section-subtitle">Shihan · Renshi · Shibusho</p>
+    <div class="dan-grid">
+
+      <!-- GERARDO — FEATURED con foto -->
+      <div class="dan-card featured">
+        <div class="card-photo">
+          <img  alt="Sensei Gerardo David González Estrada" src="{% static 'images/integrante_gerardo_gonzalez.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Gerardo David González Estrada</div>
+          <div class="card-grade">5° Dan — Renshi Shihan</div>
+          <div class="grade-badge">SHIBUSHO COLOMBIA · DIRECTOR NACIONAL IKGA</div>
+          <div class="card-meta" style="margin-top:0.5rem;">
+            🏯 Club GojuKan (Hombu Dojo) · Cali, Valle del Cauca
+          </div>
+          <div class="card-bio">
+            Biólogo Genetista, Magíster e Investigador Doctoral en Bioingeniería con especialización en Entrenamiento de Alto Rendimiento, Planificación Deportiva y Biomecánica. Director Nacional de la I.K.G.A. en Colombia y Shibusho (representante oficial) del Bloque Suramericano ante la International Karate-Do Gojukai Association. Lidera el Hombu Dojo GojuKan en Cali y coordina la red nacional de dojos afiliados.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     3° DAN
+═══════════════════════════════════════════ -->
+<section class="section-block alt" id="dan-3">
+  <div class="inner">
+    <p class="section-title">3° Dan — Sandan</p>
+    <p class="section-subtitle">Cinturón Negro Tercer Grado</p>
+    <div class="dan-grid">
+
+      <!-- FABIAN — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img  alt="Fabian Orozco López" src="{% static 'images/integrante_fabian_orozco.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Fabián Orozco López</div>
+          <div class="card-grade">3° Dan — Sandan</div>
+          <div class="grade-badge">DIRECTOR IKGA BOGOTÁ D.C.</div>
+          <div class="card-meta">🏯 Bogotá D.C.</div>
+        </div>
+      </div>
+
+      <!-- Pablo Morales — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Pablo Morales Sanclemente" src="{% static 'images/integrante_pablo_morales.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Pablo Morales Sanclemente</div>
+          <div class="card-grade">3° Dan — Sandan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Edison Zuluaga — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Edison Andrés Zuluaga" src="{% static 'images/integrante_edison_zuluaga.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Edison Andrés Zuluaga</div>
+          <div class="card-grade">3° Dan — Sandan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Alejandro Cubillos -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Alejandro Cubillos Caballero</div>
+          <div class="card-grade">3° Dan — Sandan</div>
+          <div class="card-meta">🏯 Club Hikarido<br>Palmira, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Gabriel Martinez -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Gabriel Martínez</div>
+          <div class="card-grade">Cinturón Negro</div>
+          <div class="grade-badge">DIRECTOR IKGA BOLÍVAR</div>
+          <div class="card-meta">🏯 Club Gabriel Martínez<br>Cartagena, Bolívar</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Federico Garcia -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Federico García Cano</div>
+          <div class="card-grade">3° Dan — Sandan</div>
+          <div class="grade-badge">DIRECTOR IKGA CARTAGENA</div>
+          <div class="card-meta">🏯 Club Shinkenkai<br>Cartagena, Bolívar</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Juan Carlos Carrasquilla -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Juan Carlos Carrasquilla</div>
+          <div class="card-grade">3° Dan — Sandan</div>
+          <div class="card-meta">🏯 Club Shinkenkai<br>Cartagena, Bolívar</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     2° DAN
+═══════════════════════════════════════════ -->
+<section class="section-block dark" id="dan-2">
+  <div class="inner">
+    <p class="section-title">2° Dan — Nidan</p>
+    <p class="section-subtitle">Cinturón Negro Segundo Grado</p>
+    <div class="dan-grid">
+
+      <!-- JULIAN — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Julián Sánchez" src="{% static 'images/integrante_julian_sanchez.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Julián Sánchez</div>
+          <div class="card-grade">2° Dan — Nidan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Andrés Marulanda — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Andrés Marulanda" src="{% static 'images/integrante_andres_marulanda.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Andrés Marulanda</div>
+          <div class="card-grade">2° Dan — Nidan</div>
+          <div class="card-meta">🏯 Club Tsukimori<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Andrés Vasco -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Andrés Vasco</div>
+          <div class="card-grade">2° Dan — Nidan</div>
+          <div class="card-meta">🏯 Club Bochalema<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Lauren Rengifo — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Lauren Rengifo" src="{% static 'images/integrante_lauren_rengifo.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Lauren Rengifo</div>
+          <div class="card-grade">2° Dan — Nidan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Jeckson Noguera -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Jeckson Noguera</div>
+          <div class="card-grade">2° Dan — Nidan</div>
+          <div class="card-meta">🏯 Club Minami Ken<br>Córdoba, Nariño</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Edison Barrientos -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Edison Barrientos</div>
+          <div class="card-grade">2° Dan — Nidan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     1° DAN
+═══════════════════════════════════════════ -->
+<section class="section-block alt" id="dan-1">
+  <div class="inner">
+    <p class="section-title">1° Dan — Shodan</p>
+    <p class="section-subtitle">Cinturón Negro Primer Grado</p>
+
+    <div class="dan-grid">
+
+      <!-- SANDRA — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img  alt="Sandra Viviana Palacios" src="{% static 'images/integrante_sandra_palacios.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Sandra Viviana Palacios</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club Hikarido<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Oswaldo Cabal — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Oswaldo Cabal" src="{% static 'images/integrante_oswaldo_cabal.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Oswaldo Cabal</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club Kokutsu<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- William Perea — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="William Perea" src="{% static 'images/integrante_william_perea.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">William Perea</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Andrés David Gómez — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Andrés David Gómez" src="{% static 'images/integrante_andres_gomez.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Andrés David Gómez</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — David Niño -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">David Niño</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Danna Cabal — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Danna Cabal" src="{% static 'images/integrante_danna_cabal.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Danna Cabal</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club Kokutsu<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — David Quintero -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">David Quintero</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club Kokutsu<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- SIN FOTO — Ana María Joaqui -->
+      <div class="dan-card">
+        <div class="card-photo">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0e2e 60%,#0d1540);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+  <div style="font-size:3rem;opacity:0.3;">🥋</div>
+  <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(201,168,76,0.4);text-align:center;">FOTO<br>PRÓXIMAMENTE</span>
+</div></div>
+        <div class="card-info">
+          <div class="card-name">Ana María Joaqui Hurtado</div>
+          <div class="card-grade">1° Dan — Shodan</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+      <!-- Miyerlandy Cabanzo — con foto -->
+      <div class="dan-card">
+        <div class="card-photo">
+          <img class="foto-centrada"  alt="Miyerlandy Cabanzo" src="{% static 'images/integrante_miyerlandy_cabanzo.jpg' %}">
+        </div>
+        <div class="card-info">
+          <div class="card-name">Miyerlandy Cabanzo</div>
+          <div class="card-grade">Cinturón Negro</div>
+          <div class="card-meta">🏯 Club GojuKan (Hombu Dojo)<br>Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     GRADOS KYU — por clubes
+═══════════════════════════════════════════ -->
+<section class="section-block dark" id="kyu">
+  <div class="inner">
+    <p class="section-title">Grados Kyu</p>
+    <p class="section-subtitle">Cinturones de Color · Organizados por Club · Membresía Activa</p>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club GojuKan — Hombu Dojo · Cali, Valle del Cauca</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Hikarido · Palmira / Cali, Valle del Cauca</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Kokutsu · Cali, Valle del Cauca</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Tsukimori · Cali, Valle del Cauca</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Bochalema · Cali, Valle del Cauca</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Shinkenkai · Cartagena, Bolívar</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Gabriel Martínez · Cartagena, Bolívar</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <div class="club-block">
+      <div class="club-title">🏯 Club Minami Ken · Córdoba, Nariño</div>
+      <div class="kyu-grid">
+        <div class="kyu-pill"><span class="kyu-name">Por registrar</span><span class="kyu-grade">EN PROCESO</span></div>
+      </div>
+    </div>
+
+    <p style="font-family:'EB Garamond',serif;font-size:0.9rem;font-style:italic;
+      color:rgba(244,240,232,0.35);text-align:center;margin-top:2rem;">
+      * Los registros Kyu se actualizan al renovar la membresía anual ante la I.K.G.A. Internacional.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+{% endblock content %}

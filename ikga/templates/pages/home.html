@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Inicio — I.K.G.A. México | International Karate-Do Gojukai{% endblock title %}
+
+{% block content %}
+<!-- ==========================================================================
+     HERO PRINCIPAL MINIMALISTA (ESTÉTICA JAPONESA ZEN)
+     ========================================================================== -->
+<section class="hero" id="inicio">
+  <div class="container d-flex flex-column align-items-center position-relative">
+    <div class="hero-crest-wrapper mb-3">
+      <img class="hero-logo" src="{% static 'images/logo_gojukai_gto.png' %}" alt="Logo Goju Kai GTO México" width="180" height="180">
+    </div>
+
+    <div class="hero-badge-pill mb-3">
+      <span class="pulse-dot"></span>
+      <span>ASOCIACIÓN OFICIAL AFILIADA A IKGA TOKIO, JAPÓN</span>
+    </div>
+
+    <div class="text-center">
+      <span class="hero-brand-sup">INTERNATIONAL KARATE-DO GOJUKAI</span>
+      <h1 class="hero-brand-main">SEDE MÉXICO</h1>
+      <span class="hero-brand-sub">LINAJE YAMAGUCHI HA &middot; TOKIO, JAPÓN</span>
+    </div>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-sub my-3 text-center" style="max-width: 740px;">
+      <p class="mb-2" style="font-size: 1.15rem; color: var(--text-title); line-height: 1.7; font-style: italic;">
+        &ldquo;Como la ola: fuerte al romper, sereno al regresar. Siempre alumno.&rdquo;
+      </p>
+      <p class="mb-1" style="font-size: 1.05rem; color: var(--text-body); line-height: 1.6; font-style: italic;">
+        &ldquo;El karate no es para vencer a otros, es para vencerte a ti mismo&rdquo;.
+      </p>
+      <span class="d-block font-cinzel small color-gold" style="letter-spacing: 0.15em; font-size: 0.85rem;">
+        &mdash; Chojun Miyagi
+      </span>
+    </div>
+
+    <!-- Cinta de Métricas Institucionales Zen -->
+    <div class="hero-metrics-zen">
+      <!--div class="metric-zen-item">
+        <span class="metric-zen-number kpi-number" data-target="70">+70</span>
+        <span class="metric-zen-label">Años de Tradición</span>
+      </div>
+      <div class="metric-zen-divider"></div>
+      <div class="metric-zen-item">
+        <span class="metric-zen-number kpi-number" data-target="40">+40</span>
+        <span class="metric-zen-label">Países con IKGA</span>
+      </div>
+      <div class="metric-zen-divider"></div>
+      <div class="metric-zen-item">
+        <span class="metric-zen-number">100%</span>
+        <span class="metric-zen-label">Linaje Goju-Ryu</span>
+      </div-->
+      <div class="metric-zen-divider"></div>
+      <div class="metric-zen-item">
+        <span class="metric-zen-number">TOKIO</span>
+        <span class="metric-zen-label">Sede Hombu Mundial</span>
+      </div>
+    </div>
+
+    <!-- Enlaces de Acción Sobrios -->
+    <div class="hero-actions">
+      <a href="{% url 'direccion_internacional' %}" class="btn-ikga-zen">
+        <i class="bi bi-compass"></i> Dirección Internacional
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     LINAJE DE MAESTROS (GALERÍA DE HONOR MINIMALISTA SIMÉTRICA)
+     ========================================================================== -->
+<section class="section-block dark py-5" id="maestros">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag-pill">TRANSMISIÓN ININTERRUMPIDA</span>
+      <h2 class="section-heading mt-2">Linaje de Maestros</h2>
+      <p class="section-sub">Los pilares fundamentales del Karate-Do Goju-Ryu desde Okinawa al Mundo</p>
+    </div>
+
+    <!-- Galería Simétrica de 4 Columnas -->
+    <div class="gallery-honor-grid">
+
+      <!-- CHOJUN MIYAGI -->
+      <article class="gallery-honor-card">
+        <div class="honor-card-photo">
+          <img src="{% static 'images/chojun_miyagi.jpg' %}" alt="Chojun Miyagi Sensei" loading="lazy">
+        </div>
+        <div class="honor-card-content">
+          <span class="honor-card-badge">FUNDADOR GOJU-RYU</span>
+          <h3 class="honor-card-name">Chojun Miyagi Sensei</h3>
+          <p class="honor-card-period">Okinawa, 1888–1953</p>
+          <p class="honor-card-desc">
+            Sucesor de Kanryo Higaonna y creador del estilo Goju-Ryu. Bautizó el estilo a partir de los principios del Bubishi.
+          </p>
+          <button type="button" class="honor-card-btn" data-bs-toggle="modal" data-bs-target="#modalMiyagi">
+            <span>Ficha Marcial</span> <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </article>
+
+      <!-- GOGEN YAMAGUCHI -->
+      <article class="gallery-honor-card">
+        <div class="honor-card-photo">
+          <img src="{% static 'images/gogen_yamaguchi.jpg' %}" alt="Gogen Yamaguchi Kaiso" loading="lazy">
+        </div>
+        <div class="honor-card-content">
+          <span class="honor-card-badge">FUNDADOR I.K.G.A. · KAISO</span>
+          <h3 class="honor-card-name">Gogen Yamaguchi Sensei</h3>
+          <p class="honor-card-period">Japón, 1909–1989 &middot; &laquo;El Gato&raquo;</p>
+          <p class="honor-card-desc">
+            Fundador de la All Japan Karate-Do Gojukai y la I.K.G.A. Maestro legendario que introdujo el Jiyu Kumite y la respiración Ibuki en Japón.
+          </p>
+          <button type="button" class="honor-card-btn" data-bs-toggle="modal" data-bs-target="#modalGogen">
+            <span>Ficha Marcial</span> <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </article>
+
+      <!-- GOSHI YAMAGUCHI -->
+      <article class="gallery-honor-card">
+        <div class="honor-card-photo">
+          <img src="{% static 'images/goshi_yamaguchi.jpg' %}" alt="Goshi Yamaguchi Saiko Shihan" loading="lazy">
+        </div>
+        <div class="honor-card-content">
+          <span class="honor-card-badge" style="color:var(--gold-light);">8° DAN &middot; PRESIDENTE MUNDIAL</span>
+          <h3 class="honor-card-name">Goshi Yamaguchi Saiko Shihan</h3>
+          <p class="honor-card-period">Tokio, Japón &middot; Sucesor del Linaje</p>
+          <p class="honor-card-desc">
+            Presidente de la International Karate-Do Gojukai Association. Máxima autoridad técnica que preserva la pureza del Goju-Ryu en más de 40 países.
+          </p>
+          <button type="button" class="honor-card-btn" data-bs-toggle="modal" data-bs-target="#modalGoshi">
+            <span>Ficha Marcial</span> <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     PILARES TÉCNICOS DEL GOJU-RYU (TRES COLUMNAS ZEN)
+     ========================================================================== -->
+<section class="section-block alt py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag-pill">FUNDAMENTOS MARCIALES</span>
+      <h2 class="section-heading mt-2">Los Tres Pilares del Goju-Ryu</h2>
+      <p class="section-sub">Principios doctrinales impartidos en los dojos oficiales de México</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="pillar-zen-col">
+          <div class="pillar-zen-kanji">剛柔</div>
+          <h3 class="pillar-zen-title">Go (剛) y Ju (柔)</h3>
+          <p class="pillar-zen-body">
+            La armonía entre la dureza impenetrable y la suavidad evasiva. Nuestro estilo enseña a resistir con firmeza cuando es necesario y a ceder con fluidez circular para neutralizar la agresión.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="pillar-zen-col">
+          <div class="pillar-zen-kanji">息吹</div>
+          <h3 class="pillar-zen-title">Respiración Ibuki</h3>
+          <p class="pillar-zen-body">
+            El método tradicional de respiración profunda y concentración de energía (Ki) en el Tanden, fundamental en katas como Sanchin y Tensho, que forja la salud física y el poder interno.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="pillar-zen-col">
+          <div class="pillar-zen-kanji">山口派</div>
+          <h3 class="pillar-zen-title">Yamaguchi Ha Tradicional</h3>
+          <p class="pillar-zen-body">
+            La pedagogía perfeccionada por Kaiso Gogen Yamaguchi y transmitida por Saiko Shihan Goshi Yamaguchi, que integra el combate libre (Kumite) con el rigor ceremonial y la ética marcial.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     QUIÉNES SOMOS EN MÉXICO
+     ========================================================================== -->
+<section class="section-block py-5" id="nosotros" style="background-color: var(--bg-canvas);">
+  <div class="container" style="max-width: 880px;">
+    <div class="p-4 p-md-5 rounded-3" style="background: var(--bg-card); border: 1px solid var(--border-hairline); box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
+      <div class="text-center">
+        <span class="section-tag-pill">REPRESENTACIÓN NACIONAL</span>
+        <h2 class="section-heading mt-2">Quiénes Somos en México</h2>
+        <div class="hero-divider"></div>
+        <p class="font-garamond lead mb-3" style="line-height:1.9; color: #141715; font-size: 1.25rem;">
+          La <strong style="color: #000000; font-weight: 700;">International Karate-Do Gojukai Association México</strong> — I.K.G.A. México — es la organización reconocida formalmente para coordinar, certificar y expandir la enseñanza del <strong style="color: #000000; font-weight: 700;">Karate-Do Goju-Ryu Yamaguchi Ha</strong> en la República Mexicana.
+        </p>
+        <p class="font-garamond mb-0" style="line-height:1.85; color: #2c302d; font-size: 1.15rem;">
+          Con sede central en la Ciudad de México y representación en diversos estados, congregamos a cinturones negros e instructores avalados con registro ante el <strong style="color: #000000; font-weight: 700;">Hombu Dojo Central de Tokio, Japón</strong>. Promovemos la práctica formativa en niños, jóvenes y adultos basada en el honor, la cortesía y la búsqueda incesante de la superación personal.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SEDE HOMBU MUNDIAL (SELLO MONOLÍTICO)
+     ========================================================================== -->
+<section class="section-block alt py-5" id="contacto">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="section-tag-pill">SEDE CENTRAL INTERNACIONAL</span>
+      <h2 class="section-heading mt-2">Sede Hombu Mundial</h2>
+      <p class="section-sub">International Karate-Do Gojukai Association &middot; Tokio, Japón</p>
+    </div>
+
+    <div class="hombu-seal-box">
+      <div class="hombu-seal-icon"><i class="bi bi-bank"></i></div>
+      <h3 class="hombu-seal-title">Sede Hombu Mundial</h3>
+      <div class="hombu-seal-dojo">Suginami Goju-kan Hombu Dojo</div>
+      <div class="hombu-seal-city">Tokio, Japón</div>
+      <div class="hombu-seal-meta">
+        Fundado en 1973 &middot; Sede Central de la I.K.G.A. Internacional<br>
+        Bajo la dirección de Saiko Shihan Goshi Yamaguchi Hanshi
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     MODALES INTERACTIVOS PARA LOS MAESTROS DEL LINAJE
+     ========================================================================== -->
+
+<!-- Modal: Chojun Miyagi -->
+<div class="modal fade ikga-modal" id="modalMiyagi" tabindex="-1" aria-labelledby="modalMiyagiLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">FUNDADOR DEL GOJU-RYU</span>
+          <h3 class="modal-title font-cinzel color-gold-light" id="modalMiyagiLabel">Chojun Miyagi Sensei</h3>
+          <small class="font-garamond text-secondary fst-italic">Naha, Okinawa · 25 de abril de 1888 — 8 de octubre de 1953</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body font-garamond" style="line-height:1.8; font-size:1.1rem;">
+        <div class="row g-4 align-items-center mb-3">
+          <div class="col-md-4 text-center">
+            <img src="{% static 'images/chojun_miyagi.jpg' %}" alt="Chojun Miyagi" class="img-fluid rounded border border-warning" style="max-height:220px; object-fit:cover;">
+          </div>
+          <div class="col-md-8">
+            <p>
+              A los 14 años ingresó al Dojo de Kanryo Higaonna Sensei, practicando el Naha-Te durante 15 años ininterrumpidos. Tras la muerte de su maestro viajó a la provincia de Fujian (Fuzhou, China), cuna del estilo de la Grulla Blanca, para investigar las fuentes del boxeo tradicional chino.
+            </p>
+          </div>
+        </div>
+        <p>
+          En 1930 registró formalmente la escuela como <strong>Goju-Ryu</strong> («El estilo de la dureza y la suavidad»), convirtiéndose en el primer sistema de Karate en contar con un nombre oficial reconocido por el Dai Nippon Butokukai.
+        </p>
+        <p>
+          Creó los katas de enseñanza básica <em>Gekisai Dai Ichi</em> y <em>Gekisai Dai Ni</em>, y condensó la esencia de la suavidad y respiración profunda en la forma <strong>Tensho</strong>.
+        </p>
+        <div class="quote-box mt-3">
+          «No seas golpeado por otros, no golpees a otros; la meta es evitar los conflictos.»
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Gogen Yamaguchi -->
+<div class="modal fade ikga-modal" id="modalGogen" tabindex="-1" aria-labelledby="modalGogenLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">FUNDADOR DE LA I.K.G.A. · KAISO</span>
+          <h3 class="modal-title font-cinzel color-gold-light" id="modalGogenLabel">Gogen Yamaguchi Sensei</h3>
+          <small class="font-garamond text-secondary fst-italic">Kagoshima, Japón · 20 de enero de 1909 — 20 de mayo de 1989</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body font-garamond" style="line-height:1.8; font-size:1.1rem;">
+        <div class="row g-4 align-items-center mb-3">
+          <div class="col-md-4 text-center">
+            <img src="{% static 'images/gogen_yamaguchi.jpg' %}" alt="Gogen Yamaguchi Kaiso" class="img-fluid rounded border border-warning" style="max-height:220px; object-fit:cover;">
+          </div>
+          <div class="col-md-8">
+            <p>
+              Apodado <em>«El Gato»</em> por su extraordinaria agilidad, reflejos y dominio de la postura Neko Ashi Dachi. Fundó el club de karate de la Universidad Ritsumeikan en Kioto en 1929 y conoció a Chojun Miyagi en 1931, recibiendo en 1937 su licencia de enseñanza formal.
+            </p>
+          </div>
+        </div>
+        <p>
+          En 1950 fundó la <strong>All Japan Karate-Do Goju-kai</strong> y en 1965 formalizó la <strong>International Karate-Do Gojukai Association (I.K.G.A.)</strong>. Fue el gran innovador que introdujo el combate libre (Jiyu Kumite) con protectores en Japón y unió los principios del Karate con el Shintoísmo y el Yoga.
+        </p>
+        <div class="quote-box mt-3">
+          «El pensamiento es veloz; el cuerpo es ligero; el ojo es claro; la técnica es intensa.»
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Goshi Yamaguchi -->
+<div class="modal fade ikga-modal" id="modalGoshi" tabindex="-1" aria-labelledby="modalGoshiLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">PRESIDENTE MUNDIAL · SAIKO SHIHAN</span>
+          <h3 class="modal-title font-cinzel color-gold-light" id="modalGoshiLabel">Goshi Yamaguchi Saiko Shihan</h3>
+          <small class="font-garamond text-secondary fst-italic">Tokio, Japón · 28 de septiembre de 1942 · 8° Dan Hanshi</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body font-garamond" style="line-height:1.8; font-size:1.1rem;">
+        <div class="row g-4 align-items-center mb-3">
+          <div class="col-md-4 text-center">
+            <img src="{% static 'images/goshi_yamaguchi.jpg' %}" alt="Goshi Yamaguchi" class="img-fluid rounded border border-warning" style="max-height:220px; object-fit:cover;">
+          </div>
+          <div class="col-md-8">
+            <p>
+              Tercer hijo de Gogen Yamaguchi Kaiso. Comenzó su entrenamiento marcial a los ocho años en el Senzoku Dojo de Asakusa (Tokio). Obtuvo el 1er Dan en 1957 y se consagró de tiempo completo a la expansión técnica del Goju-Ryu tras graduarse en la Universidad de Nihon en 1969.
+            </p>
+          </div>
+        </div>
+        <p>
+          En 1990 asumió la presidencia de la <strong>All Japan Karate-Do Goju-kai</strong> y de la <strong>International Karate-Do Gojukai Association</strong>, como Saiko Shihan (Gran Maestro Supremo). Ha impartido seminarios de alta capacitación en más de 40 países.
+        </p>
+        <div class="quote-box mt-3">
+          «El verdadero Karate no reside en vencer a otros, sino en conquistar las debilidades dentro de uno mismo.»
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

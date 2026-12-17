@@ -1,0 +1,2688 @@
+/* ==========================================================================
+   I.K.G.A. MÉXICO — Identidad Visual Oficial
+   International Karate-Do Gojukai Association México · Yamaguchi Ha
+   ========================================================================== */
+
+:root {
+  /* Paleta Washi & Sumi-e (Japón Tradicional Claro: Gi Blanco y Tinta Sumi) */
+  --bg-canvas: #fbfaf7;
+  --bg-alt: #f4f2ea;
+  --bg-card: #ffffff;
+  --border-hairline: #e3ded2;
+  --border-hover: #9a7838;
+
+  --text-title: #141715;
+  --text-body: #2c302d;
+  --text-muted: #666c68;
+
+  --gold: #9a7838;
+  --gold-light: #b58f44;
+  --gold-sun: #c5a059;
+  --gold-dim: rgba(154, 120, 56, 0.35);
+  --gold-soft: #faf5eb;
+  --gold-subtle: rgba(154, 120, 56, 0.1);
+
+  --jade-primary: #144234;
+  --jade-light: #1b5342;
+  --jade-accent: #1e5947;
+  --jade-soft: #eef5f1;
+  --jade-glow: rgba(20, 66, 52, 0.25);
+
+  --carmine: #962426;
+  --carmine-light: #b02a2d;
+  --carmine-soft: #fdf2f2;
+  --carmine-glow: rgba(150, 36, 38, 0.25);
+
+  --off-white: #141715;
+  --parchment: #2c302d;
+  --card-border: #e3ded2;
+  --card-border-hover: #9a7838;
+
+  --font-cinzel: 'Cinzel', serif;
+  --font-cinzel-dec: 'Cinzel Decorative', serif;
+  --font-garamond: 'EB Garamond', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 58px !important;
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  font-family: var(--font-garamond);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION
+   ========================================================================== */
+#ikga-topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  min-height: 58px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  font-family: var(--font-cinzel);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+#ikga-topnav a.ikga-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+#ikga-topnav a.ikga-brand img {
+  height: 36px;
+  max-height: 36px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+#ikga-topnav a.ikga-brand:hover img {
+  transform: scale(1.05);
+}
+
+#ikga-topnav a.ikga-brand span {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--text-title);
+  line-height: 1.25;
+  font-weight: 700;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#ikga-topnav ul.ikga-menu-list {
+  display: flex;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+#ikga-topnav ul.ikga-menu-list a {
+  font-family: var(--font-cinzel);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-body);
+  text-decoration: none;
+  padding: 0.55rem 0.95rem;
+  display: block;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+#ikga-topnav ul.ikga-menu-list a:hover,
+#ikga-topnav ul.ikga-menu-list a.ikga-current,
+#ikga-topnav ul.ikga-menu-list a.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+#ikga-hbg {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 34px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+#ikga-hbg:hover {
+  border-color: var(--gold);
+}
+
+#ikga-hbg span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile responsive menu */
+@media (max-width: 991.98px) {
+  #ikga-topnav {
+    padding: 0.45rem 1rem;
+    min-height: 56px;
+  }
+
+  #ikga-topnav a.ikga-brand img {
+    height: 32px;
+    max-height: 32px;
+  }
+
+  #ikga-topnav a.ikga-brand span {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+  }
+
+  #ikga-topnav ul.ikga-menu-list {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(7, 12, 10, 0.99);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--gold-dim);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+    padding: 0.6rem 0;
+    gap: 0;
+  }
+
+  #ikga-topnav ul.ikga-menu-list.open {
+    display: flex;
+    animation: menuFadeIn 0.25s ease forwards;
+  }
+
+  #ikga-topnav ul.ikga-menu-list a {
+    padding: 0.85rem 2rem;
+    font-size: 0.78rem;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    width: 100%;
+  }
+
+  #ikga-topnav ul.ikga-menu-list a:hover,
+  #ikga-topnav ul.ikga-menu-list a.ikga-current,
+  #ikga-topnav ul.ikga-menu-list a.active {
+    border-left-color: var(--gold);
+    border-bottom: none;
+    background: rgba(212, 175, 55, 0.08);
+  }
+
+  #ikga-hbg {
+    display: flex;
+  }
+
+  body {
+    padding-top: 56px !important;
+  }
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   GLOBAL UTILITIES & TYPOGRAPHY
+   ========================================================================== */
+.font-cinzel { font-family: var(--font-cinzel); }
+.font-garamond { font-family: var(--font-garamond); }
+.color-gold { color: var(--gold); }
+.color-gold-light { color: var(--gold-light); }
+.color-jade { color: var(--jade-light); }
+.color-carmine { color: var(--carmine-light); }
+
+.hero-divider, .divider {
+  width: 240px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+
+.electric-bar, .martial-bar {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), var(--jade-accent), var(--gold), transparent);
+  margin: 0 auto 2rem;
+  width: 80%;
+  max-width: 900px;
+}
+
+.section-heading {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.2rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.section-sub {
+  font-family: var(--font-garamond);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* Sección Quiénes Somos / Identidad Nacional */
+#nosotros {
+  background: var(--bg-canvas);
+}
+
+#nosotros p {
+  color: #141715 !important;
+}
+
+#nosotros p strong {
+  color: #000000 !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PAGE HEADERS (Historia, Integrantes, Dirección Internacional, Contacto)
+   ========================================================================== */
+.page-header {
+  background: var(--bg-alt);
+  padding: 5rem 1.5rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.page-header::before {
+  display: none;
+}
+
+.page-header .hdr-logo {
+  width: clamp(80px, 10vw, 105px);
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+  margin-bottom: 0;
+  position: relative;
+  z-index: 2;
+  display: inline-block !important;
+  transition: transform 0.3s ease;
+}
+
+.page-header .hdr-logo:hover {
+  transform: scale(1.05);
+}
+
+.page-header h1 {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-title);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  font-family: var(--font-garamond);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: var(--text-body);
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.page-header .subtitle {
+  font-family: var(--font-cinzel);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.page-header .intro {
+  font-family: var(--font-garamond);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--text-body);
+  max-width: 840px;
+  margin: 1.2rem auto 0;
+}
+
+/* ==========================================================================
+   HERO (HOME MÉXICO - ESTÉTICA CLARA WASHI & SUMI-E)
+   ========================================================================== */
+.hero {
+  min-height: calc(100vh - 58px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg-canvas);
+  padding: 5rem 1.5rem 4rem;
+  overflow: hidden;
+  text-align: center;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hero::before {
+  display: none;
+}
+
+.hero-logo {
+  width: clamp(140px, 18vw, 210px);
+  max-height: 220px;
+  object-fit: contain;
+  height: auto;
+  filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.08));
+  margin-bottom: 0;
+  transition: transform 0.4s ease;
+}
+
+.hero-logo:hover {
+  transform: scale(1.05);
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--jade-soft);
+  border: 1px solid rgba(20, 66, 52, 0.25);
+  border-radius: 20px;
+  padding: 0.4rem 1.1rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--jade-primary);
+  font-weight: 700;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jade-primary);
+}
+
+.hero-brand-sup {
+  font-family: var(--font-cinzel);
+  font-size: clamp(0.72rem, 1.3vw, 1.05rem);
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.hero-brand-main {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  letter-spacing: 0.22em;
+  color: var(--text-title);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0.2rem 0;
+  line-height: 1.2;
+}
+
+.hero-brand-sub {
+  font-family: var(--font-cinzel);
+  font-size: clamp(0.7rem, 1.1vw, 0.92rem);
+  letter-spacing: 0.4em;
+  color: var(--jade-primary);
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+.hero-sub {
+  font-family: var(--font-garamond);
+  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+  font-style: italic;
+  color: var(--text-body);
+  text-align: center;
+  max-width: 680px;
+  line-height: 1.85;
+  margin: 1.2rem auto 0;
+}
+
+/* Cinta de Métricas Institucionales Zen */
+.hero-metrics-zen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding: 1.2rem 2rem;
+  margin: 2.5rem auto 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  max-width: 900px;
+  width: 100%;
+}
+
+.metric-zen-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-cinzel);
+}
+
+.metric-zen-number {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.metric-zen-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.metric-zen-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-hairline);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .metric-zen-divider {
+    display: block;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-ikga-zen {
+  background: var(--bg-card);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-ikga-zen:hover {
+  background: var(--gold);
+  color: #ffffff;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(154, 120, 56, 0.2);
+}
+
+.link-ikga-zen {
+  color: var(--text-title);
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+}
+
+.link-ikga-zen:hover {
+  color: var(--gold);
+  transform: translateX(4px);
+}
+  padding: 0.75rem 1rem;
+}
+
+.link-ikga-zen:hover {
+  color: var(--gold-light);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   LINAJE DE MAESTROS — Galería de Honor Simétrica (Modo Claro Washi)
+   ========================================================================== */
+.gallery-honor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-honor-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.gallery-honor-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.honor-card-photo {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+  background: #ebe7de;
+}
+
+.honor-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: grayscale(40%) contrast(1.05);
+  transition: filter 0.45s ease, transform 0.5s ease;
+}
+
+.gallery-honor-card:hover .honor-card-photo img {
+  filter: grayscale(0%) contrast(1.05);
+  transform: scale(1.04);
+}
+
+.honor-card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.honor-card-badge {
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--jade-primary);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.honor-card-name {
+  font-family: var(--font-cinzel);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-title);
+  line-height: 1.35;
+  margin-bottom: 0.25rem;
+}
+
+.honor-card-period {
+  font-family: var(--font-garamond);
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.honor-card-desc {
+  font-family: var(--font-garamond);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.honor-card-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--gold);
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.honor-card-btn:hover {
+  color: var(--text-title);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   TRES PILARES ZEN — Columnas Editoriales
+   ========================================================================== */
+.pillar-zen-col {
+  border-top: 2px solid var(--gold);
+  padding-top: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-zen-kanji {
+  font-family: var(--font-cinzel), serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+  opacity: 0.35;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.15em;
+}
+
+.pillar-zen-title {
+  font-family: var(--font-cinzel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-title);
+  margin-bottom: 0.75rem;
+}
+
+.pillar-zen-body {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   SEDE HOMBU MUNDIAL — Sello Monolítico (Modo Claro)
+   ========================================================================== */
+.hombu-seal-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.hombu-seal-icon {
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+
+.hombu-seal-title {
+  font-family: var(--font-cinzel);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.hombu-seal-dojo {
+  font-family: var(--font-garamond);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-title);
+  margin-bottom: 0.3rem;
+}
+
+.hombu-seal-city {
+  font-family: var(--font-cinzel);
+  font-size: 0.82rem;
+  letter-spacing: 0.25em;
+  color: var(--jade-primary);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hombu-seal-meta {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hombu-seal-meta {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  color: rgba(247, 245, 238, 0.75);
+  line-height: 1.7;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-ikga-gold {
+  background: linear-gradient(135deg, #d4af37, #b8972e);
+  color: #080d0b;
+  font-family: var(--font-cinzel);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.8rem;
+  border-radius: 4px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-ikga-gold:hover {
+  background: linear-gradient(135deg, #f3cf65, #d4af37);
+  color: #050807;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+.btn-ikga-outline {
+  background: transparent;
+  color: var(--off-white);
+  font-family: var(--font-cinzel);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--gold-dim);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-ikga-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   MASTERS COLLAGE
+   ========================================================================== */
+.masters-section {
+  background: var(--obsidian-card);
+  padding: 6rem 1.5rem 5rem;
+  position: relative;
+  border-top: 1px solid rgba(25, 91, 69, 0.3);
+  border-bottom: 1px solid rgba(25, 91, 69, 0.3);
+}
+
+.masters-section::before {
+  content: 'OKINAWA · JAPÓN · MÉXICO · INTERNACIONAL';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--obsidian-dark);
+  padding: 0.4rem 2.2rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+.collage {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 340px 340px;
+  gap: 4px;
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), 0 0 100px rgba(212, 175, 55, 0.15);
+  position: relative;
+  background: #000;
+}
+
+.collage-cell {
+  position: relative;
+  overflow: hidden;
+  background: #090e0c;
+}
+
+.collage-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: sepia(0.18) contrast(1.05) brightness(0.92);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.collage-cell:hover img {
+  transform: scale(1.04);
+  filter: sepia(0) contrast(1.1) brightness(1);
+}
+
+.collage-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(5, 8, 7, 0.95) 0%, rgba(5, 8, 7, 0.45) 65%, transparent 100%);
+  padding: 2.2rem 1.2rem 0.9rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  z-index: 3;
+}
+
+.collage-caption strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+  color: #ffffff;
+}
+
+.collage-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  background: rgba(7, 12, 10, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  padding: 0.65rem;
+  pointer-events: none;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+}
+
+.collage-badge img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+}
+
+@media (max-width: 767.98px) {
+  .collage {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 280px);
+  }
+  .collage-badge {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ABOUT SECTION
+   ========================================================================== */
+.about-strip {
+  background: var(--obsidian-bg);
+  padding: 5.5rem 1.5rem;
+}
+
+.about-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-inner p {
+  font-family: var(--font-garamond);
+  font-size: 1.22rem;
+  line-height: 1.9;
+  color: rgba(247, 245, 238, 0.88);
+  margin-bottom: 1.5rem;
+}
+
+.about-inner p strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   CARDS GRID (HOME / CONTACT / DOJOS)
+   ========================================================================== */
+.info-section {
+  background: var(--obsidian-card);
+  padding: 5.5rem 1.5rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.cards-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.6rem;
+}
+
+.card-ikga {
+  background: rgba(14, 22, 19, 0.75);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.card-ikga:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.18);
+}
+
+.card-ikga .card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.card-ikga .card-title {
+  font-family: var(--font-cinzel);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.card-ikga .card-body-text {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(247, 245, 238, 0.82);
+}
+
+.card-ikga .card-body-text a {
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.card-ikga .card-body-text a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   HISTORIA STYLES
+   ========================================================================== */
+.toc-block {
+  max-width: 860px;
+  margin: 0 auto 3rem;
+  background: var(--obsidian-card);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 1.8rem 2rem;
+}
+
+.toc-title {
+  font-family: var(--font-cinzel);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem 1.5rem;
+}
+
+.toc-item a {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(247, 245, 238, 0.78);
+  text-decoration: none;
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.toc-item a:hover {
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.08);
+  padding-left: 0.8rem;
+}
+
+.content-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.chapter-marker {
+  text-align: center;
+  margin: 3.5rem 0 2rem;
+  position: relative;
+}
+
+.chapter-marker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold-dim);
+  z-index: 1;
+}
+
+.chapter-marker span {
+  position: relative;
+  z-index: 2;
+  background: var(--obsidian-bg);
+  padding: 0.4rem 1.8rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.chapter {
+  background: var(--obsidian-card);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.chapter-label {
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+
+.chapter p {
+  font-family: var(--font-garamond);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: rgba(247, 245, 238, 0.88);
+  margin-bottom: 1.25rem;
+}
+
+.chapter p strong {
+  color: var(--gold-light);
+}
+
+@media (max-width: 767.98px) {
+  .chapter {
+    padding: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   FOOTER (Modo Claro Washi)
+   ========================================================================== */
+footer.ikga-footer {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-hairline);
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+  position: relative;
+  color: var(--text-body);
+}
+
+.footer-logo {
+  width: 76px;
+  max-height: 76px;
+  object-fit: contain;
+  height: auto;
+  margin: 0;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.08));
+  transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+  transform: scale(1.06);
+}
+
+.footer-logo:hover {
+  transform: scale(1.05);
+}
+
+.footer-name {
+  font-family: var(--font-cinzel);
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  color: var(--text-title);
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.footer-subname {
+  font-family: var(--font-cinzel);
+  font-size: 0.64rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-copy {
+  font-family: var(--font-garamond);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.footer-nav-links a {
+  color: var(--text-body) !important;
+  transition: color 0.2s ease;
+}
+
+.footer-nav-links a:hover {
+  color: var(--gold) !important;
+}
+
+/* ==========================================================================
+   MODERN UI COMPONENTS & MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Smart Navbar Container */
+.ikga-navbar-smart {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ikga-navbar-smart.navbar-scrolled {
+  min-height: 50px !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-crest {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.ikga-brand:hover .brand-crest {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+}
+
+.nav-cta-link {
+  border: 1px solid var(--gold-dim) !important;
+  border-radius: 20px !important;
+  padding: 0.4rem 1.1rem !important;
+  background: rgba(212, 175, 55, 0.05);
+  transition: all 0.3s ease !important;
+}
+
+.nav-cta-link:hover {
+  background: var(--gold) !important;
+  color: #050807 !important;
+  border-color: var(--gold) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+
+/* Mobile Hamburger Button */
+.ikga-hbg-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.25s ease;
+}
+
+.ikga-hbg-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.hbg-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-title);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+/* Mobile Offcanvas Drawer */
+.ikga-mobile-drawer {
+  background: #ffffff !important;
+  border-left: 1px solid var(--border-hairline) !important;
+  color: var(--text-body);
+  max-width: 320px !important;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  color: var(--text-body);
+  text-decoration: none;
+  font-family: var(--font-cinzel);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  border-left: 3px solid transparent;
+}
+
+.mobile-nav-item i {
+  font-size: 1.15rem;
+}
+
+.mobile-nav-item:hover, .mobile-nav-item.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-left-color: var(--gold);
+  padding-left: 1.25rem;
+}
+
+/* Modern Hero Enhancements */
+.hero-crest-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+}
+
+.crest-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(25, 91, 69, 0.15) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(14, 22, 19, 0.8);
+  border: 1px solid var(--gold-dim);
+  border-radius: 30px;
+  padding: 0.35rem 1.2rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 8px #2ecc71;
+  animation: pulseGreen 2s infinite;
+}
+
+@keyframes pulseGreen {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 204, 113, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+/* KPIs Grid */
+.hero-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1.2rem;
+  max-width: 750px;
+}
+
+.kpi-card {
+  background: rgba(14, 22, 19, 0.65);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.1rem 0.8rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+.kpi-number {
+  font-family: var(--font-cinzel);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.kpi-label {
+  font-family: var(--font-garamond);
+  font-size: 0.92rem;
+  color: rgba(247, 245, 238, 0.75);
+  display: block;
+}
+
+/* Section Tag Pill */
+.section-tag-pill {
+  display: inline-block;
+  font-family: var(--font-cinzel);
+  font-size: 0.64rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--gold-dim);
+  border-radius: 20px;
+  padding: 0.3rem 1.1rem;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BENTO GRID: LINAJE DE MAESTROS
+   ========================================================================== */
+.bento-masters-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.8rem;
+}
+
+.bento-card {
+  background: linear-gradient(145deg, rgba(14, 22, 19, 0.85), rgba(7, 12, 10, 0.95));
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.bento-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+.bento-photo-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  min-height: 240px;
+}
+
+.bento-photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: sepia(0.15) contrast(1.05) brightness(0.92);
+}
+
+.bento-card:hover .bento-photo-wrapper img {
+  transform: scale(1.06);
+  filter: sepia(0) contrast(1.08) brightness(1);
+}
+
+.bento-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 70%, rgba(14, 22, 19, 0.95) 100%);
+  pointer-events: none;
+}
+
+.bento-card-content {
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bento-badge {
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  padding: 0.2rem 0.6rem;
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.badge-saiko {
+  color: #ffda79 !important;
+  border-color: rgba(255, 218, 121, 0.5) !important;
+  background: rgba(255, 218, 121, 0.15) !important;
+}
+
+.bento-name {
+  font-family: var(--font-cinzel);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.bento-period {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  margin-bottom: 0.75rem;
+}
+
+.bento-desc {
+  font-family: var(--font-garamond);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(247, 245, 238, 0.82);
+  margin-bottom: 1.2rem;
+  flex-grow: 1;
+}
+
+.btn-bento-action {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-light);
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: all 0.25s ease;
+  align-self: flex-start;
+}
+
+.btn-bento-action:hover {
+  background: var(--gold);
+  color: #050807;
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+@media (max-width: 899.98px) {
+  .bento-masters-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-card {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bento-card {
+    grid-template-columns: 1fr;
+  }
+  .bento-photo-wrapper {
+    height: 220px;
+    min-height: 220px;
+  }
+  .bento-photo-overlay {
+    background: linear-gradient(to top, rgba(14, 22, 19, 0.95) 0%, transparent 100%);
+  }
+}
+
+/* Pillar Cards */
+.pillar-card {
+  background: rgba(14, 22, 19, 0.75);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 2.2rem 1.6rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.pillar-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.pillar-icon {
+  font-size: 2.5rem;
+  color: var(--gold-light);
+  margin-bottom: 1.2rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.pillar-card:hover .pillar-icon {
+  transform: scale(1.12);
+}
+
+.pillar-title {
+  font-family: var(--font-cinzel);
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  margin-bottom: 0.9rem;
+}
+
+.pillar-body {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(247, 245, 238, 0.82);
+}
+
+/* ==========================================================================
+   IKGA MODALS (Modo Claro)
+   ========================================================================== */
+.ikga-modal .modal-content {
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+  color: var(--text-body);
+}
+
+.ikga-modal .modal-header {
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 1.5rem 2rem;
+}
+
+.ikga-modal .modal-body {
+  padding: 2rem;
+  color: var(--text-body);
+}
+
+.modal-tag {
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--jade-primary);
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+}
+
+.quote-box {
+  background: var(--gold-soft);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.4rem;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-title);
+  border-radius: 0 4px 4px 0;
+}
+
+/* ==========================================================================
+   FLOATING ACTIONS BAR
+   ========================================================================== */
+.ikga-floating-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-floating-action {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-scroll-top {
+  background: #ffffff;
+  color: var(--gold);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+
+.btn-scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.btn-scroll-top:hover {
+  background: var(--gold);
+  color: #ffffff;
+  border-color: var(--gold);
+  transform: scale(1.08) translateY(-2px);
+}
+
+/* ==========================================================================
+   DIRECTORIO DE INTEGRANTES — Estilos Claros Washi & Gi
+   ========================================================================== */
+.directory-controls {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02);
+}
+
+.search-input-wrap {
+  position: relative;
+}
+
+.search-input-wrap i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.member-search-input {
+  width: 100%;
+  background: #fcfbfa;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 0.65rem 1.25rem 0.65rem 2.8rem;
+  color: var(--text-title);
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+
+.member-search-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: #ffffff;
+  color: var(--text-title);
+  box-shadow: 0 0 10px rgba(154, 120, 56, 0.15);
+}
+
+.filter-pills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-pill-btn {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-body);
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.filter-pill-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.filter-pill-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.filter-counter-badge {
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  background: rgba(154, 120, 56, 0.15);
+  color: var(--gold);
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+}
+
+/* Tarjetas de Integrantes */
+.member-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.member-card-modern:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.member-card-modern.featured-director {
+  border-color: var(--gold);
+  background: var(--bg-card);
+}
+
+.member-photo-frame {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+  background: #ebe7de;
+}
+
+.member-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(40%) contrast(1.05);
+  transition: filter 0.45s ease, transform 0.5s ease;
+}
+
+.member-card-modern:hover .member-photo-frame img {
+  filter: grayscale(0%) contrast(1.05);
+  transform: scale(1.04);
+}
+
+.member-placeholder-frame {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--gold);
+  gap: 0.5rem;
+}
+
+.member-placeholder-icon {
+  font-size: 3rem;
+  opacity: 0.4;
+}
+
+.member-placeholder-text {
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.member-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.member-dan-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-cinzel);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(154, 120, 56, 0.3);
+  padding: 0.2rem 0.65rem;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.member-role-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--jade-primary);
+  background: var(--jade-soft);
+  border: 1px solid rgba(20, 66, 52, 0.3);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.member-name {
+  font-family: var(--font-cinzel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.member-meta-dojo {
+  font-family: var(--font-garamond);
+  font-size: 0.98rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  line-height: 1.45;
+}
+
+.member-bio-text {
+  font-family: var(--font-garamond);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Clubes Kyu Grid */
+.kyu-club-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.kyu-club-card:hover {
+  border-color: var(--gold);
+}
+
+.kyu-club-title {
+  font-family: var(--font-cinzel);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-title);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kyu-badge-pill {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--text-body);
+  min-width: 200px;
+}
+
+/* ==========================================================================
+   LÍNEA DE TIEMPO INTERACTIVA (HISTORIA) — Estilos Claros Washi
+   ========================================================================== */
+.timeline-hero-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.2rem;
+  margin-bottom: 3rem;
+  position: sticky;
+  top: 70px;
+  z-index: 1020;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.timeline-nav-pills {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.timeline-nav-pills::-webkit-scrollbar {
+  height: 3px;
+}
+
+.timeline-nav-pills::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+.timeline-era-btn {
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-body);
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.timeline-era-btn:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.timeline-era-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Contenedor Vertical de la Línea de Tiempo */
+.timeline-track {
+  position: relative;
+  padding: 2rem 0 3rem;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28px;
+  width: 1px;
+  background: var(--border-hairline);
+}
+
+@media (min-width: 992px) {
+  .timeline-track::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Era Header Marker */
+.era-milestone-marker {
+  position: relative;
+  text-align: center;
+  margin: 4.5rem 0 2.5rem;
+  z-index: 5;
+}
+
+.era-milestone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  padding: 0.65rem 1.6rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.88rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--gold);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/* Timeline Item Block */
+.timeline-event-block {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.timeline-event-node {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--gold);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.55rem;
+}
+
+@media (min-width: 992px) {
+  .timeline-event-node {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-event-card {
+  margin-left: 60px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.8rem 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.timeline-event-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.timeline-event-date {
+  display: inline-block;
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(154, 120, 56, 0.3);
+  padding: 0.2rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-event-title {
+  font-family: var(--font-cinzel);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-bottom: 0.85rem;
+  line-height: 1.35;
+}
+
+.timeline-event-body {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+.timeline-event-body strong {
+  color: var(--gold);
+}
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+/* Contenedor Vertical de la Línea de Tiempo */
+.timeline-track {
+  position: relative;
+  padding: 2rem 0 3rem;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28px;
+  width: 1px;
+  background: rgba(212, 175, 55, 0.35);
+}
+
+@media (min-width: 992px) {
+  .timeline-track::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Era Header Marker */
+.era-milestone-marker {
+  position: relative;
+  text-align: center;
+  margin: 4.5rem 0 2.5rem;
+  z-index: 5;
+}
+
+.era-milestone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #080c0a;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  padding: 0.65rem 1.6rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.88rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+/* Timeline Item Block */
+.timeline-event-block {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.timeline-event-node {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #070a09;
+  border: 2px solid var(--gold);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  font-size: 0.55rem;
+}
+
+@media (min-width: 992px) {
+  .timeline-event-node {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-event-card {
+  margin-left: 60px;
+  background: #0b0f0d;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 4px;
+  padding: 1.8rem 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.timeline-event-card:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 992px) {
+  .timeline-event-block.left .timeline-event-card {
+    margin-left: 0;
+    margin-right: calc(50% + 35px);
+  }
+  .timeline-event-block.right .timeline-event-card {
+    margin-left: calc(50% + 35px);
+    margin-right: 0;
+  }
+}
+
+.timeline-event-date {
+  display: inline-block;
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.2rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-event-title {
+  font-family: var(--font-cinzel);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+  line-height: 1.35;
+}
+
+.timeline-event-body {
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(247, 245, 238, 0.88);
+}
+
+.timeline-event-body strong {
+  color: var(--gold-light);
+}
+
+/* Spotlight Master Card */
+.master-spotlight-card {
+  background: linear-gradient(135deg, rgba(14, 22, 19, 0.95), rgba(10, 36, 27, 0.9));
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.master-spotlight-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #195b45 0%, #050807 80%);
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+  font-size: 3rem;
+  overflow: hidden;
+}
+
+.master-spotlight-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.masters-table-modern {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.masters-table-modern th {
+  background: var(--bg-alt);
+  color: var(--gold);
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--border-hairline);
+  text-transform: uppercase;
+}
+
+.masters-table-modern td {
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-garamond);
+  font-size: 1.05rem;
+  color: var(--text-body);
+}
+
+.masters-table-modern tr:last-child td {
+  border-bottom: none;
+}
+
+.masters-table-modern tr:hover td {
+  background: var(--gold-soft);
+}
+
+/* ==========================================================================
+   DIRECCIÓN INTERNACIONAL — Estilos Claros Washi & Gi
+   ========================================================================== */
+.president-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 2.2rem;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.03);
+}
+
+.pres-photo-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  max-width: 280px;
+  margin: 0 auto;
+  background: #ebe7de;
+}
+
+.pres-photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(30%) contrast(1.05);
+  transition: filter 0.4s ease;
+}
+
+.president-card-modern:hover .pres-photo-frame img {
+  filter: grayscale(0%) contrast(1.05);
+}
+
+.pres-photo-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid var(--border-hairline);
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-align: center;
+  font-weight: 700;
+}
+
+.ikga-tabs {
+  gap: 0.5rem;
+}
+
+.ikga-tabs .nav-link {
+  color: var(--text-body);
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  padding: 0.5rem 1.2rem;
+  transition: all 0.25s ease;
+}
+
+.ikga-tabs .nav-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.ikga-tabs .nav-link.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Vicepresidentes Continentales */
+.vp-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.vp-card-modern:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.vp-region-badge {
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--jade-primary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.vp-avatar {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.85;
+}
+
+.vp-name {
+  font-family: var(--font-cinzel);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-bottom: 0.25rem;
+}
+
+.vp-grade {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.vp-desc {
+  font-family: var(--font-garamond);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  margin-bottom: 0;
+}
+
+/* Fundadores Inmortales */
+.founder-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.founder-photo-box {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+  background: #ebe7de;
+}
+
+.founder-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: grayscale(40%) contrast(1.05);
+  transition: filter 0.4s ease;
+}
+
+.founder-card-modern:hover .founder-photo-box img {
+  filter: grayscale(0%) contrast(1.05);
+}
+
+.founder-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid var(--border-hairline);
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-align: center;
+  font-weight: 700;
+}
+
+.founder-content {
+  padding: 1.8rem;
+}
+
+.founder-title {
+  font-family: var(--font-cinzel);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-bottom: 0.25rem;
+}
+
+.founder-dates {
+  font-family: var(--font-garamond);
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+/* 6 Características del Goju-Kai */
+.char-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.8rem;
+  height: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.char-card-modern:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.char-icon-circle {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.85;
+}
+
+.char-heading {
+  font-family: var(--font-cinzel);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-bottom: 0.5rem;
+}
+
+.char-text {
+  font-family: var(--font-garamond);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  margin-bottom: 0;
+}

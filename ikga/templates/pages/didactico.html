@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Didáctico — I.K.G.A. México{% endblock title %}
+
+{% block content %}
+<!-- HEADER CINEMATOGRÁFICO -->
+<div class="page-header">
+  <div class="hero-crest-wrapper mb-3">
+    <img class="hdr-logo" src="{% static 'images/logo_gojukai_gto.png' %}" alt="Goju Kai GTO México" width="92" height="92">
+  </div>
+  <span class="section-tag-pill mb-2">MATERIAL TÉCNICO &amp; PEDAGÓGICO</span>
+  <h1 class="mt-2">Didáctico</h1>
+  <p class="subtitle">International Karate-Do Gojukai Association &middot; Sede México &middot; Yamaguchi Ha</p>
+  <div class="divider"></div>
+</div>
+
+<!-- ==========================================================================
+     MATERIAL DIDÁCTICO Y VIDEOTECA (EN CONSTRUCCIÓN)
+     ========================================================================== -->
+<section class="section-block py-5" style="background: var(--bg-canvas);">
+  <div class="container" style="max-width: 960px;">
+
+    <!-- TARJETA PRINCIPAL: ESTADO EN CONSTRUCCIÓN -->
+    <div class="p-4 p-md-5 rounded-3 text-center my-4" style="background: var(--bg-card); border: 1px solid var(--border-hairline); box-shadow: 0 4px 24px rgba(0,0,0,0.03);">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 72px; height: 72px; background: var(--gold-soft); border: 1px solid var(--gold-dim);">
+        <i class="bi bi-play-circle color-gold fs-1"></i>
+      </div>
+      <div>
+        <span class="section-tag-pill mb-2">SECCIÓN EN CONSTRUCCIÓN</span>
+        <h2 class="font-cinzel mt-2 mb-3" style="color: var(--text-title); font-size: 1.6rem; letter-spacing: 0.12em;">
+          Material Didáctico y Videoteca en Proceso
+        </h2>
+        <div class="hero-divider mb-3"></div>
+        <p class="font-garamond lead mx-auto mb-4" style="max-width: 680px; color: var(--text-body); font-size: 1.15rem; line-height: 1.85;">
+          Estamos preparando el repositorio audiovisual y material pedagógico oficial con demostraciones técnicas de <strong>Kata, Bunkai, Kihon y respiración Ibuki</strong> para practicantes e instructores del linaje <strong>Goju-Ryu Yamaguchi Ha</strong>.
+        </p>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2" style="background: var(--bg-alt); border: 1px solid var(--border-hairline); font-size: 0.9rem; color: var(--text-muted);">
+          <i class="bi bi-camera-video color-gold"></i>
+          <span>Próximamente videos y recursos formativos oficiales &middot; I.K.G.A. México</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock content %}

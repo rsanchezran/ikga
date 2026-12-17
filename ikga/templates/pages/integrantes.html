@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Integrantes &amp; Danes — I.K.G.A. México{% endblock title %}
+
+{% block content %}
+<!-- HEADER CINEMATOGRÁFICO -->
+<div class="page-header">
+  <div class="hero-crest-wrapper mb-3">
+    <img class="hdr-logo" src="{% static 'images/logo_gojukai_gto.png' %}" alt="Goju Kai GTO México" width="92" height="92">
+  </div>
+  <span class="section-tag-pill mb-2">PADRÓN Y MEMBRESÍA OFICIAL</span>
+  <h1 class="mt-2">Integrantes &amp; Danes</h1>
+  <p class="subtitle">International Karate-Do Gojukai Association &middot; Sede México &middot; Yamaguchi Ha</p>
+  <div class="divider"></div>
+</div>
+
+<!-- ==========================================================================
+     ESTRUCTURA DEL DIRECTORIO (EN CONSTRUCCIÓN)
+     ========================================================================== -->
+<section class="section-block py-5" id="directorio" style="background: var(--bg-canvas);">
+  <div class="container" style="max-width: 960px;">
+
+    <!-- ESTRUCTURA DE CONTROLES Y FILTROS -->
+    <div class="directory-controls mb-4">
+      <div class="row g-3 align-items-center">
+        <!-- Barra de Búsqueda Estructural -->
+        <div class="col-lg-5">
+          <div class="search-input-wrap opacity-75">
+            <i class="bi bi-search"></i>
+            <input type="text" id="memberSearch" class="member-search-input" placeholder="Búsqueda por instructor, dojo o grado..." disabled>
+          </div>
+        </div>
+
+        <!-- Filtros por Categoría de Grado -->
+        <div class="col-lg-7">
+          <div class="filter-pills-container justify-content-lg-end">
+            <button type="button" class="filter-pill-btn active" style="pointer-events: none;">
+              <i class="bi bi-grid-fill"></i> Todos <span class="filter-counter-badge">Próx.</span>
+            </button>
+            <button type="button" class="filter-pill-btn opacity-50" style="pointer-events: none;">
+              <i class="bi bi-star-fill"></i> Grados Dan
+            </button>
+            <button type="button" class="filter-pill-btn opacity-50" style="pointer-events: none;">
+              <i class="bi bi-diagram-3"></i> Grados Kyu
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TARJETA PRINCIPAL: ESTADO EN CONSTRUCCIÓN -->
+    <div class="p-4 p-md-5 rounded-3 text-center my-4" style="background: var(--bg-card); border: 1px solid var(--border-hairline); box-shadow: 0 4px 24px rgba(0,0,0,0.03);">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 72px; height: 72px; background: var(--gold-soft); border: 1px solid var(--gold-dim);">
+        <i class="bi bi-cone-striped color-gold fs-1"></i>
+      </div>
+      <div>
+        <span class="section-tag-pill mb-2">SECCIÓN EN CONSTRUCCIÓN</span>
+        <h2 class="font-cinzel mt-2 mb-3" style="color: var(--text-title); font-size: 1.6rem; letter-spacing: 0.12em;">
+          Padrón Oficial en Proceso de Registro
+        </h2>
+        <div class="hero-divider mb-3"></div>
+        <p class="font-garamond lead mx-auto mb-4" style="max-width: 680px; color: var(--text-body); font-size: 1.15rem; line-height: 1.85;">
+          El registro nacional de cinturones negros, directores de dojo e instructores avalados para la sede México se encuentra actualmente en proceso de compilación, verificación técnica y homologación ante el <strong>Hombu Dojo Central de Tokio, Japón</strong>.
+        </p>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2" style="background: var(--bg-alt); border: 1px solid var(--border-hairline); font-size: 0.9rem; color: var(--text-muted);">
+          <i class="bi bi-hourglass-split color-gold"></i>
+          <span>Próxima publicación oficial &middot; I.K.G.A. México</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock content %}
