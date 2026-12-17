@@ -67,7 +67,9 @@ Nuevos para ikga:
 
 Rol separado del de sagitario: así este repo no puede desplegar sagitario y viceversa.
 
-Confianza (solo la rama `main` de este repo):
+Confianza (solo la rama `main` de este repo). El repo usa *subject inmutable* de OIDC (repos nuevos):
+el `sub` lleva los IDs numéricos de dueño y repo, no `repo:rsanchezran/ikga`. Se consulta con
+`gh api repos/rsanchezran/ikga/actions/oidc/customization/sub`.
 
 ```json
 {
@@ -80,7 +82,7 @@ Confianza (solo la rama `main` de este repo):
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:rsanchezran/ikga:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": "repo:rsanchezran@63682709/ikga@1501277662:ref:refs/heads/main"
         }
       }
     }
