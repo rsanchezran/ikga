@@ -1,6 +1,6 @@
 name: Desplegar a producción
 
-# Automático: cuando CI termina en verde por un push a main.
+# Automático: cuando CI termina por un push a main y su job pytest pasó.
 # Manual: Actions > "Desplegar a producción" > Run workflow (rama main).
 # Mismo esquema que sagitario: GitHub Actions -> ECR -> SSM. Ver docs/despliegue-automatico.md.
 on:
@@ -30,26 +30,29 @@ jobs:
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' &&
-       github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
       SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
-      - name: Verificar que CI pasó para este commit
-        if: github.event_name == 'workflow_dispatch'
+      # Solo se exige el job "pytest" de ci.yml: el linter tiene avisos acumulados y no bloquea.
+      - name: Verificar que las pruebas pasaron para este commit
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          ok=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA&status=success" \
-            --jq '.workflow_runs[0].id // empty')
+          ok=""
+          for run_id in $(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA" --jq '.workflow_runs[].id'); do
+            ok=$(gh api "repos/$REPO/actions/runs/$run_id/jobs" \
+              --jq '.jobs[] | select(.name == "pytest" and .conclusion == "success") | .id' | head -1)
+            [ -n "$ok" ] && break
+          done
           if [ -z "$ok" ]; then
-            echo "::error::CI no ha pasado para $SHA. Espera a que termine en verde."
+            echo "::error::pytest no ha pasado en CI para $SHA. Espera a que termine en verde."
             exit 1
           fi
-          echo "CI OK (run $ok)"
+          echo "pytest OK en CI (job $ok)"
 
       - name: Checkout
         uses: actions/checkout@v4

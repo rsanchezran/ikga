@@ -6,7 +6,7 @@ cuenta 377644133405). No usa SSH ni abre el puerto 22.
 ## Flujo
 
 1. Push a `main` → corre `ci.yml` (lint + tests).
-2. Si CI termina en verde, arranca solo `.github/workflows/deploy.yml`.
+2. Cuando CI termina y su job `pytest` pasó, arranca solo `.github/workflows/deploy.yml`.
    También se puede lanzar a mano: Actions → **Desplegar a producción** → Run workflow (rama `main`).
 3. El workflow:
    - entra a AWS con OIDC (sin llaves guardadas);
