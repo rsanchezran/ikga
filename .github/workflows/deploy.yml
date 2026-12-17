@@ -1,7 +1,8 @@
-name: Deploy
+name: Desplegar a producción
 
-# Deploys to the production server after CI passes on main.
-# Can also be triggered manually from the Actions tab.
+# Automático: cuando CI termina en verde por un push a main.
+# Manual: Actions > "Desplegar a producción" > Run workflow (rama main).
+# Mismo esquema que sagitario: GitHub Actions -> ECR -> SSM. Ver docs/despliegue-automatico.md.
 on:
   workflow_run:
     workflows: ['CI']
@@ -9,33 +10,93 @@ on:
     branches: ['main']
   workflow_dispatch:
 
+permissions:
+  id-token: write # OIDC hacia AWS, sin llaves guardadas en GitHub
+  contents: read
+  actions: read # para revisar que CI pasó en este commit
+
 concurrency:
-  group: deploy-production
+  group: desplegar-produccion-ikga
   cancel-in-progress: false
 
+env:
+  AWS_REGION: us-east-2
+  ECR_REPOSITORY: ikga-django
+  INSTANCE_ID: i-00a6f9aa7e7d112fc
+  SSM_DOCUMENT: ikga-desplegar
+
 jobs:
-  deploy:
+  desplegar:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    environment: production
+    timeout-minutes: 40
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1
+      - name: Verificar que CI pasó para este commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ok=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA&status=success" \
+            --jq '.workflow_runs[0].id // empty')
+          if [ -z "$ok" ]; then
+            echo "::error::CI no ha pasado para $SHA. Espera a que termine en verde."
+            exit 1
+          fi
+          echo "CI OK (run $ok)"
+
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: 22
-          command_timeout: 30m
-          script: |
-            set -e
-            cd ${{ vars.DEPLOY_PATH || '/home/ubuntu/ikga' }}
-            git fetch origin main
-            git reset --hard origin/main
-            docker compose -f docker-compose.production.yml build
-            docker compose -f docker-compose.production.yml up -d
-            docker compose -f docker-compose.production.yml run --rm django python manage.py migrate --noinput
-            docker image prune -f
+          ref: ${{ env.SHA }}
+
+      - name: Credenciales de AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login en ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Construir y subir imagen
+        id: imagen
+        env:
+          IMAGEN: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ env.SHA }}
+        # Los tags de ECR son inmutables: si un intento anterior ya subió este commit, se reutiliza.
+        run: |
+          if docker manifest inspect "$IMAGEN" >/dev/null 2>&1; then
+            echo "La imagen ya existe en ECR; se reutiliza."
+          else
+            docker build -f compose/production/django/Dockerfile -t "$IMAGEN" .
+            docker push "$IMAGEN"
+          fi
+          echo "imagen=$IMAGEN" >> "$GITHUB_OUTPUT"
+
+      - name: Desplegar en el servidor (SSM)
+        env:
+          IMAGEN: ${{ steps.imagen.outputs.imagen }}
+        run: |
+          id=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "$SSM_DOCUMENT" \
+            --parameters "imagen=$IMAGEN" \
+            --comment "deploy ikga ${SHA::12}" \
+            --query Command.CommandId --output text)
+          echo "Comando SSM: $id"
+          for _ in $(seq 1 120); do
+            estado=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || echo Pending)
+            case "$estado" in Pending|InProgress|Delayed) sleep 10 ;; *) break ;; esac
+          done
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent,StandardErrorContent]' --output text
+          echo "Estado: $estado"
+          [ "$estado" = "Success" ]
