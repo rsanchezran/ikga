@@ -319,16 +319,17 @@ body {
 }
 
 .page-header .hdr-logo {
-  width: clamp(80px, 10vw, 105px);
+  width: clamp(220px, 24vw, 310px);
+  max-width: 100%;
   height: auto;
-  max-height: 110px;
+  max-height: 240px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
-  margin-bottom: 0;
+  filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.08));
+  margin: 0 auto;
   position: relative;
   z-index: 2;
-  display: inline-block !important;
-  transition: transform 0.3s ease;
+  display: block !important;
+  transition: transform 0.4s ease;
 }
 
 .page-header .hdr-logo:hover {
