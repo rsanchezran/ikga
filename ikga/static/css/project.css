@@ -4,39 +4,39 @@
    ========================================================================== */
 
 :root {
-  /* Paleta Washi & Sumi-e (Japón Tradicional Claro: Gi Blanco y Tinta Sumi) */
-  --bg-canvas: #fbfaf7;
-  --bg-alt: #f4f2ea;
-  --bg-card: #ffffff;
-  --border-hairline: #e3ded2;
-  --border-hover: #9a7838;
+  /* Paleta Gris Pastel & Olivo Pastel (Identidad Global Unificada) */
+  --bg-canvas: #eef0ee;
+  --bg-alt: #e4e7e3;
+  --bg-card: #f8f9f7;
+  --border-hairline: #ccd1cb;
+  --border-hover: #6c7a52;
 
-  --text-title: #141715;
-  --text-body: #2c302d;
-  --text-muted: #666c68;
+  --text-title: #465234;
+  --text-body: #2f342d;
+  --text-muted: #5d645d;
 
-  --gold: #9a7838;
-  --gold-light: #b58f44;
-  --gold-sun: #c5a059;
-  --gold-dim: rgba(154, 120, 56, 0.35);
-  --gold-soft: #faf5eb;
-  --gold-subtle: rgba(154, 120, 56, 0.1);
+  --gold: #6c7a52;
+  --gold-light: #7f8f64;
+  --gold-sun: #98a87f;
+  --gold-dim: rgba(108, 122, 82, 0.38);
+  --gold-soft: #e8ecdf;
+  --gold-subtle: rgba(108, 122, 82, 0.12);
 
-  --jade-primary: #144234;
-  --jade-light: #1b5342;
-  --jade-accent: #1e5947;
-  --jade-soft: #eef5f1;
-  --jade-glow: rgba(20, 66, 52, 0.25);
+  --jade-primary: #4e5a39;
+  --jade-light: #6c7a52;
+  --jade-accent: #829268;
+  --jade-soft: #e8ecdf;
+  --jade-glow: rgba(108, 122, 82, 0.22);
 
-  --carmine: #962426;
-  --carmine-light: #b02a2d;
-  --carmine-soft: #fdf2f2;
-  --carmine-glow: rgba(150, 36, 38, 0.25);
+  --carmine: #6c7a52;
+  --carmine-light: #7f8f64;
+  --carmine-soft: #dde3d0;
+  --carmine-glow: rgba(108, 122, 82, 0.2);
 
-  --off-white: #141715;
-  --parchment: #2c302d;
-  --card-border: #e3ded2;
-  --card-border-hover: #9a7838;
+  --off-white: #2f342d;
+  --parchment: #4f574a;
+  --card-border: #ccd1cb;
+  --card-border-hover: #6c7a52;
 
   --font-cinzel: 'Cinzel', serif;
   --font-cinzel-dec: 'Cinzel Decorative', serif;
@@ -71,7 +71,7 @@ body {
   right: 0;
   z-index: 1050;
   min-height: 58px;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(238, 240, 238, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-hairline);
@@ -226,7 +226,7 @@ body {
   #ikga-topnav ul.ikga-menu-list a.active {
     border-left-color: var(--gold);
     border-bottom: none;
-    background: rgba(212, 175, 55, 0.08);
+    background: rgba(108, 122, 82, 0.08);
   }
 
   #ikga-hbg {
@@ -294,7 +294,7 @@ body {
 }
 
 #nosotros p {
-  color: #141715 !important;
+  color: #465234 !important;
 }
 
 #nosotros p strong {
@@ -415,7 +415,7 @@ body {
   align-items: center;
   gap: 0.6rem;
   background: var(--jade-soft);
-  border: 1px solid rgba(20, 66, 52, 0.25);
+  border: 1px solid rgba(78, 90, 57, 0.25);
   border-radius: 20px;
   padding: 0.4rem 1.1rem;
   font-family: var(--font-cinzel);
@@ -559,7 +559,7 @@ body {
   color: #ffffff;
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(154, 120, 56, 0.2);
+  box-shadow: 0 4px 15px rgba(108, 122, 82, 0.2);
 }
 
 .link-ikga-zen {
@@ -797,25 +797,10 @@ body {
   padding-top: 1rem;
   margin-top: 0.5rem;
 }
-  letter-spacing: 0.25em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-.hombu-seal-meta {
-  font-family: var(--font-garamond);
-  font-size: 1.05rem;
-  color: rgba(247, 245, 238, 0.75);
-  line-height: 1.7;
-  border-top: 1px solid rgba(212, 175, 55, 0.15);
-  padding-top: 1rem;
-  margin-top: 0.5rem;
-}
 
 .btn-ikga-gold {
-  background: linear-gradient(135deg, #d4af37, #b8972e);
-  color: #080d0b;
+  background: linear-gradient(135deg, #6c7a52, #5a6743);
+  color: #ffffff;
   font-family: var(--font-cinzel);
   font-size: 0.78rem;
   font-weight: 700;
@@ -824,16 +809,16 @@ body {
   padding: 0.75rem 1.8rem;
   border-radius: 4px;
   border: none;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 4px 15px rgba(108, 122, 82, 0.25);
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .btn-ikga-gold:hover {
-  background: linear-gradient(135deg, #f3cf65, #d4af37);
-  color: #050807;
+  background: linear-gradient(135deg, #5a6743, #465234);
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 6px 20px rgba(70, 82, 52, 0.3);
 }
 
 .btn-ikga-outline {
@@ -853,7 +838,7 @@ body {
 .btn-ikga-outline:hover {
   border-color: var(--gold);
   color: var(--gold-light);
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(108, 122, 82, 0.08);
   transform: translateY(-2px);
 }
 
@@ -864,8 +849,8 @@ body {
   background: var(--obsidian-card);
   padding: 6rem 1.5rem 5rem;
   position: relative;
-  border-top: 1px solid rgba(25, 91, 69, 0.3);
-  border-bottom: 1px solid rgba(25, 91, 69, 0.3);
+  border-top: 1px solid rgba(108, 122, 82, 0.3);
+  border-bottom: 1px solid rgba(108, 122, 82, 0.3);
 }
 
 .masters-section::before {
@@ -893,7 +878,7 @@ body {
   grid-template-rows: 340px 340px;
   gap: 4px;
   border: 1px solid var(--gold-dim);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), 0 0 100px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), 0 0 100px rgba(108, 122, 82, 0.15);
   position: relative;
   background: #000;
 }
@@ -901,7 +886,7 @@ body {
 .collage-cell {
   position: relative;
   overflow: hidden;
-  background: #090e0c;
+  background: #eef0ee;
 }
 
 .collage-cell img {
@@ -951,14 +936,14 @@ body {
   border-radius: 50%;
   padding: 0.65rem;
   pointer-events: none;
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 25px rgba(108, 122, 82, 0.45);
 }
 
 .collage-badge img {
   width: 72px;
   height: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+  filter: drop-shadow(0 0 12px rgba(108, 122, 82, 0.6));
 }
 
 @media (max-width: 767.98px) {
@@ -1028,7 +1013,7 @@ body {
 .card-ikga:hover {
   border-color: var(--gold);
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(108, 122, 82, 0.18);
 }
 
 .card-ikga .card-icon {
@@ -1105,7 +1090,7 @@ body {
 
 .toc-item a:hover {
   color: var(--gold-light);
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(108, 122, 82, 0.08);
   padding-left: 0.8rem;
 }
 
@@ -1286,23 +1271,23 @@ footer.ikga-footer {
 
 .ikga-brand:hover .brand-crest {
   transform: scale(1.06);
-  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+  filter: drop-shadow(0 0 12px rgba(108, 122, 82, 0.4));
 }
 
 .nav-cta-link {
   border: 1px solid var(--gold-dim) !important;
   border-radius: 20px !important;
   padding: 0.4rem 1.1rem !important;
-  background: rgba(212, 175, 55, 0.05);
+  background: var(--gold-soft);
   transition: all 0.3s ease !important;
 }
 
 .nav-cta-link:hover {
   background: var(--gold) !important;
-  color: #050807 !important;
+  color: #ffffff !important;
   border-color: var(--gold) !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 4px 14px rgba(108, 122, 82, 0.28);
 }
 
 /* Mobile Hamburger Button */
@@ -1389,7 +1374,7 @@ footer.ikga-footer {
   width: 140%;
   height: 140%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(25, 91, 69, 0.15) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(108, 122, 82, 0.14) 0%, rgba(184, 194, 163, 0.12) 50%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1398,30 +1383,31 @@ footer.ikga-footer {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(14, 22, 19, 0.8);
-  border: 1px solid var(--gold-dim);
+  background: var(--jade-soft);
+  border: 1px solid #b8c2a3;
   border-radius: 30px;
-  padding: 0.35rem 1.2rem;
+  padding: 0.4rem 1.2rem;
   font-family: var(--font-cinzel);
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  color: var(--gold-light);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--text-title);
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(70, 82, 52, 0.08);
 }
 
 .pulse-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2ecc71;
-  box-shadow: 0 0 8px #2ecc71;
-  animation: pulseGreen 2s infinite;
+  background: #6c7a52;
+  box-shadow: 0 0 6px rgba(108, 122, 82, 0.55);
+  animation: pulseOlive 2.2s infinite;
 }
 
-@keyframes pulseGreen {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 204, 113, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+@keyframes pulseOlive {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(108, 122, 82, 0.55); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(108, 122, 82, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(108, 122, 82, 0); }
 }
 
 /* KPIs Grid */
@@ -1445,7 +1431,7 @@ footer.ikga-footer {
 .kpi-card:hover {
   border-color: var(--gold);
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(108, 122, 82, 0.15);
 }
 
 .kpi-number {
@@ -1472,7 +1458,7 @@ footer.ikga-footer {
   font-size: 0.64rem;
   letter-spacing: 0.25em;
   color: var(--gold);
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(108, 122, 82, 0.08);
   border: 1px solid var(--gold-dim);
   border-radius: 20px;
   padding: 0.3rem 1.1rem;
@@ -1505,7 +1491,7 @@ footer.ikga-footer {
 .bento-card:hover {
   transform: translateY(-6px);
   border-color: var(--gold);
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(108, 122, 82, 0.2);
 }
 
 .bento-photo-wrapper {
@@ -1549,7 +1535,7 @@ footer.ikga-footer {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   color: var(--gold);
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(108, 122, 82, 0.1);
   border: 1px solid var(--gold-dim);
   border-radius: 3px;
   padding: 0.2rem 0.6rem;
@@ -1609,7 +1595,7 @@ footer.ikga-footer {
 
 .btn-bento-action:hover {
   background: var(--gold);
-  color: #050807;
+  color: #465234;
   border-color: var(--gold);
   transform: translateX(4px);
 }
@@ -1650,7 +1636,7 @@ footer.ikga-footer {
 .pillar-card:hover {
   border-color: var(--gold);
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(108, 122, 82, 0.15);
 }
 
 .pillar-icon {
@@ -1812,7 +1798,7 @@ footer.ikga-footer {
   border-color: var(--gold);
   background: #ffffff;
   color: var(--text-title);
-  box-shadow: 0 0 10px rgba(154, 120, 56, 0.15);
+  box-shadow: 0 0 10px rgba(108, 122, 82, 0.15);
 }
 
 .filter-pills-container {
@@ -1855,7 +1841,7 @@ footer.ikga-footer {
 .filter-counter-badge {
   font-family: var(--font-cinzel);
   font-size: 0.65rem;
-  background: rgba(154, 120, 56, 0.15);
+  background: rgba(108, 122, 82, 0.15);
   color: var(--gold);
   padding: 0.15rem 0.5rem;
   border-radius: 10px;
@@ -1950,7 +1936,7 @@ footer.ikga-footer {
   font-weight: 700;
   color: var(--gold);
   background: var(--gold-soft);
-  border: 1px solid rgba(154, 120, 56, 0.3);
+  border: 1px solid rgba(108, 122, 82, 0.3);
   padding: 0.2rem 0.65rem;
   border-radius: 2px;
   margin-bottom: 0.5rem;
@@ -1966,7 +1952,7 @@ footer.ikga-footer {
   font-weight: 700;
   color: var(--jade-primary);
   background: var(--jade-soft);
-  border: 1px solid rgba(20, 66, 52, 0.3);
+  border: 1px solid rgba(78, 90, 57, 0.3);
   padding: 0.2rem 0.6rem;
   border-radius: 2px;
   margin-bottom: 0.75rem;
@@ -2560,7 +2546,7 @@ footer.ikga-footer {
   border-radius: 14px;
   padding: 2rem;
   margin-bottom: 2.5rem;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(108, 122, 82, 0.15);
 }
 
 .master-spotlight-photo {
@@ -2571,9 +2557,9 @@ footer.ikga-footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, #195b45 0%, #050807 80%);
+  background: radial-gradient(circle, #6c7a52 0%, #465234 80%);
   margin: 0 auto 1.2rem;
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 20px rgba(108, 122, 82, 0.35);
   font-size: 3rem;
   overflow: hidden;
 }
