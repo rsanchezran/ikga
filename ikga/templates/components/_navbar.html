@@ -15,7 +15,10 @@
         <li><a href="{% url 'direccion_internacional' %}" id="nav-mgmt"><i class="bi bi-globe-americas me-1"></i>Dirección Internacional</a></li>
         <li><a href="{% url 'integrantes' %}" id="nav-int"><i class="bi bi-person-badge me-1"></i>Integrantes</a></li>
         <li><a href="{% url 'didactico' %}" id="nav-didactico"><i class="bi bi-play-circle me-1"></i>Didáctico</a></li>
+        {# Resultados Interamericano 2026 — Oculto temporalmente; para reactivar, quitar el comment y descomentar las rutas en config/urls.py #}
+        {% comment %}
         <li><a href="{% url 'resultados' %}" id="nav-resultados"><i class="bi bi-trophy me-1"></i>Resultados</a></li>
+        {% endcomment %}
         <li><a href="{% url 'contacto' %}" id="nav-contacto" class="nav-cta-link"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
 
         {# Django Auth Links — Ocultados temporalmente, listos para activarse más adelante #}
@@ -88,12 +91,15 @@
             <span>Didáctico &amp; Videos</span>
           </a>
         </li>
+        {# Resultados Interamericano 2026 — Oculto temporalmente #}
+        {% comment %}
         <li>
           <a href="{% url 'resultados' %}" class="mobile-nav-item">
             <i class="bi bi-trophy color-gold"></i>
             <span>Torneo Interamericano</span>
           </a>
         </li>
+        {% endcomment %}
         <li>
           <a href="{% url 'contacto' %}" class="mobile-nav-item">
             <i class="bi bi-geo-alt color-gold"></i>

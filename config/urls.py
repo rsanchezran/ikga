@@ -26,16 +26,19 @@ urlpatterns = [
         TemplateView.as_view(template_name="pages/integrantes.html"),
         name="integrantes",
     ),
-    path(
-        "resultados-interamericano-2026/",
-        TemplateView.as_view(template_name="pages/resultados.html"),
-        name="resultados",
-    ),
-    path(
-        "resultados/",
-        TemplateView.as_view(template_name="pages/resultados.html"),
-        name="resultados_alias",
-    ),
+    # Resultados Interamericano 2026 — Oculto temporalmente (responde 404).
+    # La plantilla pages/resultados.html se conserva. Para reactivar, descomentar
+    # estas rutas y los enlaces en components/_navbar.html.
+    # path(
+    #     "resultados-interamericano-2026/",
+    #     TemplateView.as_view(template_name="pages/resultados.html"),
+    #     name="resultados",
+    # ),
+    # path(
+    #     "resultados/",
+    #     TemplateView.as_view(template_name="pages/resultados.html"),
+    #     name="resultados_alias",
+    # ),
     path(
         "didactico/",
         TemplateView.as_view(template_name="pages/didactico.html"),
