@@ -261,59 +261,104 @@ function initMemberDirectory() {
 }
 
 /* ==========================================================================
-   LÍNEA DE TIEMPO INTERACTIVA (HISTORIA DEL KARATE-DO)
+   LÍNEA DE TIEMPO INTERACTIVA EN UN SOLO RECUADRO (HISTORIA DEL KARATE-DO)
    ========================================================================== */
 function initInteractiveTimeline() {
-  const eraBtns = document.querySelectorAll('.timeline-era-btn[data-era]');
-  const eraBlocks = document.querySelectorAll('.era-timeline-section');
-  const allEvents = document.querySelectorAll('.timeline-event-block');
+  const box = document.getElementById('historiaUnifiedBox');
+  const eraBtns = Array.from(document.querySelectorAll('.timeline-era-btn[data-era]'));
+  const eraBlocks = Array.from(document.querySelectorAll('.era-timeline-section'));
+  const prevBtn = document.getElementById('historiaPrevBtn');
+  const nextBtn = document.getElementById('historiaNextBtn');
+  const counterEl = document.getElementById('historiaStepCounter');
+  const progressEl = document.getElementById('historiaProgressFill');
+  const modeToggleBtn = document.getElementById('historiaToggleAllBtn');
 
   if (!eraBtns.length || !eraBlocks.length) return;
 
-  eraBtns.forEach(btn => {
+  const total = eraBlocks.length;
+  let currentIndex = 0;
+  let showAll = false;
+
+  function renderState(shouldScroll) {
+    if (box) {
+      box.classList.toggle('show-all', showAll);
+    }
+
+    if (modeToggleBtn) {
+      modeToggleBtn.classList.toggle('active', showAll);
+      modeToggleBtn.innerHTML = showAll
+        ? '<i class="bi bi-layout-text-window"></i> Vista por etapa'
+        : '<i class="bi bi-list-ul"></i> Ver todas';
+      modeToggleBtn.setAttribute('aria-pressed', String(showAll));
+    }
+
+    eraBtns.forEach((btn, idx) => {
+      const isActive = showAll || idx === currentIndex;
+      btn.classList.toggle('active', showAll ? false : idx === currentIndex);
+      btn.setAttribute('aria-selected', String(!showAll && idx === currentIndex));
+    });
+
+    eraBlocks.forEach((block, idx) => {
+      const visible = showAll || idx === currentIndex;
+      block.classList.toggle('is-hidden', !visible);
+      block.hidden = !visible;
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `Etapa ${currentIndex + 1} de ${total}`;
+    }
+
+    if (progressEl) {
+      const pct = showAll ? 100 : ((currentIndex + 1) / total) * 100;
+      progressEl.style.width = `${pct}%`;
+    }
+
+    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentIndex === total - 1;
+
+    if (shouldScroll && box) {
+      const top = box.getBoundingClientRect().top + window.scrollY - 76;
+      if (window.scrollY > top) {
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  }
+
+  eraBtns.forEach((btn, idx) => {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
-      eraBtns.forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-
-      const selectedEra = this.getAttribute('data-era');
-
-      if (selectedEra === 'all') {
-        eraBlocks.forEach(block => {
-          block.style.display = '';
-          block.classList.add('fade-in-block');
-        });
-      } else {
-        eraBlocks.forEach(block => {
-          if (block.id === selectedEra) {
-            block.style.display = '';
-            block.classList.add('fade-in-block');
-            // Smooth scroll al bloque seleccionado
-            block.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            block.style.display = 'none';
-          }
-        });
-      }
+      showAll = false;
+      currentIndex = idx;
+      renderState(false);
     });
   });
 
-  // Highlight era button on scroll using IntersectionObserver
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          const activeBtn = document.querySelector(`.timeline-era-btn[data-era="${id}"]`);
-          if (activeBtn && document.querySelector('.timeline-era-btn[data-era="all"].active')) {
-            // Solo resaltar si estamos en modo 'todas'
-            eraBtns.forEach(b => b.classList.remove('active'));
-            activeBtn.classList.add('active');
-          }
-        }
-      });
-    }, { rootMargin: '-100px 0px -60% 0px', threshold: 0.1 });
-
-    eraBlocks.forEach(block => observer.observe(block));
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        showAll = false;
+        currentIndex -= 1;
+        renderState(true);
+      }
+    });
   }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < total - 1) {
+        showAll = false;
+        currentIndex += 1;
+        renderState(true);
+      }
+    });
+  }
+
+  if (modeToggleBtn) {
+    modeToggleBtn.addEventListener('click', () => {
+      showAll = !showAll;
+      renderState(false);
+    });
+  }
+
+  renderState(false);
 }

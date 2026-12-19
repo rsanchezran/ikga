@@ -4,440 +4,478 @@
 {% block title %}Historia del Karate-Do — I.K.G.A. México | Linaje Milenario y Tradición{% endblock title %}
 
 {% block content %}
-<!-- HEADER CINEMATOGRÁFICO -->
-<div class="page-header">
-  <div class="hero-crest-wrapper mb-4">
-    <img class="hdr-logo" src="{% static 'images/logo_gojukai_guanajuato_mx.png' %}" alt="Goju Kai Guanajuato MX" width="300" height="228">
+<div class="historia-page">
+  <!-- HEADER INSTITUCIONAL (GRIS PASTEL & OLIVO PASTEL) -->
+  <div class="page-header">
+    <div class="hero-crest-wrapper mb-4">
+      <img class="hdr-logo" src="{% static 'images/logo_gojukai_guanajuato_mx.png' %}" alt="Goju Kai Guanajuato MX" width="300" height="228">
+    </div>
+    <span class="section-tag-pill mb-2">LINAJE MILENARIO &middot; TRADICIÓN VIVA</span>
+    <h1 class="mt-2">Historia del Karate-Do</h1>
+    <p class="subtitle">Instructivo de Doctrina y Linaje Marcial &middot; International Karate-Do Gojukai Association</p>
+    <div class="divider"></div>
   </div>
-  <span class="section-tag-pill mb-2">LINAJE MILENARIO &middot; TRADICIÓN VIVA</span>
-  <h1 class="mt-2">Historia del Karate-Do</h1>
-  <p class="subtitle">Instructivo de Doctrina y Linaje Marcial &middot; International Karate-Do Gojukai Association</p>
-  <div class="divider"></div>
-  <p class="font-garamond mb-0 fst-italic" style="color: var(--gold-light); font-size:1.05rem;">
-    Compilado por: Sensei Nicolás Cervantes y Selene León Fonseca
-  </p>
-</div>
 
-<!-- ==========================================================================
-     BARRA INTERACTIVA DE NAVEGACIÓN POR ERAS (STICKY)
-     ========================================================================== -->
-<div class="container my-4">
-  <div class="timeline-hero-bar">
-    <div class="d-flex align-items-center justify-content-between mb-2">
-      <div class="d-flex align-items-center gap-2">
-        <i class="bi bi-clock-history color-gold fs-5"></i>
-        <span class="font-cinzel text-uppercase" style="font-size:0.8rem; letter-spacing:0.15em; color:var(--gold-light);">
-          Línea de Tiempo Interactiva
-        </span>
+  <!-- ==========================================================================
+       LÍNEA DE TIEMPO INTERACTIVA EN UN SOLO RECUADRO
+       ========================================================================== -->
+  <section class="historia-stage-section" id="timelineTrackSection">
+    <div class="container">
+      <div class="historia-unified-box" id="historiaUnifiedBox">
+
+        <!-- CABECERA Y SELECTOR DE LAS 6 ETAPAS -->
+        <div class="historia-box-header">
+          <div class="historia-header-top">
+            <div class="historia-box-title">
+              <i class="bi bi-clock-history"></i>
+              <div>
+                <h2>Línea de Tiempo Interactiva</h2>
+                <p class="historia-box-subtitle">Recorre cada etapa de nuestro linaje en un solo recuadro</p>
+              </div>
+            </div>
+            <button type="button" class="historia-mode-btn" id="historiaToggleAllBtn" aria-pressed="false">
+              <i class="bi bi-list-ul"></i> Ver todas
+            </button>
+          </div>
+
+          <div class="historia-era-tabs" id="timelineEraNav" role="tablist" aria-label="Etapas históricas del Karate-Do">
+            <button type="button" class="timeline-era-btn active" role="tab" aria-selected="true" aria-controls="era-origenes" data-era="era-origenes">
+              <span class="era-tab-num">Era I</span>
+              <span class="era-tab-name">🏮 Orígenes</span>
+              <span class="era-tab-dates">220 A.C. &ndash; 1370</span>
+            </button>
+            <button type="button" class="timeline-era-btn" role="tab" aria-selected="false" aria-controls="era-okinawa" data-era="era-okinawa">
+              <span class="era-tab-num">Era II</span>
+              <span class="era-tab-name">🌊 Okinawa</span>
+              <span class="era-tab-dates">1370 &ndash; 1880</span>
+            </button>
+            <button type="button" class="timeline-era-btn" role="tab" aria-selected="false" aria-controls="era-clasicos" data-era="era-clasicos">
+              <span class="era-tab-num">Era III</span>
+              <span class="era-tab-name">🦅 Maestros Clásicos</span>
+              <span class="era-tab-dates">1852 &ndash; 1916</span>
+            </button>
+            <button type="button" class="timeline-era-btn" role="tab" aria-selected="false" aria-controls="era-miyagi" data-era="era-miyagi">
+              <span class="era-tab-num">Era IV</span>
+              <span class="era-tab-name">☯️ Goju-Ryu</span>
+              <span class="era-tab-dates">1888 &ndash; 1953</span>
+            </button>
+            <button type="button" class="timeline-era-btn" role="tab" aria-selected="false" aria-controls="era-yamaguchi" data-era="era-yamaguchi">
+              <span class="era-tab-num">Era V</span>
+              <span class="era-tab-name">🐯 Yamaguchi Kaiso</span>
+              <span class="era-tab-dates">1909 &ndash; 1989</span>
+            </button>
+            <button type="button" class="timeline-era-btn" role="tab" aria-selected="false" aria-controls="era-ikga" data-era="era-ikga">
+              <span class="era-tab-num">Era VI</span>
+              <span class="era-tab-name">🌍 Expansión IKGA</span>
+              <span class="era-tab-dates">1989 &ndash; Presente</span>
+            </button>
+          </div>
+
+          <div class="historia-progress-track" aria-hidden="true">
+            <div class="historia-progress-fill" id="historiaProgressFill"></div>
+          </div>
+        </div>
+
+        <!-- PANEL ÚNICO DE CONTENIDO -->
+        <div class="historia-box-body">
+
+          <!-- ═══════════════════════════════════════════════════════════════════
+               ERA I: ORÍGENES MILENARIOS — CHINA E INDIA (220 A.C. – 1370)
+               ═══════════════════════════════════════════════════════════════════ -->
+          <div class="era-timeline-section" id="era-origenes" role="tabpanel">
+            <div class="era-milestone-marker">
+              <div class="era-milestone-badge">
+                <span>🏮 ERA I &middot; CHINA E INDIA (220 A.C. &ndash; 1370 D.C.)</span>
+              </div>
+            </div>
+
+            <div class="historia-events-stack">
+              <!-- Evento 1: Hua Tuo y Wu-jin-xi -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-star-fill"></i></span>
+                  <span class="timeline-event-date">220 &ndash; 150 A.C. &middot; CHINA ANTIGUA</span>
+                </div>
+                <h3 class="timeline-event-title">Hua Tuo y los 5 Animales (Wu-jin-xi)</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Alrededor de <strong>2 200 años atrás</strong>, en China (220–150 A.C.), vivió el insigne médico <strong>Hua Tuo (Wua-Tuo)</strong>, quien confeccionó movimientos bio-energéticos inspirados en las antiguas prácticas chamánicas Taoístas, basados en cinco animales fundamentales: <strong>Ciervo, Grulla, Mono, Tigre y Oso</strong>.
+                  </p>
+                  <p>
+                    Estos animales representan cada uno de los 5 elementos primordiales del Taoísmo: Madera, Fuego, Tierra, Metal y Agua. Tales ejercicios fueron denominados <em>Wu-jin-xi</em>; su propósito consistía en preservar la longevidad y la salud orgánica, constituyendo la raíz milenaria del actual <strong>Chi Kung o Qi Gong</strong>. Se postula que el ejercicio respiratorio supremo conocido como <strong>«Kata Sanchin»</strong> desciende de esta fuente primigenia.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Evento 2: Bodhidharma en el Templo Shaolin -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-gem"></i></span>
+                  <span class="timeline-event-date">506 &ndash; 556 D.C. &middot; DINASTÍA LIANG</span>
+                </div>
+                <h3 class="timeline-event-title">Bodhidharma (Daruma Taishi) y Shaolin</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Setecientos años más tarde, procedente de la India, arriba a China el legendario monje <strong>Bodhidharma</strong> (conocido como <em>Daruma Taishi</em> en japonés y <em>Ta Mo</em> en chino), vigésimo octavo descendiente directo de Sakyamuni-Buda. Tras años de peregrinaje se asentó en el célebre <strong>Monasterio Shaolin</strong> (Shorin-ji).
+                  </p>
+                  <p>
+                    Hijo de Sughanda, monarca del sur de la India, perteneció a la casta guerrera <em>«kshatriya»</em>, practicantes de los sistemas marciales <em>«Vajramushti»</em> o <em>«Kilaparit»</em>. A él se le considera el gran precursor del <strong>Wu-Shu</strong> (popularmente conocido como Kung-Fu) y del Tai Chi Chuan.
+                  </p>
+                  <p>
+                    Bodhidharma estableció un método formativo basado en la observación de los animales, enriquecido con la ciencia médica de Hua Tuo. Este compendio fue conocido históricamente como <strong>«Las dieciocho manos del monje»</strong>.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Evento 3: Los 160 Movimientos Shaolin -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                  <span class="timeline-event-date">1260 &ndash; 1370 D.C. &middot; MONASTERIO SHAOLIN</span>
+                </div>
+                <h3 class="timeline-event-title">Evolución de los 5 Estilos Clásicos Shaolin</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Entre los años 1260 y 1370 surgen en China tres monjes Shaolin de trascendental relevancia: <strong>Chueh Yuan</strong>, <strong>Li Ch' Eng</strong> y <strong>Pai Yu Feng</strong>. A partir de las 18 técnicas originales de Bodhidharma, sistematizaron <strong>160 movimientos marciales</strong> agrupados en cinco estilos canónicos:
+                  </p>
+                  <div class="row g-2 text-center my-3">
+                    <div class="col-6 col-sm"><span class="historia-style-badge">🐉 Dragón</span></div>
+                    <div class="col-6 col-sm"><span class="historia-style-badge">🐯 Tigre</span></div>
+                    <div class="col-6 col-sm"><span class="historia-style-badge">🐆 Leopardo</span></div>
+                    <div class="col-6 col-sm"><span class="historia-style-badge">🕊️ Grulla</span></div>
+                    <div class="col-12 col-sm"><span class="historia-style-badge">🐍 Serpiente</span></div>
+                  </div>
+                  <p>
+                    Esta codificación fijó los cimientos técnicos y filosóficos del combate en el legendario Templo Shaolin, que siglos más tarde influiría de manera directa en Okinawa.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div><!-- /#era-origenes -->
+
+          <!-- ═══════════════════════════════════════════════════════════════════
+               ERA II: OKINAWA Y EL REINO DE RYUKYU (1370 – 1880)
+               ═══════════════════════════════════════════════════════════════════ -->
+          <div class="era-timeline-section is-hidden" id="era-okinawa" role="tabpanel" hidden>
+            <div class="era-milestone-marker">
+              <div class="era-milestone-badge">
+                <span>🌊 ERA II &middot; OKINAWA Y EL NACIMIENTO DEL «TE» (1370 &ndash; 1880)</span>
+              </div>
+            </div>
+
+            <div class="historia-events-stack">
+              <!-- Evento 4: Primeras Expediciones y las 36 Familias -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-compass"></i></span>
+                  <span class="timeline-event-date">580 &ndash; 1393 D.C. &middot; REINO DE RYUKYU</span>
+                </div>
+                <h3 class="timeline-event-title">Las «36 Familias» y el Nacimiento del Tode</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Entre los años 580 y 618 d.C., mientras florecían en China el Wu-Shu y el Tai-Chi, llegó a Okinawa la primera expedición imperial en el año 607. Siglos después, hacia 1100 d.C., los samurais derrotados del Clan Minamoto se radicaron en Okinawa aportando sus destrezas ecuestres y de combate.
+                  </p>
+                  <p>
+                    En <strong>1370</strong>, el Reino de Ryukyu abrió sus puertos de par en par a la influencia cultural del continente. Al arte marcial nativo comenzó a llamársele <em>«Tode»</em> (mano china). En <strong>1393</strong> arribaron a Kumemura (cerca de Naha) las célebres <strong>«36 Familias» de colonos chinos</strong>, trayendo consigo maestros en Wu-Shu, medicina herbolaria y caligrafía.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Evento 5: Prohibición de Armas y Práctica Secreta -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-shield-slash-fill"></i></span>
+                  <span class="timeline-event-date">1600 &ndash; 1879 &middot; DOMINACIÓN SAMURAI</span>
+                </div>
+                <h3 class="timeline-event-title">Prohibición de Armas y el Secreto del «TE»</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    A comienzos de 1600, el clan japonés Satsuma invadió el archipiélago de Ryukyu, prolongando su mandato feudal casi 300 años (hasta 1879). Ante la rigurosa interdicción del porte de armas, los nativos okinawenses fusionaron el Tode milenario con las tácticas de acondicionamiento corporal extremo, forjando el <strong>«TE» (la mano vacía)</strong> en la clandestinidad de la noche.
+                  </p>
+                  <p>
+                    El arte cristalizó en tres centros neurálgicos con perfiles diferenciados:
+                  </p>
+                  <ul class="mb-0">
+                    <li><strong>Shuri-Te:</strong> Caracterizado por desplazamientos ágiles y líneas rectas (origen del Shorin-Ryu y Shotokan).</li>
+                    <li><strong>Naha-Te:</strong> Fuertemente influenciado por el templo Shaolin del sur y el boxeo de la Grulla Blanca; posturas bajas, respiración diafragmática y contracción muscular (origen directo del <strong>Goju-Ryu</strong>).</li>
+                    <li><strong>Tomari-Te:</strong> Estilo intermedio con versatilidad defensiva.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Evento 6: Galería de Maestros Históricos de Okinawa -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-people-fill"></i></span>
+                  <span class="timeline-event-date">SIGLOS XVII &ndash; XX &middot; GENEALOGÍA</span>
+                </div>
+                <h3 class="timeline-event-title">Los Grandes Patriarcas de Okinawa</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    La evolución del Karate moderno descansa sobre una cadena ininterrumpida de pioneros. El maestro <strong>Chatan Yara</strong> instruyó a <strong>Sakugawa Satunuke</strong> («Tode Sakugawa»), a quien se debe la conceptualización del <em>Dojo</em> («lugar donde se busca la vía») y el primer <em>Dojo-Kun</em> ético. Su discípulo <strong>Matsumura Sokon</strong> formó a <strong>Itosu Anko</strong> y a <strong>Kanryo Higaonna</strong>.
+                  </p>
+
+                  <div class="table-responsive my-3">
+                    <table class="masters-table-modern">
+                      <thead>
+                        <tr><th>Maestro Histórico</th><th>Cronología</th><th>Línea / Dojo</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><strong>Chatan Yara</strong></td><td>1668 &ndash; 1746</td><td>Precursor del Te Tradicional</td></tr>
+                        <tr><td><strong>Tode Sakugawa</strong></td><td>1733 &ndash; 1815</td><td>Sistematizador del Tode y Dojo-Kun</td></tr>
+                        <tr><td><strong>Soken "Bushi" Matsumura</strong></td><td>1796 &ndash; 1893</td><td>Guardia real de Ryukyu</td></tr>
+                        <tr><td><strong>Asatume "Ankoh" Itosu</strong></td><td>1830 &ndash; 1915</td><td>Introdujo el karate en escuelas públicas</td></tr>
+                        <tr><td><strong>Kanryo Higaonna</strong></td><td>1853 &ndash; 1917</td><td>Patriarca del <strong>Naha-Te</strong></td></tr>
+                        <tr><td><strong>Gichin Funakoshi</strong></td><td>1868 &ndash; 1957</td><td>Fundador de la línea Shotokan</td></tr>
+                        <tr><td><strong>Chojun Miyagi</strong></td><td>1888 &ndash; 1953</td><td>Fundador inmortal del <strong>Goju-Ryu</strong></td></tr>
+                        <tr><td><strong>Kenwa Mabuni</strong></td><td>1889 &ndash; 1952</td><td>Fundador del Shito-Ryu</td></tr>
+                        <tr><td><strong>Gogen Yamaguchi</strong></td><td>1909 &ndash; 1989</td><td>Kaiso de la <strong>I.K.G.A. Goju-Kai</strong></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div><!-- /#era-okinawa -->
+
+          <!-- ═══════════════════════════════════════════════════════════════════
+               ERA III: LOS MAESTROS CLÁSICOS (1852 – 1916)
+               ═══════════════════════════════════════════════════════════════════ -->
+          <div class="era-timeline-section is-hidden" id="era-clasicos" role="tabpanel" hidden>
+            <div class="era-milestone-marker">
+              <div class="era-milestone-badge">
+                <span>🦅 ERA III &middot; LINAJE DIRECTO: RYU RYU KO Y HIGAONNA SENSEI (1852 &ndash; 1916)</span>
+              </div>
+            </div>
+
+            <div class="historia-events-stack">
+              <!-- Ryuru Ko (Ryu Ryu Ko) -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-feather"></i></span>
+                  <span class="timeline-event-date">1852 &ndash; 1930 &middot; FUZHOU, CHINA</span>
+                </div>
+                <h3 class="timeline-event-title">Maestro Ryuru Ko (Ryu Ryu Ko)</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Reconocido como el fundador del estilo de <strong>«La Grulla Blanca que grita»</strong> (<em>Ming He Quan</em>). Estudió en el Templo Shaolin del Sur de China, en la montaña Julianshan, cerca de Fuzhou, bajo la instrucción del maestro Pan Yu Ba.
+                  </p>
+                  <p>
+                    En su afamada escuela se transmitían cinco formas magistrales (<em>Quen</em>): <strong>Happoren o Paipuren</strong> (raíz del Sanchin), <strong>Nepai</strong> (Nipaipo), <strong>Doonquan</strong> (Chukyo o Jusanporen), <strong>Roujin</strong> (Jusen) y <strong>Qijing</strong> (Shichikei). Su alumno foráneo más aventajado fue el joven okinawense Kanryo Higaonna.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Kanryo Higaonna Sensei -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-shield-fill-check"></i></span>
+                  <span class="timeline-event-date">1853 &ndash; 1916 &middot; NAHA, OKINAWA</span>
+                </div>
+                <h3 class="timeline-event-title">Kanryo Higaonna Sensei &middot; El Naha-Te Supremo</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Nació el 10 de marzo de 1853 en Naha. En noviembre de 1874, a los 22 años de edad, zarpó hacia Fuzhou (China), donde consagró <strong>quince años ininterrumpidos</strong> de riguroso entrenamiento bajo la mirada implacable del maestro Ryuru Ko.
+                  </p>
+                  <p>
+                    A su regreso a Okinawa, estructuró y purificó el <strong>NAHA-TE</strong>. Su prestigio fue tal que el rey de Ryukyu lo designó Profesor de Artes Marciales de la Familia Real. En 1905 comenzó la docencia oficial en el Instituto Público de Naha. Falleció en octubre de 1916, nombrando como su principal heredero técnico al joven <strong>Chojun Miyagi</strong>.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div><!-- /#era-clasicos -->
+
+          <!-- ═══════════════════════════════════════════════════════════════════
+               ERA IV: FUNDACIÓN DEL GOJU-RYU (1888 – 1953)
+               ═══════════════════════════════════════════════════════════════════ -->
+          <div class="era-timeline-section is-hidden" id="era-miyagi" role="tabpanel" hidden>
+            <div class="era-milestone-marker">
+              <div class="era-milestone-badge">
+                <span>☯️ ERA IV &middot; CHOJUN MIYAGI Y LA FUNDACIÓN DEL GOJU-RYU (1888 &ndash; 1953)</span>
+              </div>
+            </div>
+
+            <div class="historia-events-stack">
+              <!-- Chojun Miyagi Sensei -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-yin-yang"></i></span>
+                  <span class="timeline-event-date">1888 &ndash; 1953 &middot; OKINAWA Y TOKIO</span>
+                </div>
+                <h3 class="timeline-event-title">Chojun Miyagi Sensei &middot; Creador del Goju-Ryu</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Nació el 25 de abril de 1888 en Naha. A los 14 años ingresó al Dojo de Sensei Higaonna, entrenando a su lado durante 15 años de férrea entrega. En 1926 organizó en Okinawa el histórico <em>«Club de Investigación sobre el Karate»</em>, aglutinando a figuras como Hanashiro Chomo, Motobu Choki y Mabuni Kenwa.
+                  </p>
+                  <p>
+                    Inspirado en el tercer precepto del tratado militar chino <strong>Bubishi</strong> (<em>«Ho Go Ju Don To»</em>: El modo de respirar y de moverse es a la vez duro y suave), bautizó en <strong>1933</strong> su sistema con el nombre de <strong>GOJU-RYU</strong>, siendo el primer estilo registrado oficialmente ante el prestigioso Dai Nippon Butokukai de Kioto.
+                  </p>
+                  <p>
+                    Miyagi creó los katas complementarios <em>Geki Sai Dai Ichi, Geki Sai Dai Ni</em> y perfeccionó la joya respiratoria <strong>Tensho</strong> («manos rotatorias suaves»). Al fallecer en 1953, dejó a <strong>Gogen Yamaguchi</strong> como máxima autoridad de la escuela en el Japón continental.
+                  </p>
+
+                  <div class="quote-box mt-3">
+                    «Las raíces del Goju-Ryu se hundían en la región Sureste de China, donde sus pobladores navegaban de pie en pequeños botes; para equilibrarse adoptaban posturas estables con las puntas encontradas &mdash; y de allí derivan nuestras posiciones esenciales como Sanchin Dachi.»
+                    <div class="small font-cinzel text-end mt-1" style="color: var(--hist-gray-muted);">&mdash; Chojun Miyagi Sensei</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div><!-- /#era-miyagi -->
+
+          <!-- ═══════════════════════════════════════════════════════════════════
+               ERA V: ERA MODERNA YAMAGUCHI KAISO (1909 – 1989)
+               ═══════════════════════════════════════════════════════════════════ -->
+          <div class="era-timeline-section is-hidden" id="era-yamaguchi" role="tabpanel" hidden>
+            <div class="era-milestone-marker">
+              <div class="era-milestone-badge">
+                <span>🐯 ERA V &middot; GOGEN YAMAGUCHI KAISO «EL GATO» (1909 &ndash; 1989)</span>
+              </div>
+            </div>
+
+            <div class="historia-events-stack">
+              <!-- Gogen Yamaguchi -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-fire"></i></span>
+                  <span class="timeline-event-date">1909 &ndash; 1989 &middot; KAGOSHIMA Y ASUKUSA, TOKIO</span>
+                </div>
+                <h3 class="timeline-event-title">Gogen «El Gato» Yamaguchi Hanshi</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Descendiente de samurais, nació el 20 de enero de 1909 en Kagoshima. Mientras estudiaba Derecho en la Universidad de Ritsumeikan en Kioto, fundó el primer club universitario de Karate. En 1929 invitó formalmente a Chojun Miyagi al Japón metropolitano, quien lo invistió como líder del Goju-Ryu para Japón.
+                  </p>
+                  <p>
+                    Yamaguchi dotó al Goju-Ryu de tres pilares distintivos: <strong>el Shinto</strong> (respeto a la naturaleza y purificación interior), <strong>el Yoga</strong> (respiración profunda y concentración mental) y <strong>el Karate-Do</strong> (disciplina marcial inquebrantable).
+                  </p>
+                  <p>
+                    Inventó el <strong>Jiyu Kumite</strong> (combate libre con protecciones reglamentarias) y sistematizó las variantes respiratorias <em>In-Ibuki</em> (respiración interna suave) y <em>Yo-Ibuki</em> (respiración sonora diafragmática). Su apodo <strong>«El Gato»</strong> nació por su predilección por la postura <em>Neko Ashi Dachi</em> y sus desplazamientos inaudibles.
+                  </p>
+                </div>
+              </article>
+
+              <!-- La Leyenda de Manchuria -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-shield-shaded"></i></span>
+                  <span class="timeline-event-date">1939 &ndash; 1945 &middot; MANCHURIA</span>
+                </div>
+                <h3 class="timeline-event-title">Misión en Manchuria y Temple de Acero</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    En 1939, comisionado en Manchuria por el gobierno japonés, cayó en cautiverio político. En la soledad de su celda mantuvo su práctica cotidiana de kata y meditación, siendo respetado por sus captores como «el maestro místico».
+                  </p>
+                  <div class="quote-box my-3">
+                    «En Karate nada es imposible. Cuando sus guardianes intentaron quebrar su espíritu liberando a un tigre hambriento en su recinto, Yamaguchi emitió un potente grito kiai, esquivó la embestida, asestó un golpe fulminante a la zona nasal del animal y neutralizó al felino protegiendo su vida.»
+                    <div class="small font-cinzel text-end mt-1" style="color: var(--hist-gray-muted);">&mdash; Crónica testimonial de Manchuria</div>
+                  </div>
+                  <p>
+                    Al concluir el conflicto, retornó a Tokio, fundó la <strong>All Japan Karate-do Goju-kai (1950)</strong> y en <strong>1965 fundó la International Karate-do Gojukai Association (I.K.G.A.)</strong>. Falleció el 20 de mayo de 1989 a los 80 años.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div><!-- /#era-yamaguchi -->
+
+          <!-- ═══════════════════════════════════════════════════════════════════
+               ERA VI: EXPANSIÓN MUNDIAL Y PRESIDENCIA ACTUAL (1989 – PRESENTE)
+               ═══════════════════════════════════════════════════════════════════ -->
+          <div class="era-timeline-section is-hidden" id="era-ikga" role="tabpanel" hidden>
+            <div class="era-milestone-marker">
+              <div class="era-milestone-badge">
+                <span>🌍 ERA VI &middot; SAIKO SHIHAN GOSHI YAMAGUCHI Y LA I.K.G.A. GLOBAL</span>
+              </div>
+            </div>
+
+            <div class="historia-events-stack">
+              <!-- Saiko Shihan Goshi Yamaguchi -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-globe2"></i></span>
+                  <span class="timeline-event-date">1942 &ndash; PRESENTE &middot; TOKIO, JAPÓN</span>
+                </div>
+                <h3 class="timeline-event-title">Goshi Yamaguchi Saiko Shihan</h3>
+                <div class="timeline-event-body">
+                  <p>
+                    Tercer hijo del Kaiso Gogen Yamaguchi, nacido el 28 de septiembre de 1942 en Shinkyo, Manchuria. Inició a los 8 años en el legendario Senzoku Dojo de Asakusa. Obtuvo el 1er Dan en 1957 y se consagró de por vida a la expansión de la I.K.G.A.
+                  </p>
+                  <p>
+                    Graduado en Cinematografía por la prestigiosa Universidad de Nihon (1969), ha llevado seminarios magistrales a <strong>más de 40 países</strong>. En 1990 asumió como <strong>Presidente y Saiko Shihan</strong> de la All Japan Karate-do Goju-kai y de la International Karate-do Gojukai Association a nivel planetario.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Cronología de Hitos Mundiales IKGA -->
+              <article class="timeline-event-card">
+                <div class="timeline-event-header">
+                  <span class="timeline-event-icon"><i class="bi bi-trophy-fill"></i></span>
+                  <span class="timeline-event-date">1909 &ndash; PRESENTE &middot; HITOS INSTITUCIONALES</span>
+                </div>
+                <h3 class="timeline-event-title">Cronología de Campeonatos Mundiales I.K.G.A.</h3>
+                <div class="timeline-event-body">
+                  <div class="table-responsive">
+                    <table class="masters-table-modern">
+                      <thead>
+                        <tr><th style="width:140px;">Año / Fecha</th><th>Hito Institucional Internacional</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><strong>1909 &middot; Ene 21</strong></td><td>Nace en Kagoshima el Kaiso Gogen Yamaguchi.</td></tr>
+                        <tr><td><strong>1929</strong></td><td>Yamaguchi ingresa a Ritsumeikan y formaliza la filial universitaria de Karate.</td></tr>
+                        <tr><td><strong>1942 &middot; Sep 28</strong></td><td>Nace el Saiko Shihan Goshi Yamaguchi en Shinkyo, Manchuria.</td></tr>
+                        <tr><td><strong>1950</strong></td><td>Se crea formalmente la <strong>All Japan Karate-do Goju-kai</strong> (Asakusa Senzoku Dojo).</td></tr>
+                        <tr><td><strong>1965</strong></td><td>Nace la <strong>International Karate-do Gojukai Association (I.K.G.A.)</strong>.</td></tr>
+                        <tr><td><strong>1973</strong></td><td>Inauguración solemne del <em>Suginami Goju-kan Hombu Dojo</em> en Tokio.</td></tr>
+                        <tr><td><strong>1989 &middot; May 20</strong></td><td>Trascendencia del Kaiso Gogen Yamaguchi a los 80 años de edad.</td></tr>
+                        <tr><td><strong>1990</strong></td><td>Goshi Yamaguchi asume la presidencia mundial &middot; <strong>I Torneo Mundial IKGA en Chiba Port Arena, Japón</strong>.</td></tr>
+                        <tr><td><strong>1995 &middot; Nov</strong></td><td>I Torneo Karate-Do Goju-kai Asian Pacific &mdash; Kuala Lumpur, Malasia.</td></tr>
+                        <tr><td><strong>1997 &middot; Nov</strong></td><td><strong>II Torneo Mundial IKGA</strong> &mdash; São Paulo, Brasil.</td></tr>
+                        <tr><td><strong>2001 &middot; Nov</strong></td><td><strong>III Torneo Mundial IKGA</strong> &mdash; Perth, Australia.</td></tr>
+                        <tr><td><strong>2005 &middot; Nov</strong></td><td><strong>IV Torneo Mundial IKGA</strong> &mdash; Rotterdam, Países Bajos.</td></tr>
+                        <tr><td><strong>2009 &middot; Sep-Oct</strong></td><td>Centenario de Gogen Yamaguchi (Tokio) y <strong>V Torneo Mundial IKGA en Cape Town, Sudáfrica</strong>.</td></tr>
+                        <tr><td><strong>2011 &middot; Dic</strong></td><td><strong>VI Torneo Mundial IKGA</strong> &mdash; Mumbai, India.</td></tr>
+                        <tr><td><strong>2015 &middot; Sep</strong></td><td><strong>Gasshuku Sudamericano &middot; 40 Años de la IKGA en Cali, Colombia</strong>.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div><!-- /#era-ikga -->
+
+        </div><!-- /.historia-box-body -->
+
+        <!-- NAVEGACIÓN INFERIOR DENTRO DEL MISMO RECUADRO -->
+        <div class="historia-box-footer">
+          <button type="button" class="historia-step-btn" id="historiaPrevBtn" disabled>
+            <i class="bi bi-arrow-left"></i> Etapa anterior
+          </button>
+          <span class="historia-step-counter" id="historiaStepCounter">Etapa 1 de 6</span>
+          <button type="button" class="historia-step-btn" id="historiaNextBtn">
+            Siguiente etapa <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+
+      </div><!-- /.historia-unified-box -->
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION INSTITUCIONAL -->
+  <section class="historia-cta-section py-5 text-center">
+    <div class="container" style="max-width: 800px;">
+      <span class="section-tag-pill mb-2">HERENCIA Y DISCIPLINA</span>
+      <h2 class="section-heading mt-2">¿Deseas profundizar en la tradición Goju-Ryu?</h2>
+      <p class="font-garamond lead mb-4" style="color: var(--hist-text); font-size: 1.15rem;">
+        Conoce la estructura de dojos oficiales, directores de grado y requisitos de afiliación ante la International Karate-Do Gojukai Association México.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'contacto' %}" class="btn-historia-primary">
+          <i class="bi bi-geo-alt-fill"></i> Sedes &amp; Contacto
+        </a>
+        <a href="{% url 'direccion_internacional' %}" class="btn-historia-secondary">
+          <i class="bi bi-compass"></i> Dirección Internacional
+        </a>
       </div>
-      <span class="small font-garamond text-secondary d-none d-md-inline">Selecciona una era o navega cronológicamente</span>
     </div>
-
-    <div class="timeline-nav-pills" id="timelineEraNav">
-      <button type="button" class="timeline-era-btn active" data-era="all">
-        <i class="bi bi-infinity"></i> Toda la Cronología
-      </button>
-      <button type="button" class="timeline-era-btn" data-era="era-origenes">
-        🏮 Era I: Orígenes (220 A.C. &ndash; 1370)
-      </button>
-      <button type="button" class="timeline-era-btn" data-era="era-okinawa">
-        🌊 Era II: Okinawa (1370 &ndash; 1880)
-      </button>
-      <button type="button" class="timeline-era-btn" data-era="era-clasicos">
-        🦅 Era III: Maestros Clásicos (1852 &ndash; 1916)
-      </button>
-      <button type="button" class="timeline-era-btn" data-era="era-miyagi">
-        ☯️ Era IV: Fundación Goju-Ryu (1888 &ndash; 1953)
-      </button>
-      <button type="button" class="timeline-era-btn" data-era="era-yamaguchi">
-        🐯 Era V: Yamaguchi Kaiso (1909 &ndash; 1989)
-      </button>
-      <button type="button" class="timeline-era-btn" data-era="era-ikga">
-        🌍 Era VI: Expansión IKGA (1989 &ndash; Presente)
-      </button>
-    </div>
-  </div>
+  </section>
 </div>
-
-<!-- ==========================================================================
-     TRACK PRINCIPAL DE LA LÍNEA DE TIEMPO INTERACTIVA
-     ========================================================================== -->
-<section class="section-block dark py-3" id="timelineTrackSection">
-  <div class="container">
-    <div class="timeline-track">
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           ERA I: ORÍGENES MILENARIOS — CHINA E INDIA (220 A.C. – 1370)
-           ═══════════════════════════════════════════════════════════════════ -->
-      <div class="era-timeline-section" id="era-origenes">
-        <div class="era-milestone-marker">
-          <div class="era-milestone-badge">
-            <span>🏮 ERA I &middot; CHINA E INDIA (220 A.C. &ndash; 1370 D.C.)</span>
-          </div>
-        </div>
-
-        <!-- Evento 1: Hua Tuo y Wu-jin-xi -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-star-fill"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">220 &ndash; 150 A.C. &middot; CHINA ANTIGUA</span>
-            <h3 class="timeline-event-title">Hua Tuo y los 5 Animales (Wu-jin-xi)</h3>
-            <div class="timeline-event-body">
-              <p>
-                Alrededor de <strong>2 200 años atrás</strong>, en China (220–150 A.C.), vivió el insigne médico <strong>Hua Tuo (Wua-Tuo)</strong>, quien confeccionó movimientos bio-energéticos inspirados en las antiguas prácticas chamánicas Taoístas, basados en cinco animales fundamentales: <strong>Ciervo, Grulla, Mono, Tigre y Oso</strong>.
-              </p>
-              <p>
-                Estos animales representan cada uno de los 5 elementos primordiales del Taoísmo: Madera, Fuego, Tierra, Metal y Agua. Tales ejercicios fueron denominados <em>Wu-jin-xi</em>; su propósito consistía en preservar la longevidad y la salud orgánica, constituyendo la raíz milenaria del actual <strong>Chi Kung o Qi Gong</strong>. Se postula que el ejercicio respiratorio supremo conocido como <strong>«Kata Sanchin»</strong> desciende de esta fuente primigenia.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Evento 2: Bodhidharma en el Templo Shaolin -->
-        <div class="timeline-event-block right">
-          <div class="timeline-event-node"><i class="bi bi-gem"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">506 &ndash; 556 D.C. &middot; DINASTÍA LIANG</span>
-            <h3 class="timeline-event-title">Bodhidharma (Daruma Taishi) y Shaolin</h3>
-            <div class="timeline-event-body">
-              <p>
-                Setecientos años más tarde, procedente de la India, arriba a China el legendario monje <strong>Bodhidharma</strong> (conocido como <em>Daruma Taishi</em> en japonés y <em>Ta Mo</em> en chino), vigésimo octavo descendiente directo de Sakyamuni-Buda. Tras años de peregrinaje se asentó en el célebre <strong>Monasterio Shaolin</strong> (Shorin-ji).
-              </p>
-              <p>
-                Hijo de Sughanda, monarca del sur de la India, perteneció a la casta guerrera <em>«kshatriya»</em>, practicantes de los sistemas marciales <em>«Vajramushti»</em> o <em>«Kilaparit»</em>. A él se le considera el gran precursor del <strong>Wu-Shu</strong> (popularmente conocido como Kung-Fu) y del Tai Chi Chuan.
-              </p>
-              <p>
-                Bodhidharma estableció un método formativo basado en la observación de los animales, enriquecido con la ciencia médica de Hua Tuo. Este compendio fue conocido históricamente como <strong>«Las dieciocho manos del monje»</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Evento 3: Los 160 Movimientos Shaolin -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-lightning-charge-fill"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1260 &ndash; 1370 D.C. &middot; MONASTERIO SHAOLIN</span>
-            <h3 class="timeline-event-title">Evolución de los 5 Estilos Clásicos Shaolin</h3>
-            <div class="timeline-event-body">
-              <p>
-                Entre los años 1260 y 1370 surgen en China tres monjes Shaolin de trascendental relevancia: <strong>Chueh Yuan</strong>, <strong>Li Ch' Eng</strong> y <strong>Pai Yu Feng</strong>. A partir de las 18 técnicas originales de Bodhidharma, sistematizaron <strong>160 movimientos marciales</strong> agrupados en cinco estilos canónicos:
-              </p>
-              <div class="row g-2 text-center my-3">
-                <div class="col"><span class="badge bg-dark border border-warning text-warning p-2 w-100">🐉 Dragón</span></div>
-                <div class="col"><span class="badge bg-dark border border-warning text-warning p-2 w-100">🐯 Tigre</span></div>
-                <div class="col"><span class="badge bg-dark border border-warning text-warning p-2 w-100">🐆 Leopardo</span></div>
-                <div class="col"><span class="badge bg-dark border border-warning text-warning p-2 w-100">🕊️ Grulla</span></div>
-                <div class="col"><span class="badge bg-dark border border-warning text-warning p-2 w-100">🐍 Serpiente</span></div>
-              </div>
-              <p class="mb-0">
-                Esta codificación fijó los cimientos técnicos y filosóficos del combate en el legendario Templo Shaolin, que siglos más tarde influiría de manera directa en Okinawa.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div><!-- /#era-origenes -->
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           ERA II: OKINAWA Y EL REINO DE RYUKYU (1370 – 1880)
-           ═══════════════════════════════════════════════════════════════════ -->
-      <div class="era-timeline-section" id="era-okinawa">
-        <div class="era-milestone-marker">
-          <div class="era-milestone-badge">
-            <span>🌊 ERA II &middot; OKINAWA Y EL NACIMIENTO DEL «TE» (1370 &ndash; 1880)</span>
-          </div>
-        </div>
-
-        <!-- Evento 4: Primeras Expediciones y las 36 Familias -->
-        <div class="timeline-event-block right">
-          <div class="timeline-event-node"><i class="bi bi-compass"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">580 &ndash; 1393 D.C. &middot; REINO DE RYUKYU</span>
-            <h3 class="timeline-event-title">Las «36 Familias» y el Nacimiento del Tode</h3>
-            <div class="timeline-event-body">
-              <p>
-                Entre los años 580 y 618 d.C., mientras florecían en China el Wu-Shu y el Tai-Chi, llegó a Okinawa la primera expedición imperial en el año 607. Siglos después, hacia 1100 d.C., los samurais derrotados del Clan Minamoto se radicaron en Okinawa aportando sus destrezas ecuestres y de combate.
-              </p>
-              <p>
-                En <strong>1370</strong>, el Reino de Ryukyu abrió sus puertos de par en par a la influencia cultural del continente. Al arte marcial nativo comenzó a llamársele <em>«Tode»</em> (mano china). En <strong>1393</strong> arribaron a Kumemura (cerca de Naha) las célebres <strong>«36 Familias» de colonos chinos</strong>, trayendo consigo maestros en Wu-Shu, medicina herbolaria y caligrafía.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Evento 5: Prohibición de Armas y Práctica Secreta -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-shield-slash-fill"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1600 &ndash; 1879 &middot; DOMINACIÓN SAMURAI</span>
-            <h3 class="timeline-event-title">Prohibición de Armas y el Secreto del «TE»</h3>
-            <div class="timeline-event-body">
-              <p>
-                A comienzos de 1600, el clan japonés Satsuma invadió el archipiélago de Ryukyu, prolongando su mandato feudal casi 300 años (hasta 1879). Ante la rigurosa interdicción del porte de armas, los nativos okinawenses fusionaron el Tode milenario con las tácticas de acondicionamiento corporal extremo, forjando el <strong>«TE» (la mano vacía)</strong> en la clandestinidad de la noche.
-              </p>
-              <p>
-                El arte cristalizó en tres centros neurálgicos con perfiles diferenciados:
-              </p>
-              <ul>
-                <li><strong>Shuri-Te:</strong> Caracterizado por desplazamientos ágiles y líneas rectas (origen del Shorin-Ryu y Shotokan).</li>
-                <li><strong>Naha-Te:</strong> Fuertemente influenciado por el templo Shaolin del sur y el boxeo de la Grulla Blanca; posturas bajas, respiración diafragmática y contracción muscular (origen directo del <strong>Goju-Ryu</strong>).</li>
-                <li><strong>Tomari-Te:</strong> Estilo intermedio con versatilidad defensiva.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Evento 6: Galería de Maestros Históricos de Okinawa -->
-        <div class="timeline-event-block right">
-          <div class="timeline-event-node"><i class="bi bi-people-fill"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">SIGLOS XVII &ndash; XX &middot; GENEALOGÍA</span>
-            <h3 class="timeline-event-title">Los Grandes Patriarcas de Okinawa</h3>
-            <div class="timeline-event-body">
-              <p>
-                La evolución del Karate moderno descansa sobre una cadena ininterrumpida de pioneros. El maestro <strong>Chatan Yara</strong> instruyó a <strong>Sakugawa Satunuke</strong> («Tode Sakugawa»), a quien se debe la conceptualización del <em>Dojo</em> («lugar donde se busca la vía») y el primer <em>Dojo-Kun</em> ético. Su discípulo <strong>Matsumura Sokon</strong> formó a <strong>Itosu Anko</strong> y a <strong>Kanryo Higaonna</strong>.
-              </p>
-
-              <div class="table-responsive my-3">
-                <table class="masters-table-modern">
-                  <thead>
-                    <tr><th>Maestro Histórico</th><th>Cronología</th><th>Línea / Dojo</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td><strong>Chatan Yara</strong></td><td>1668 &ndash; 1746</td><td>Precursor del Te Tradicional</td></tr>
-                    <tr><td><strong>Tode Sakugawa</strong></td><td>1733 &ndash; 1815</td><td>Sistematizador del Tode y Dojo-Kun</td></tr>
-                    <tr><td><strong>Soken "Bushi" Matsumura</strong></td><td>1796 &ndash; 1893</td><td>Guardia real de Ryukyu</td></tr>
-                    <tr><td><strong>Asatume "Ankoh" Itosu</strong></td><td>1830 &ndash; 1915</td><td>Introdujo el karate en escuelas públicas</td></tr>
-                    <tr><td><strong>Kanryo Higaonna</strong></td><td>1853 &ndash; 1917</td><td>Patriarca del <strong>Naha-Te</strong></td></tr>
-                    <tr><td><strong>Gichin Funakoshi</strong></td><td>1868 &ndash; 1957</td><td>Fundador de la línea Shotokan</td></tr>
-                    <tr><td><strong>Chojun Miyagi</strong></td><td>1888 &ndash; 1953</td><td>Fundador inmortal del <strong>Goju-Ryu</strong></td></tr>
-                    <tr><td><strong>Kenwa Mabuni</strong></td><td>1889 &ndash; 1952</td><td>Fundador del Shito-Ryu</td></tr>
-                    <tr><td><strong>Gogen Yamaguchi</strong></td><td>1909 &ndash; 1989</td><td>Kaiso de la <strong>I.K.G.A. Goju-Kai</strong></td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div><!-- /#era-okinawa -->
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           ERA III: LOS MAESTROS CLÁSICOS (1852 – 1916)
-           ═══════════════════════════════════════════════════════════════════ -->
-      <div class="era-timeline-section" id="era-clasicos">
-        <div class="era-milestone-marker">
-          <div class="era-milestone-badge">
-            <span>🦅 ERA III &middot; LINAJE DIRECTO: RYU RYU KO Y HIGAONNA SENSEI (1852 &ndash; 1916)</span>
-          </div>
-        </div>
-
-        <!-- Ryuru Ko (Ryu Ryu Ko) -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-feather"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1852 &ndash; 1930 &middot; FUZHOU, CHINA</span>
-            <h3 class="timeline-event-title">Maestro Ryuru Ko (Ryu Ryu Ko)</h3>
-            <div class="timeline-event-body">
-              <p>
-                Reconocido como el fundador del estilo de <strong>«La Grulla Blanca que grita»</strong> (<em>Ming He Quan</em>). Estudió en el Templo Shaolin del Sur de China, en la montaña Julianshan, cerca de Fuzhou, bajo la instrucción del maestro Pan Yu Ba.
-              </p>
-              <p>
-                En su afamada escuela se transmitían cinco formas magistrales (<em>Quen</em>): <strong>Happoren o Paipuren</strong> (raíz del Sanchin), <strong>Nepai</strong> (Nipaipo), <strong>Doonquan</strong> (Chukyo o Jusanporen), <strong>Roujin</strong> (Jusen) y <strong>Qijing</strong> (Shichikei). Su alumno foráneo más aventajado fue el joven okinawense Kanryo Higaonna.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kanryo Higaonna Sensei -->
-        <div class="timeline-event-block right">
-          <div class="timeline-event-node"><i class="bi bi-shield-fill-check"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1853 &ndash; 1916 &middot; NAHA, OKINAWA</span>
-            <h3 class="timeline-event-title">Kanryo Higaonna Sensei &middot; El Naha-Te Supremo</h3>
-            <div class="timeline-event-body">
-              <p>
-                Nació el 10 de marzo de 1853 en Naha. En noviembre de 1874, a los 22 años de edad, zarpó hacia Fuzhou (China), donde consagró <strong>quince años ininterrumpidos</strong> de riguroso entrenamiento bajo la mirada implacable del maestro Ryuru Ko.
-              </p>
-              <p>
-                A su regreso a Okinawa, estructuró y purificó el <strong>NAHA-TE</strong>. Su prestigio fue tal que el rey de Ryukyu lo designó Profesor de Artes Marciales de la Familia Real. En 1905 comenzó la docencia oficial en el Instituto Público de Naha. Falleció en octubre de 1916, nombrando como su principal heredero técnico al joven <strong>Chojun Miyagi</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div><!-- /#era-clasicos -->
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           ERA IV: FUNDACIÓN DEL GOJU-RYU (1888 – 1953)
-           ═══════════════════════════════════════════════════════════════════ -->
-      <div class="era-timeline-section" id="era-miyagi">
-        <div class="era-milestone-marker">
-          <div class="era-milestone-badge">
-            <span>☯️ ERA IV &middot; CHOJUN MIYAGI Y LA FUNDACIÓN DEL GOJU-RYU (1888 &ndash; 1953)</span>
-          </div>
-        </div>
-
-        <!-- Chojun Miyagi Sensei -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-yin-yang"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1888 &ndash; 1953 &middot; OKINAWA Y TOKIO</span>
-            <h3 class="timeline-event-title">Chojun Miyagi Sensei &middot; Creador del Goju-Ryu</h3>
-            <div class="timeline-event-body">
-              <p>
-                Nació el 25 de abril de 1888 en Naha. A los 14 años ingresó al Dojo de Sensei Higaonna, entrenando a su lado durante 15 años de férrea entrega. En 1926 organizó en Okinawa el histórico <em>«Club de Investigación sobre el Karate»</em>, aglutinando a figuras como Hanashiro Chomo, Motobu Choki y Mabuni Kenwa.
-              </p>
-              <p>
-                Inspirado en el tercer precepto del tratado militar chino <strong>Bubishi</strong> (<em>«Ho Go Ju Don To»</em>: El modo de respirar y de moverse es a la vez duro y suave), bautizó en <strong>1933</strong> su sistema con el nombre de <strong>GOJU-RYU</strong>, siendo el primer estilo registrado oficialmente ante el prestigioso Dai Nippon Butokukai de Kioto.
-              </p>
-              <p>
-                Miyagi creó los katas complementarios <em>Geki Sai Dai Ichi, Geki Sai Dai Ni</em> y perfeccionó la joya respiratoria <strong>Tensho</strong> («manos rotatorias suaves»). Al fallecer en 1953, dejó a <strong>Gogen Yamaguchi</strong> como máxima autoridad de la escuela en el Japón continental.
-              </p>
-
-              <div class="quote-box mt-3">
-                «Las raíces del Goju-Ryu se hundían en la región Sureste de China, donde sus pobladores navegaban de pie en pequeños botes; para equilibrarse adoptaban posturas estables con las puntas encontradas &mdash; y de allí derivan nuestras posiciones esenciales como Sanchin Dachi.»
-                <div class="small font-cinzel text-end mt-1 text-secondary">&mdash; Chojun Miyagi Sensei</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div><!-- /#era-miyagi -->
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           ERA V: ERA MODERNA YAMAGUCHI KAISO (1909 – 1989)
-           ═══════════════════════════════════════════════════════════════════ -->
-      <div class="era-timeline-section" id="era-yamaguchi">
-        <div class="era-milestone-marker">
-          <div class="era-milestone-badge">
-            <span>🐯 ERA V &middot; GOGEN YAMAGUCHI KAISO «EL GATO» (1909 &ndash; 1989)</span>
-          </div>
-        </div>
-
-        <!-- Gogen Yamaguchi -->
-        <div class="timeline-event-block right">
-          <div class="timeline-event-node"><i class="bi bi-fire"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1909 &ndash; 1989 &middot; KAGOSHIMA Y ASUKUSA, TOKIO</span>
-            <h3 class="timeline-event-title">Gogen «El Gato» Yamaguchi Hanshi</h3>
-            <div class="timeline-event-body">
-              <p>
-                Descendiente de samurais, nació el 20 de enero de 1909 en Kagoshima. Mientras estudiaba Derecho en la Universidad de Ritsumeikan en Kioto, fundó el primer club universitario de Karate. En 1929 invitó formalmente a Chojun Miyagi al Japón metropolitano, quien lo invistió como líder del Goju-Ryu para Japón.
-              </p>
-              <p>
-                Yamaguchi dotó al Goju-Ryu de tres pilares distintivos: <strong>el Shinto</strong> (respeto a la naturaleza y purificación interior), <strong>el Yoga</strong> (respiración profunda y concentración mental) y <strong>el Karate-Do</strong> (disciplina marcial inquebrantable).
-              </p>
-              <p>
-                Inventó el <strong>Jiyu Kumite</strong> (combate libre con protecciones reglamentarias) y sistematizó las variantes respiratorias <em>In-Ibuki</em> (respiración interna suave) y <em>Yo-Ibuki</em> (respiración sonora diafragmática). Su apodo <strong>«El Gato»</strong> nació por su predilección por la postura <em>Neko Ashi Dachi</em> y sus desplazamientos inaudibles.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- La Leyenda de Manchuria -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-shield-shaded"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1939 &ndash; 1945 &middot; MANCHURIA</span>
-            <h3 class="timeline-event-title">Misión en Manchuria y Temple de Acero</h3>
-            <div class="timeline-event-body">
-              <p>
-                En 1939, comisionado en Manchuria por el gobierno japonés, cayó en cautiverio político. En la soledad de su celda mantuvo su práctica cotidiana de kata y meditación, siendo respetado por sus captores como «el maestro místico».
-              </p>
-              <div class="quote-box my-3">
-                «En Karate nada es imposible. Cuando sus guardianes intentaron quebrar su espíritu liberando a un tigre hambriento en su recinto, Yamaguchi emitió un potente grito kiai, esquivó la embestida, asestó un golpe fulminante a la zona nasal del animal y neutralizó al felino protegiendo su vida.»
-                <div class="small font-cinzel text-end mt-1 text-secondary">&mdash; Crónica testimonial de Manchuria</div>
-              </div>
-              <p class="mb-0">
-                Al concluir el conflicto, retornó a Tokio, fundó la <strong>All Japan Karate-do Goju-kai (1950)</strong> y en <strong>1965 fundó la International Karate-do Gojukai Association (I.K.G.A.)</strong>. Falleció el 20 de mayo de 1989 a los 80 años.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div><!-- /#era-yamaguchi -->
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           ERA VI: EXPANSIÓN MUNDIAL Y PRESIDENCIA ACTUAL (1989 – PRESENTE)
-           ═══════════════════════════════════════════════════════════════════ -->
-      <div class="era-timeline-section" id="era-ikga">
-        <div class="era-milestone-marker">
-          <div class="era-milestone-badge">
-            <span>🌍 ERA VI &middot; SAIKO SHIHAN GOSHI YAMAGUCHI Y LA I.K.G.A. GLOBAL</span>
-          </div>
-        </div>
-
-        <!-- Saiko Shihan Goshi Yamaguchi -->
-        <div class="timeline-event-block right">
-          <div class="timeline-event-node"><i class="bi bi-globe2"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1942 &ndash; PRESENTE &middot; TOKIO, JAPÓN</span>
-            <h3 class="timeline-event-title">Goshi Yamaguchi Saiko Shihan</h3>
-            <div class="timeline-event-body">
-              <p>
-                Tercer hijo del Kaiso Gogen Yamaguchi, nacido el 28 de septiembre de 1942 en Shinkyo, Manchuria. Inició a los 8 años en el legendario Senzoku Dojo de Asakusa. Obtuvo el 1er Dan en 1957 y se consagró de por vida a la expansión de la I.K.G.A.
-              </p>
-              <p>
-                Graduado en Cinematografía por la prestigiosa Universidad de Nihon (1969), ha llevado seminarios magistrales a <strong>más de 40 países</strong>. En 1990 asumió como <strong>Presidente y Saiko Shihan</strong> de la All Japan Karate-do Goju-kai y de la International Karate-do Gojukai Association a nivel planetario.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cronología de Hitos Mundiales IKGA -->
-        <div class="timeline-event-block left">
-          <div class="timeline-event-node"><i class="bi bi-trophy-fill"></i></div>
-          <div class="timeline-event-card">
-            <span class="timeline-event-date">1909 &ndash; PRESENTE &middot; HITOS INSTITUCIONALES</span>
-            <h3 class="timeline-event-title">Cronología de Campeonatos Mundiales I.K.G.A.</h3>
-            <div class="timeline-event-body">
-              <div class="table-responsive">
-                <table class="masters-table-modern">
-                  <thead>
-                    <tr><th style="width:140px;">Año / Fecha</th><th>Hito Institucional Internacional</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td><strong>1909 &middot; Ene 21</strong></td><td>Nace en Kagoshima el Kaiso Gogen Yamaguchi.</td></tr>
-                    <tr><td><strong>1929</strong></td><td>Yamaguchi ingresa a Ritsumeikan y formaliza la filial universitaria de Karate.</td></tr>
-                    <tr><td><strong>1942 &middot; Sep 28</strong></td><td>Nace el Saiko Shihan Goshi Yamaguchi en Shinkyo, Manchuria.</td></tr>
-                    <tr><td><strong>1950</strong></td><td>Se crea formalmente la <strong>All Japan Karate-do Goju-kai</strong> (Asakusa Senzoku Dojo).</td></tr>
-                    <tr><td><strong>1965</strong></td><td>Nace la <strong>International Karate-do Gojukai Association (I.K.G.A.)</strong>.</td></tr>
-                    <tr><td><strong>1973</strong></td><td>Inauguración solemne del <em>Suginami Goju-kan Hombu Dojo</em> en Tokio.</td></tr>
-                    <tr><td><strong>1989 &middot; May 20</strong></td><td>Trascendencia del Kaiso Gogen Yamaguchi a los 80 años de edad.</td></tr>
-                    <tr><td><strong>1990</strong></td><td>Goshi Yamaguchi asume la presidencia mundial &middot; <strong>I Torneo Mundial IKGA en Chiba Port Arena, Japón</strong>.</td></tr>
-                    <tr><td><strong>1995 &middot; Nov</strong></td><td>I Torneo Karate-Do Goju-kai Asian Pacific &mdash; Kuala Lumpur, Malasia.</td></tr>
-                    <tr><td><strong>1997 &middot; Nov</strong></td><td><strong>II Torneo Mundial IKGA</strong> &mdash; São Paulo, Brasil.</td></tr>
-                    <tr><td><strong>2001 &middot; Nov</strong></td><td><strong>III Torneo Mundial IKGA</strong> &mdash; Perth, Australia.</td></tr>
-                    <tr><td><strong>2005 &middot; Nov</strong></td><td><strong>IV Torneo Mundial IKGA</strong> &mdash; Rotterdam, Países Bajos.</td></tr>
-                    <tr><td><strong>2009 &middot; Sep-Oct</strong></td><td>Centenario de Gogen Yamaguchi (Tokio) y <strong>V Torneo Mundial IKGA en Cape Town, Sudáfrica</strong>.</td></tr>
-                    <tr><td><strong>2011 &middot; Dic</strong></td><td><strong>VI Torneo Mundial IKGA</strong> &mdash; Mumbai, India.</td></tr>
-                    <tr><td><strong>2015 &middot; Sep</strong></td><td><strong>Gasshuku Sudamericano &middot; 40 Años de la IKGA en Cali, Colombia</strong>.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /#era-ikga -->
-
-    </div><!-- /.timeline-track -->
-  </div>
-</section>
-
-<!-- CALL TO ACTION INSTITUCIONAL -->
-<section class="section-block alt py-5 text-center">
-  <div class="container" style="max-width: 800px;">
-    <span class="section-tag-pill mb-2">HERENCIA Y DISCIPLINA</span>
-    <h2 class="section-heading mt-2">¿Deseas profundizar en la tradición Goju-Ryu?</h2>
-    <p class="font-garamond lead mb-4" style="color: var(--text-body); font-size: 1.15rem;">
-      Conoce la estructura de dojos oficiales, directores de grado y requisitos de afiliación ante la International Karate-Do Gojukai Association México.
-    </p>
-    <div class="d-flex flex-wrap justify-content-center gap-3">
-      <a href="{% url 'contacto' %}" class="btn-ikga-primary">
-        <i class="bi bi-geo-alt-fill me-1"></i> Sedes &amp; Contacto
-      </a>
-      <a href="{% url 'direccion_internacional' %}" class="btn-ikga-gold">
-        <i class="bi bi-compass me-1"></i> Dirección Internacional
-      </a>
-    </div>
-  </div>
-</section>
 {% endblock content %}
