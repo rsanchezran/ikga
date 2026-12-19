@@ -445,13 +445,13 @@ body {
 
 .hero-brand-main {
   font-family: var(--font-cinzel);
-  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
-  letter-spacing: 0.22em;
+  font-size: clamp(1.45rem, 3vw, 2.5rem);
+  letter-spacing: 0.14em;
   color: var(--text-title);
   text-transform: uppercase;
   font-weight: 700;
   margin: 0.2rem 0;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .hero-brand-sub {
