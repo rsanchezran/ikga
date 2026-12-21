@@ -11,6 +11,7 @@ networks:
 
 services:
   django:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: ./compose/production/django/Dockerfile
@@ -29,6 +30,7 @@ services:
       - akgi_net
 
   postgres:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: ./compose/production/postgres/Dockerfile
@@ -42,6 +44,7 @@ services:
       - akgi_net
 
   traefik:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: ./compose/production/traefik/Dockerfile
@@ -58,11 +61,13 @@ services:
       - akgi_net
 
   redis:
+    restart: unless-stopped
     image: docker.io/redis:7.2
     networks:
       - akgi_net
 
   nginx:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: ./compose/production/nginx/Dockerfile
